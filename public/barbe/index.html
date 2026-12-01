@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Варвара Дмитриевна Римская-Корсакова (Мергасова) — исследование происхождения</title>
+<style>
+:root{
+ --paper:#fff; --canvas:#eeeae6; --ink:#242323; --muted:#625d5a; --line:#d5cfca;
+ --accent:#812f34; --accent-soft:#f8efed; --soft:#f6f3f0;
+ --ok:#285d39; --ok-bg:#eaf2e9; --maybe:#725011; --maybe-bg:#faf0d9;
+ --no:#842f34; --no-bg:#f8e9e7; --family:#344f70; --family-bg:#eaf0f7;
+ --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Arial,sans-serif;
+ --serif:Georgia,"Times New Roman","Noto Serif","DejaVu Serif",serif;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--canvas);color:var(--ink);font:1.0625rem/1.75 var(--serif)}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.report-shell{max-width:1180px;margin:32px auto;background:var(--paper);border-top:7px solid var(--ink)}
+.report-topline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;padding:17px 52px;border-bottom:1px solid var(--ink);color:var(--muted);font:600 .75rem/1.5 var(--sans);letter-spacing:.12em}
+.report-header{padding:40px 52px 32px;border-bottom:1px solid var(--ink)}
+.report-intro{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0 48px;align-items:start}
+.eyebrow{margin:0 0 10px;grid-column:1;font:600 .75rem/1.5 var(--sans);letter-spacing:.16em;color:var(--accent)}
+h1{overflow-wrap:anywhere;grid-column:1;font:400 clamp(2.6rem,6vw,4.9rem)/1.03 var(--serif);letter-spacing:normal;margin:0 0 16px;text-wrap:balance}
+.subtitle{grid-column:1;font:1.125rem/1.55 var(--serif);max-width:46ch;color:var(--muted);margin:0 0 24px}
+.report-meta{grid-column:2;grid-row:2/4;margin:6px 0 0;display:grid;gap:16px;padding-left:24px;border-left:1px solid var(--line);font:.8125rem/1.7 var(--sans)}
+.report-meta dt{font:600 .75rem/1.5 var(--sans);letter-spacing:.06em;color:var(--muted);margin:0 0 3px}
+.report-meta dd{margin:0}
+.report-note{grid-column:1/-1;color:var(--muted);font:.8125rem/1.65 var(--sans);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.family-tree{margin:30px auto 0;width:100%;max-width:1040px;min-width:0}
+.tree-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;margin-bottom:14px}
+.tree-heading h2{font:400 1.75rem/1.3 var(--serif);color:var(--ink);letter-spacing:-.025em;border:0;padding:0;margin:0}
+.tree-heading>span{color:var(--muted);font:.75rem/1.5 var(--sans)}
+.lineage-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.lineage h3{text-align:center;margin:0 0 10px;color:var(--accent);font:600 .72rem/1.5 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.couple{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vline{width:1px;height:20px;background:var(--accent);margin:8px auto}
+.parent-card{max-width:82%;margin:0 auto}
+.join{position:relative;height:28px;margin:2px 12%}
+.join::before{content:"";position:absolute;top:0;left:0;right:0;border-top:1px solid var(--accent)}
+.join::after{content:"";position:absolute;top:0;left:50%;bottom:0;border-left:1px solid var(--accent)}
+.subject-area{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;max-width:100%;margin:0 auto}
+.subject-area .spacer{grid-column:1}
+.subject-area .subject{grid-column:2;width:min(360px,100%)}
+.spouse-wrap{grid-column:3;justify-self:start;margin-left:18px;width:min(300px,100%);position:relative}
+.spouse-wrap::before{content:"";position:absolute;left:-14px;top:50%;width:14px;border-top:3px double var(--accent)}
+.marriage-note{display:block;color:var(--accent);font:600 .62rem/1.5 var(--sans);letter-spacing:.05em;margin:0 0 4px 2px}
+.children-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:92%;margin:0 auto}
+.person-card{display:block;min-width:0;overflow-wrap:anywhere;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 12px 10px;background:var(--paper);text-decoration:none;color:var(--ink);transition:background-color 160ms ease}
+.person-card:hover{background:var(--accent-soft)}
+.person-role{display:block;color:var(--muted);font:600 .68rem/1.4 var(--sans);letter-spacing:.05em}
+.person-name{display:block;color:var(--ink);font:400 1.06rem/1.25 var(--serif);margin:2px 0}
+.person-years{display:block;color:var(--muted);font:.7rem/1.55 var(--sans);font-variant-numeric:tabular-nums}
+.person-status{display:block;color:var(--accent);font:600 .68rem/1.5 var(--sans);margin-top:2px}
+.person-card.subject{background:var(--accent-soft);border-top:3px solid var(--accent);border-bottom:1px solid var(--accent);padding-top:8px}
+.person-card.subject .person-role,.person-card.subject .person-status{color:var(--accent)}
+.tree-caption{font:.75rem/1.65 var(--sans);color:var(--muted);margin-top:14px}
+.report-nav{display:flex;flex-wrap:wrap;gap:4px 32px;margin:0 52px;padding:6px 0;border-bottom:1px solid var(--ink);font:600 .75rem/1.5 var(--sans);letter-spacing:.06em}
+.report-nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.report-nav a:hover{text-decoration:underline}
+main{max-width:920px;padding:36px 52px 44px;margin:0 auto}
+h2{margin:44px 0 18px;padding:14px 0 0;border-top:1px solid var(--ink);color:var(--ink);font:400 clamp(1.625rem,3vw,2rem)/1.3 var(--serif);letter-spacing:-.025em;break-after:avoid;text-wrap:balance}
+h3{margin:28px 0 14px;color:var(--accent);font:600 .875rem/1.5 var(--sans);letter-spacing:.04em}
+p{margin:0 0 18px}
+p,li,td,th{overflow-wrap:break-word}
+main>p{max-width:74ch}
+.lead{padding:22px 24px 24px;background:var(--soft);border-top:3px solid var(--accent);border-bottom:1px solid var(--line);margin-bottom:24px}
+.lead h2{margin:0 0 14px;padding:0;border:0;color:var(--accent);font:600 .75rem/1.5 var(--sans);letter-spacing:.12em}
+.lead ul{margin:0;padding-left:18px}
+.lead li{margin-bottom:12px}
+.lead li:last-child{margin-bottom:0}
+.tag{display:inline-block;max-width:100%;padding:2px 7px;margin:2px 0;border-radius:2px;font:600 .75rem/1.5 var(--sans);white-space:nowrap}
+.ok{color:var(--ok);background:var(--ok-bg)}
+.maybe{color:var(--maybe);background:var(--maybe-bg)}
+.no{color:var(--no);background:var(--no-bg)}
+.fam{color:var(--family);background:var(--family-bg)}
+.evidence-guide{border-bottom:1px solid var(--line);color:var(--muted);margin:0 0 30px;font:.8125rem/1.7 var(--sans)}
+.evidence-guide h3{padding:12px 0 0;margin:0;font:600 .8125rem/1.7 var(--sans);color:var(--ink);letter-spacing:normal}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;padding:8px 0 18px}
+.legend .tag{display:table;margin-bottom:4px}
+.table-wrap{max-width:100%;overflow-x:auto;margin:16px 0 20px}
+table{width:100%;border-collapse:collapse;font:.875rem/1.65 var(--sans)}
+th,td{text-align:start;vertical-align:top;border-bottom:1px solid var(--line);padding:12px 16px 12px 0}
+th{color:var(--muted);font:600 .75rem/1.5 var(--sans);letter-spacing:.04em;border-bottom:1px solid var(--ink)}
+th:last-child,td:last-child{padding-right:0}
+td.d{width:18%;min-width:90px}
+td.t{width:17%}
+tr{break-inside:avoid}
+tr:target{background:var(--accent-soft)}
+blockquote{margin:28px 0;padding:2px 0 2px 20px;border-left:2px solid var(--accent);color:var(--accent);font:italic 1.2rem/1.55 var(--serif)}
+ol,ul{margin:0 0 22px;padding-left:22px}
+li{margin-bottom:10px}
+.small{color:var(--muted);font:.8125rem/1.65 var(--sans)}
+.src li{color:var(--muted);font:.8125rem/1.75 var(--sans);margin-bottom:18px;padding-left:4px}
+.src li b{color:var(--ink)}
+:target{scroll-margin-top:24px}
+.photos{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start;margin:20px 0 8px}
+.photos figure{margin:0}
+.photos img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.photos figcaption{font:.8125rem/1.65 var(--sans);color:var(--muted);margin-top:8px}
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
+.docfig{margin:0;break-inside:avoid}
+.docfig img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.docfig figcaption{font:.75rem/1.6 var(--sans);color:var(--muted);margin-top:7px}
+.report-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px 52px;border-top:1px solid var(--ink);color:var(--muted);font:.75rem/1.5 var(--sans)}
+.skip-link{position:absolute;top:8px;left:8px;padding:12px 16px;z-index:10;background:var(--paper);transform:translateY(-200%);font:1rem/1.5 var(--sans)}
+.skip-link:focus{transform:translateY(0)}
+@media(max-width:959px){
+ .report-shell{margin:16px}
+ .report-header{padding:32px}
+ .report-topline,.report-footer{padding-left:32px;padding-right:32px}
+ .report-nav{margin-left:32px;margin-right:32px}
+ .report-intro{gap:0 24px}
+ main{padding:32px}
+}
+@media(max-width:760px){
+ .report-shell{margin:0;border-top-width:5px}
+ .report-topline{padding:13px 20px;font-size:.75rem;letter-spacing:.06em}
+ .report-header{padding:24px 20px}
+ .report-intro{display:block}
+ h1{font-size:2.45rem}
+ .subtitle{font-size:1rem;margin-bottom:18px}
+ .report-meta{display:flex;flex-wrap:wrap;gap:10px 24px;padding:0;margin:0 0 18px;border:0}
+ .lineage-grid{grid-template-columns:1fr;gap:20px}
+ .join{display:none}
+ .subject-area{grid-template-columns:1fr;gap:10px}
+ .subject-area .spacer{display:none}
+ .subject-area .subject{grid-column:1;width:100%}
+ .spouse-wrap{grid-column:1;justify-self:stretch;margin-left:0;width:100%}
+ .spouse-wrap::before{display:none}
+ .children-row{grid-template-columns:1fr;max-width:100%}
+ .vline{display:none}
+ .parent-card{max-width:100%}
+ .photos,.doc-grid,.legend{grid-template-columns:1fr}
+ .report-nav{margin:0 20px;gap:4px 20px}
+ main{padding:24px 20px}
+ .lead{padding:20px}
+ table{min-width:560px}
+ .report-footer{padding:20px}
+}
+@media print{
+ body{background:#fff;font-size:10.5pt}
+ .report-shell{max-width:none;margin:0;border:0}
+ .report-topline,.report-footer{padding:8pt 0;font-size:8pt}
+ .report-header{padding:16pt 0}
+ h1{font-size:32pt}
+ .family-tree{max-width:170mm;break-inside:avoid}
+ .report-nav,.skip-link{display:none}
+ main{padding:0}
+ h2{font-size:16pt;margin-top:20pt}
+ .table-wrap{overflow:visible}
+ table{min-width:0;font-size:8.5pt}
+ a{color:inherit}
+ .person-card.subject{background:#fff}
+ .photos,.doc-grid{grid-template-columns:1fr 1fr}
+ .photos img,.docfig img{max-height:120mm;object-fit:contain}
+}
+bdi{unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#report-content">К тексту отчёта</a>
+<div class="report-shell">
+<div class="report-topline"><span>Семейная история · Исследование</span><span>Составлено 2 декабря 2026 г.</span></div>
+
+<header class="report-header" id="top">
+  <div class="report-intro">
+    <p class="eyebrow">Биографическое исследование по архивным документам</p>
+    <h1><bdi>Варвара Дмитриевна Римская-Корсакова</bdi></h1>
+    <p class="subtitle">Урождённая Мергасова (1833–1878). Мать, место рождения и предки: новые находки в московских, смоленских и симбирских документах.</p>
+    <dl class="report-meta">
+      <div><dt>Период исследования</dt><dd>1752–1878 гг. по известным документам</dd></div>
+      <div><dt>Основания</dt><dd>Метрические книги ЦГА Москвы, ревизские сказки ГАУО, метрические книги ГАСО, опубликованная история усадьбы Ершино</dd></div>
+    </dl>
+    <p class="report-note">Распознанные тексты рукописей содержат ошибки OCR; ключевые чтения сверены со структурированной разметкой и параллельными записями. Неподтверждённые выводы помечены явно.</p>
+  </div>
+
+  <figure class="family-tree" aria-labelledby="tree-title" aria-describedby="tree-description">
+    <div class="tree-heading"><h2 id="tree-title">Семейное древо</h2><span>Четыре поколения; показаны только документированные связи</span></div>
+
+    <div class="lineage-grid">
+      <section class="lineage" aria-label="Отцовская линия">
+        <h3>Отцовская линия</h3>
+        <div class="couple">
+          <a class="person-card" href="#rel-pgf">
+            <span class="person-role">дед по отцу</span>
+            <bdi class="person-name">Василий Иванович Мергасов</bdi>
+            <span class="person-years">ок. 1772/73 – 1842</span>
+            <span class="person-status">по документам</span>
+          </a>
+          <a class="person-card" href="#rel-pgm">
+            <span class="person-role">бабка по отцу</span>
+            <bdi class="person-name">Фавста Петровна Мергасова</bdi>
+            <span class="person-years">ум. ок. 1861</span>
+            <span class="person-status">по документам; девичья фамилия не подтверждена</span>
+          </a>
+        </div>
+        <div class="vline" aria-hidden="true"></div>
+        <a class="person-card parent-card" href="#rel-father">
+          <span class="person-role">отец</span>
+          <bdi class="person-name">Дмитрий Васильевич Мергасов</bdi>
+          <span class="person-years">22 октября 1810 – между 1835 и 1843</span>
+          <span class="person-status">подтверждено</span>
+        </a>
+      </section>
+
+      <section class="lineage" aria-label="Материнская линия">
+        <h3>Материнская линия</h3>
+        <div class="couple">
+          <a class="person-card" href="#rel-mgf">
+            <span class="person-role">дед по матери</span>
+            <bdi class="person-name">Пётр Алексеевич Мальшин</bdi>
+            <span class="person-years">1752 – 31 марта 1821</span>
+            <span class="person-status">по документам</span>
+          </a>
+          <a class="person-card" href="#rel-mgm">
+            <span class="person-role">бабка по матери</span>
+            <bdi class="person-name">Варвара Афанасьевна Черепанова</bdi>
+            <span class="person-years">ок. 1782 – после 1845; во 2-м браке Крекшина</span>
+            <span class="person-status">по документам</span>
+          </a>
+        </div>
+        <div class="vline" aria-hidden="true"></div>
+        <a class="person-card parent-card" href="#rel-mother">
+          <span class="person-role">мать</span>
+          <bdi class="person-name">Анна Петровна Мальшина</bdi>
+          <span class="person-years">ок. 1815/16 – до 1850</span>
+          <span class="person-status">подтверждено</span>
+        </a>
+      </section>
+    </div>
+
+    <div class="join" aria-hidden="true"></div>
+    <div class="subject-area">
+      <div class="spacer" aria-hidden="true"></div>
+      <div class="person-card subject">
+        <span class="person-role">основной человек</span>
+        <bdi class="person-name">Варвара Дмитриевна Мергасова</bdi>
+        <span class="person-years">1 ноября 1833 – 18 декабря 1878</span>
+        <span class="person-status">в замужестве Римская-Корсакова</span>
+      </div>
+      <div class="spouse-wrap">
+        <span class="marriage-note">брак 1850</span>
+        <a class="person-card" href="#rel-spouse">
+          <span class="person-role">муж</span>
+          <bdi class="person-name">Николай Сергеевич Римский-Корсаков</bdi>
+          <span class="person-years">13 апреля 1829 – 24 августа 1875</span>
+          <span class="person-status">брак подтверждён</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="gen-label" style="text-align:center;margin-top:18px;">Дети Варвары Дмитриевны и Николая Сергеевича</div>
+    <div class="children-row">
+      <a class="person-card" href="#rel-child-1">
+        <span class="person-role">сын</span>
+        <bdi class="person-name">Сергей Николаевич</bdi>
+        <span class="person-years">1851–1910</span>
+        <span class="person-status">по документу</span>
+      </a>
+      <a class="person-card" href="#rel-child-2">
+        <span class="person-role">сын</span>
+        <bdi class="person-name">Николай Николаевич</bdi>
+        <span class="person-years">1853 – после 1881</span>
+        <span class="person-status">по документу</span>
+      </a>
+      <a class="person-card" href="#rel-child-3">
+        <span class="person-role">сын</span>
+        <bdi class="person-name">Дмитрий Николаевич</bdi>
+        <span class="person-years">1855–1890</span>
+        <span class="person-status">по документу</span>
+      </a>
+    </div>
+
+    <figcaption class="tree-caption" id="tree-description">Слева — отцовская линия, справа — материнская. Ниже — брак Варвары Дмитриевны и Николая Сергеевича и их сыновья. Каждая карточка ведёт к основаниям связи. Оговорками отмечены места, где документальная цепочка неполна; девичья фамилия Фавсты Петровны в найденных документах не встречается.</figcaption>
+  </figure>
+</header>
+
+<nav class="report-nav" aria-label="Разделы отчёта">
+  <a href="#findings">Главное</a>
+  <a href="#biography">Кто она</a>
+  <a href="#family-connections">Семья и связи</a>
+  <a href="#mother-line">Материнская линия</a>
+  <a href="#father-line">Отцовская линия</a>
+  <a href="#birth">Рождение</a>
+  <a href="#chronology">Хронология</a>
+  <a href="#documents">Документы</a>
+  <a href="#photos">Фото</a>
+  <a href="#sources">Источники</a>
+</nav>
+
+<main id="report-content">
+
+<div class="lead" id="findings">
+  <h2>Главное</h2>
+  <ul>
+    <li><b>Мать найдена.</b> Это <b>Анна Петровна Мальшина</b> (ок. 1815/16 – до 1850), дочь надворного советника <b>Петра Алексеевича Мальшина</b> и <b>Варвары Афанасьевны Черепановой</b>, во втором браке Крекшиной. Её имя прямо названо в двух независимых документах 1833 года: в метрической записи о браке и в брачном обыске. <span class="tag ok">подтверждено</span></li>
+    <li><b>Дата рождения — 1 ноября 1833 года.</b> В метрической записи о браке 1850 года Варваре записано 16 лет; версия «1 февраля 1833» этому противоречит и, скорее всего, происходит от даты венчания родителей. <span class="tag ok">подтверждено</span></li>
+    <li><b>Место рождения — вероятнее всего Варшава, но первичная запись пока не найдена.</b> Отец служил в Варшаве адъютантом Паскевича; в московской приходской книге за ноябрь 1833 года крещения Мергасовой нет. <span class="tag maybe">вероятно</span></li>
+    <li><b>Отец умер между 1835 и 1843 годами.</b> Дед Василий Иванович Мергасов умер в 1842 году в возрасте 70 лет; бабка Фавста Петровна пережила мужа и обоих сыновей. <span class="tag ok">по документам</span></li>
+    <li><b>Материнская линия</b> прослежена по Долгоруковской таблице до Данилы Мальшина (XVI век), <b>отцовская</b> — по опубликованной истории Ершина до Петра Елизарова (1635), с оговоркой о недоказанном звене между XVII и XVIII веками. <span class="tag ok">по документам</span> <span class="tag maybe">ранние звенья — вероятно</span></li>
+  </ul>
+</div>
+
+<aside class="evidence-guide" aria-labelledby="evidence-guide-title">
+  <h3 id="evidence-guide-title">Как читать метки надёжности</h3>
+  <div class="legend">
+    <div><span class="tag ok">подтверждено</span> — независимые доказательные цепочки</div>
+    <div><span class="tag ok">по документу</span> — один документ; единственный источник</div>
+    <div><span class="tag fam">по сведениям семьи</span> — семейное сведение с записанным происхождением</div>
+    <div><span class="tag maybe">вероятно</span> — гипотеза, требующая проверки</div>
+    <div><span class="tag no">не установлено</span> — сведений пока недостаточно</div>
+    <div><span class="tag no">есть противоречия</span> — источники расходятся; конфликт описан в отчёте</div>
+  </div>
+</aside>
+
+<h2 id="biography">Кто она</h2>
+<p><b>Варвара Дмитриевна Мергасова</b> родилась 1 ноября 1833 года, вероятнее всего в Варшаве, и умерла 18 декабря 1878 года в Ницце. Она рано осиротела и воспитывалась в доме бабушки <b>Фавсты Петровны Мергасовой</b> в сельце <b>Ершино</b> Вяземского уезда Смоленской губернии; домашнее прозвище «Лаваринька» произошло от французского «la Варенька». В 1850 году, шестнадцати лет, она вышла замуж за <b>Николая Сергеевича Римского-Корсакова</b> (1829–1875), гусара, участника Крымской войны и вяземского предводителя дворянства. У них родились сыновья Сергей, Николай и Дмитрий.</p>
+<p>После разрыва с мужем Варвара Дмитриевна поселилась во Франции. В Париже её называли <b>«la Vénus tartare»</b> — «татарская Венера». Франц Ксавер Винтерхальтер написал её дважды: портрет 1858 года находится в Пензенской картинной галерее, портрет 1864 года — в музее Орсе. Современники узнавали её и её мужа в чете Корсунских из «Анны Карениной»; этот сюжет подробно освещён на сайте <a href="https://lavarinka.2cats.club/">lavarinka.2cats.club</a>. Для настоящего отчёта важнее другое: происхождение Варвары Дмитриевны, которое до сих пор оставалось самой тёмной частью её биографии.</p>
+
+<div class="photos">
+  <figure>
+    <img src="images/orsay_1864_large.jpg" alt="Портрет Варвары Дмитриевны Римской-Корсаковой работы Франца Ксавера Винтерхальтера, 1864 год">
+    <figcaption><b>Ф. К. Винтерхальтер. Портрет мадам Римской-Корсаковой, 1864.</b> Музей Орсе, Париж. Сыновья Николай и Дмитрий подарили картину французскому государству в 1879 году. Общественное достояние; изображение с Wikimedia Commons.</figcaption>
+  </figure>
+  <figure>
+    <img src="images/varvara_penza_1858.jpg" alt="Портрет Варвары Дмитриевны Римской-Корсаковой работы Винтерхальтера, 1858 год">
+    <figcaption><b>Ф. К. Винтерхальтер. Портрет В. Д. Римской-Корсаковой, 1858.</b> Пензенская областная картинная галерея имени К. А. Савицкого. Общественное достояние; изображение с Wikimedia Commons.</figcaption>
+  </figure>
+</div>
+
+<h2 id="family-connections">Семья и родственные связи</h2>
+<p>Ниже — ближайшее окружение Варвары Дмитриевны. Даты и степени родства приведены по первичным записям; там, где источник один, это указано.</p>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица ближайшей семьи; при необходимости прокручивается">
+<table>
+  <thead><tr><th scope="col">Кем приходится</th><th scope="col">Имя</th><th scope="col">Годы</th><th scope="col">Откуда известно</th></tr></thead>
+  <tbody>
+    <tr><td>отец</td><td>Дмитрий Васильевич Мергасов</td><td>22 октября 1810 – между 1835 и 1843</td><td>Метрическая запись о браке 1833 г.; запись о браке Варвары 1850 г.; запись 1843 г. о владении крестьянами <span class="tag ok">по документам</span></td></tr>
+    <tr><td>мать</td><td>Анна Петровна Мальшина</td><td>ок. 1815/16 – до 1850</td><td>Метрическая запись о браке 1833 г.; брачный обыск 1833 г. <span class="tag ok">подтверждено</span></td></tr>
+    <tr id="rel-pgf"><td>дед по отцу</td><td>Василий Иванович Мергасов</td><td>ок. 1772/73 – 1842</td><td>Родословная 1807 г.; запись о смерти 1842 г., 70 лет <span class="tag ok">по документам</span></td></tr>
+    <tr id="rel-pgm"><td>бабка по отцу</td><td>Фавста Петровна Мергасова</td><td>ум. ок. 1861</td><td>Метрическая запись 1833 г. (поручительница на свадьбе сына); запись 1850 г. (поручительница на свадьбе внучки) <span class="tag ok">по документам</span>; девичья фамилия не подтверждена <span class="tag no">не установлено</span></td></tr>
+    <tr id="rel-mgf"><td>дед по матери</td><td>Пётр Алексеевич Мальшин</td><td>1752 – 31 марта 1821</td><td>Долгоруковская таблица; ревизская сказка 1834 г. «умер в 1821 году»; брак 1809 г. <span class="tag ok">по документам</span></td></tr>
+    <tr id="rel-mgm"><td>бабка по матери</td><td>Варвара Афанасьевна Черепанова, во 2-м браке Крекшина</td><td>ок. 1782 – после 1845</td><td>Брак 1809 г.; брак 1827 г.; метрическая запись 1833 г. называет её матерью невесты <span class="tag ok">по документам</span></td></tr>
+    <tr id="rel-father"><td>отец → Варвара</td><td>Дмитрий Васильевич Мергасов</td><td>—</td><td>В записи 1850 г. Варвара названа «дочерью умершего гвардии штабс-ротмистра Дмитрия Мергасова» <span class="tag ok">подтверждено</span></td></tr>
+    <tr id="rel-mother"><td>мать → Варвара</td><td>Анна Петровна Мальшина</td><td>—</td><td>Хронология брака 1833 г. и рождения 1833 г.; в записи 1850 г. мать не упомянута, поручительницей со стороны невесты выступает бабка <span class="tag ok">подтверждено</span></td></tr>
+    <tr id="rel-spouse"><td>муж</td><td>Николай Сергеевич Римский-Корсаков</td><td>1829–1875</td><td>Метрическая запись о браке 29 мая 1850 г., Вознесенская церковь на Царицыной улице, Москва <span class="tag ok">подтверждено</span></td></tr>
+    <tr id="rel-child-1"><td>сын</td><td>Сергей Николаевич Римский-Корсаков</td><td>1851–1910</td><td>Список рода Корсаковых; сайт lavarinka.2cats.club <span class="tag ok">по документу</span></td></tr>
+    <tr id="rel-child-2"><td>сын</td><td>Николай Николаевич Римский-Корсаков</td><td>1853 – после 1881</td><td>Список рода Корсаковых; сайт lavarinka.2cats.club <span class="tag ok">по документу</span></td></tr>
+    <tr id="rel-child-3"><td>сын</td><td>Дмитрий Николаевич Римский-Корсаков</td><td>1855–1890</td><td>Метрическая запись о смерти 1890 г.; сайт lavarinka.2cats.club <span class="tag ok">по документу</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="small">Даты приведены по юлианскому календарю, как в русских метрических книгах. Имена сохранены в исходном написании; в OCR-текстах встречаются варианты «Мерчасов», «Мергазов», «Крекшина/Крешкина/Куклина».</p>
+
+<h2 id="mother-line">Материнская линия: Мальшины, Черепановы, Крекшины</h2>
+<p>До сих пор мать Варвары Дмитриевны оставалась неизвестной. Теперь её имя установлено по двум документам, которые независимо называют невесту дочерью одной и той же женщины.</p>
+
+<h3>Запись о браке 1833 года</h3>
+<p>В метрической книге церкви Николая Чудотворца Явленного (Николоявленской) в Москве, в части о бракосочетавшихся за 1833 год, записано:</p>
+<blockquote>«Господинъ дмитрій васильичъ корнетъ, Мергасовъ первымъ бракомъ 22 лѣтъ; понялъ за себя дѣвицу Анну Петровну, Мальшину, <b>дочь Коллежской совѣтницы Варвары Афонасьевны крекшиной</b> прихожанины къ Николоявленской церкви. О коихъ и обыскъ чиненъ былъ съ поручительствомъ…»</blockquote>
+<p>Там же, среди поручителей: «Фавста Петрова Мергасова и лейбъ гвардіи Преображенскаго полку порутчикъ Николай Ивановъ Мергасовъ. По невѣстѣ: Мать ея Коллежская совѣтница Варвара Афонасьевна Крекшина». Источник: <b>ЦГА Москвы, ф. 203, оп. 745, д. 300, л. 792</b>.</p>
+
+<h3>Брачный обыск 1833 года</h3>
+<p>В деле о браке сохранился обыск, датированный <b>29 января 1833 года</b>. В нём сказано, что обыскивали «о состоящемъ въ должности Адъютанта Господина Главнокомандующаго дѣйствующею арміею, Лейбъ Гвардіи, Гусарскаго, Полка о Господинѣ Дмитріи Васильевичѣ Корнетѣ Мерчасовѣ и дѣвицѣ Анны Петровнѣ Мальшиной дочери Коллежской совѣтницы варвары Афанасьевой Крекшиной». Далее: «невѣста вступаетъ въ бракъ съ согласія и дозволенія своей вышеозначенной матери варвары Афонасьевны Крекшиной»; жениху 22 года, невесте 17 лет. Разрешение на брак от Паскевича датировано 30 декабря 1832 года, № 796. Источник: <b>ЦГА Москвы, ф. 2125, оп. 3, д. 189, лл. 90–91</b>.</p>
+
+<p>Таким образом, <b>Анна Петровна Мальшина</b> — дочь Петра Алексеевича Мальшина и Варвары Афанасьевны Черепановой. Её отец умер в 1821 году; мать в 1827 году вышла вторым браком за коллежского советника Николая Ивановича Крекшина. Именно поэтому в записи 1833 года Анна названа дочерью «коллежской советницы Крекшиной», а не «Мальшиной»: фамилия матери к тому времени была уже Крекшина.</p>
+
+<h3>Брак Петра Мальшина и Варвары Черепановой, 1809 год</h3>
+<p>В метрической книге той же Николоявленской церкви за 1809 год:</p>
+<blockquote>«Женился надворной Совѣтникъ и ковалеръ Петръ Алексеевичъ Мальшинъ вдовецъ вторымъ бракомъ… понялъ за себя дѣвицу варвару Афонасьевну Черепанову, имѣющую жительство въ Приходѣ оной Николоявленской церкви въ собственномъ домѣ Ея матери Коллежской совѣтницы Афимьи Афонасьевой…»</blockquote>
+<p>Источник: <b>ЦГА Москвы, ф. 203, оп. 745, д. 169, л. 144</b>. Мать Варвары Афанасьевны — коллежская советница <b>Афимья Анисимовна (в других записях Афанасьевна) Черепанова</b>, жившая в собственном доме в Николоявленском приходе. Её мужа, коллежского советника Черепанова, звали не Афанасием — Афанасьевна здесь отчество Варвары, — и его имя пока не найдено.</p>
+
+<h3>Второй брак Варвары Афанасьевны, 1827 год</h3>
+<p>В 1827 году вдова надворного советника Варвара Афанасьевна Мальшина, 45 лет, вышла замуж за коллежского советника Николая Ивановича Крекшина, 42 лет, для которого это был первый брак. Источник: <b>ЦГА Москвы, ф. 203, оп. 745, д. 265А, л. 445</b>. В 1830-х — 1840-х годах Крекшин служил псковским уездным предводителем дворянства и дослужился до статского советника; его жена фигурирует в московских метриках как «статская советница Варвара Афанасьевна Крекшина».</p>
+
+<h3>Мальшины: от Данилы до Петра Алексеевича</h3>
+<p>Долгоруковская родословная таблица (фрагменты 232941 и 307441 на rgfond.ru) выводит род Мальшиных от <b>Данилы Мальшина</b> (третья четверть XVI века) через Кузьму Даниловича, Исая Кузьмича, Епифана Исаевича, Назара Епифановича и Алексея Назаровича к <b>Петру Алексеевичу Мальшину (1752–1821)</b>. Пётр Алексеевич был надворным советником и кавалером, владел сёлами <b>Большие Березники</b> и <b>Починки</b> в Карсунском уезде Симбирской губернии. Его первая жена — <b>Ирина Максимовна Рубцова</b> (1762–1809). От второго брака с Варварой Черепановой родилась, в частности, Анна Петровна.</p>
+<p>В таблице названы дочери Мария (1803–1855, за генерал-майором П. Я. Куприяновым), Елизавета (за штабс-ротмистром П. И. Пукаловым) и Екатерина (1810–1839, за А. Н. Араповым). Анны в сохранившемся фрагменте нет, но первичные записи 1833 года доказывают её место в семье; таблица в этом поколении неполна. Екатерина, родившаяся в 1810 году уже после смерти Ирины Рубцовой, должна быть дочерью второго брака.</p>
+
+<h3>Симбирское имение и Римские-Корсаковы</h3>
+<p>Мальшины владели <b>Починками</b> в Карсунском уезде. С 1850-х годов та же деревня записана за Римскими-Корсаковыми: «господина Римско-Корсакова крестьянин, село Починки» (1852), позднее — имения Н. Н. и Д. Н. Римских-Корсаковых (1889–1906). Это указывает на путь, которым материнское наследство Варвары Дмитриевны перешло к её сыновьям. <span class="tag maybe">вероятно</span></p>
+
+<h2 id="father-line">Отцовская линия: Мергасовы</h2>
+<p>Наиболее подробный опубликованный очерк — «История усадьбы Ершино и его владельцев» (kraevedclub.ru; копии на lavarinka.2cats.club и alferovo.ru). По нему и по документам:</p>
+<ul>
+  <li><b>Василий Иванович Мергасов</b> (ок. 1772/73 – 1842) — подпоручик, сотенный командир Вяземского ополчения 1812 года, владелец сельца Ершино Вяземского уезда. В 1807 году ему было 34 года; в 1842 году он умер в возрасте 70 лет: «Умерший: Василий Иванов Мергасов, подпоручик, деревня Желудкова, 70» (<b>ГАСО, ф. 48, оп. 1, д. 1868, л. 124</b>).</li>
+  <li><b>Фавста Петровна Мергасова</b> — его жена. Она пережила мужа и обоих сыновей; в 1850 году была поручительницей на свадьбе внучки. Её девичья фамилия в найденных документах не встречается; утверждение сайта о фамилии «Сысоева» пока не подтверждено. <span class="tag no">не установлено</span></li>
+  <li><b>Дмитрий Васильевич Мергасов</b> (22 октября 1810 – между 1835 и 1843) — корнет лейб-гвардии Гусарского полка, исполняющий должность адъютанта главнокомандующего действующей армией (Паскевича). 28 августа 1835 года он ещё выступал поручителем на московской свадьбе в чине гвардии поручителя (<b>ЦГА Москвы, ф. 203, оп. 745, д. 308, л. 1183</b>); в записях 1836–1841 годов о нём уже говорят как об умершем (<b>ф. 2122, оп. 1, д. 1315, л. 96</b>). Точная дата и место смерти не найдены.</li>
+  <li><b>Александр Васильевич Мергасов</b> (1815 – между 1847 и 1850) — брат Дмитрия, поручик; в 1842 году женился на Прасковье Аверкиевне Гурландзе. Его сын Николай Александрович в 1851 году получил Ершино при разделе бабушкиного имения.</li>
+</ul>
+<p>Очерк возводит род к <b>Петру Елизарову</b>, получившему поместье в Галицком уезде по указу царя Михаила Фёдоровича в 1635 году, и далее к Осипу Петровичу, Стахию Осиповичу, Ивану и Фёдору Стахиевичам; к этой семье принадлежал и архитектор <b>Иван Стахиевич Мергасов</b> (1710 – ?). Вяземская ветвь появляется в 1779 году как братья Алексей, Николай и Василий Ивановичи Мергасовы. Точное документальное звено между галицкой линией XVII века и вяземской ветвью в очерке не показано, поэтому ранние поколения следует считать вероятными, а не доказанными. <span class="tag maybe">ранние звенья — вероятно</span></p>
+
+<h2 id="birth">Дата и место рождения</h2>
+<h3>Дата: 1 ноября 1833 года</h3>
+<p>Против даты «1 февраля 1833 года», встречающейся в Rodovid и в книге Андреа Бискаро, говорит метрическая запись о браке 1850 года: там Варваре записано <b>16 лет</b>. В феврале 1833 года она была бы на 17-м году. Кроме того, брачный обыск её родителей датирован 29 января 1833 года, а 1 ноября 1833 года — ровно девять месяцев спустя. Дата «1 февраля», вероятнее всего, появилась из смешения с датой венчания родителей или с календарным пересчётом. <span class="tag ok">подтверждено</span></p>
+
+<h3>Место: Варшава — наиболее вероятно, но не доказано</h3>
+<p>За Варшаву говорят три обстоятельства: отец в 1833 году служил в Варшаве при Паскевиче; семейная традиция и основные онлайн-родословные (Rodovid, Find a Grave, WikiTree, MyHeritage) называют Варшаву; наконец, в московской приходской книге Николоявленской церкви за ноябрь 1833 года, где должны были крестить ребёнка, если бы он родился в Москве, <b>крещения Мергасовой нет</b>. На странице зафиксированы рождения 1 и 8 ноября 1833 года (Екатерина Козырева и Варвара Соболева) — но не Варвары Мергасовой (<b>ЦГА Москвы, ф. 203, оп. 745, д. 335, л. 38</b>). Это отрицательное доказательство, но оно ослабляет московскую версию.</p>
+<p>Против Варшавы говорит то, что первичная варшавская запись 1833 года пока не найдена: православный приход Святой Троицы на Подвале имеет сохранившиеся книги государственной регистрации только с 1834 года, а более ранние церковные книги могут находиться в консисторских или военно-церковных фондах. Москва также не исключена: Анна, которой было 17 лет, могла остаться у матери в Москве на время родов. <span class="tag maybe">вероятно</span></p>
+<p><b>Решающий следующий источник</b> — французская гражданская запись о смерти 18 декабря 1878 года в Ницце: она обычно указывает место рождения. Регистры хранятся в архиве департамента Приморские Альпы (archives06.fr), который закрыт для доступа из-за пределов Франции; запись нужно смотреть из Франции. Русская церковная запись о смерти в Ницце (<b>ЦГИА СПб, ф. 19, оп. 123, д. 34, лл. 216 об.–217</b>) называет её «вдовой церемониймейстера Двора Его Императорского Величества Варвары Дмитриевны Римской Корсаковой», причина смерти — «от удара», но места рождения не содержит.</p>
+<p><b>Кострома</b> — распространённая интернет-ошибка, основанная на костромских вотчинах Мергасовых XVII–XVIII веков. К 1800 году вяземская ветвь жила в Ершине, и нет свидетельств, что Дмитрий или Анна были в Костроме в 1833 году. Одна из записей Find a Grave даже противоречит сама себе: в поле места рождения стоит Варшава, а в биографии повторяется костромская история. <span class="tag no">есть противоречия</span></p>
+
+<h2 id="chronology">Хронология</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Хронологическая таблица; при необходимости прокручивается">
+<table>
+  <thead><tr><th scope="col">Когда</th><th scope="col">Что и где</th><th scope="col">Надёжность</th></tr></thead>
+  <tbody>
+    <tr><td class="d">1752</td><td>Родился Пётр Алексеевич Мальшин, дед Варвары по матери</td><td class="t"><span class="tag ok">по документам</span></td></tr>
+    <tr><td class="d">ок. 1772/73</td><td>Родился Василий Иванович Мергасов, дед по отцу</td><td class="t"><span class="tag ok">по документам</span></td></tr>
+    <tr><td class="d">июнь 1809</td><td>Пётр Мальшин, вдовец, венчался с Варварой Афанасьевной Черепановой в Николоявленской церкви, Москва</td><td class="t"><span class="tag ok">по документу</span></td></tr>
+    <tr><td class="d">22 октября 1810</td><td>Родился Дмитрий Васильевич Мергасов; крещён в Сережани</td><td class="t"><span class="tag ok">по документам</span></td></tr>
+    <tr><td class="d">ок. 1815/16</td><td>Родилась Анна Петровна Мальшина (в 1833 году ей 17 лет)</td><td class="t"><span class="tag ok">по документу</span></td></tr>
+    <tr><td class="d">31 марта 1821</td><td>Умер Пётр Алексеевич Мальшин</td><td class="t"><span class="tag ok">по документам</span></td></tr>
+    <tr><td class="d">1827</td><td>Варвара Афанасьевна Мальшина вышла замуж за Н. И. Крекшина</td><td class="t"><span class="tag ok">по документу</span></td></tr>
+    <tr><td class="d">30 декабря 1832</td><td>Паскевич разрешил Дмитрию Мергасову вступить в брак (№ 796)</td><td class="t"><span class="tag ok">по документу</span></td></tr>
+    <tr><td class="d">29 января 1833</td><td>Брачный обыск Дмитрия Мергасова и Анны Мальшиной; вскоре — венчание</td><td class="t"><span class="tag ok">по документу</span></td></tr>
+    <tr><td class="d">1 ноября 1833</td><td>Родилась Варвара Дмитриевна; вероятное место — Варшава</td><td class="t"><span class="tag ok">дата</span> <span class="tag maybe">место</span></td></tr>
+    <tr><td class="d">2 февраля 1835</td><td>Дмитрий Мергасов уволен со службы штабс-ротмистром «по домашним обстоятельствам»</td><td class="t"><span class="tag ok">по документу</span></td></tr>
+    <tr><td class="d">28 августа 1835</td><td>Дмитрий Мергасов ещё жив: поручитель на московской свадьбе, гвардии поручик</td><td class="t"><span class="tag ok">по документу</span></td></tr>
+    <tr><td class="d">1836–1841</td><td>Дмитрий Мергасов назван умершим в московской записи</td><td class="t"><span class="tag ok">по документу</span></td></tr>
+    <tr><td class="d">1842</td><td>Умер Василий Иванович Мергасов, 70 лет</td><td class="t"><span class="tag ok">по документу</span></td></tr>
+    <tr><td class="d">1843</td><td>Варвара Дмитриевна, 10 лет, значится владелицей крестьян в Алфёрове, Куракине и Горлове</td><td class="t"><span class="tag ok">по документу</span></td></tr>
+    <tr><td class="d">29 мая 1850</td><td>Варвара Дмитриевна, 16 лет, венчалась с Николаем Сергеевичем Римским-Корсаковым</td><td class="t"><span class="tag ok">по документу</span></td></tr>
+    <tr><td class="d">23 июля 1851</td><td>Утверждён раздел имения Фавсты Петровны между Варварой и Николаем Александровичем Мергасовым</td><td class="t"><span class="tag ok">по документу</span></td></tr>
+    <tr><td class="d">1851, 1853, 1855</td><td>Родились сыновья Сергей, Николай и Дмитрий</td><td class="t"><span class="tag ok">по документу</span></td></tr>
+    <tr><td class="d">1861</td><td>Варвара Дмитриевна уехала во Францию; около этого времени умерла Фавста Петровна</td><td class="t"><span class="tag ok">по документам</span></td></tr>
+    <tr><td class="d">1864</td><td>Винтерхальтер написал парижский портрет (музей Орсе)</td><td class="t"><span class="tag ok">по документу</span></td></tr>
+    <tr><td class="d">18 декабря 1878</td><td>Варвара Дмитриевна умерла в Ницце; похоронена на кладбище Кокад</td><td class="t"><span class="tag ok">по документу</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="documents">Документы о человеке</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица документов; при необходимости прокручивается">
+<table>
+  <thead><tr><th scope="col">Документ</th><th scope="col">Когда и кем составлен</th><th scope="col">Что из него следует</th><th scope="col">Где хранится</th></tr></thead>
+  <tbody>
+    <tr><td>Метрическая запись о браке Д. В. Мергасова и А. П. Мальшиной</td><td>1833 г., Николоявленская церковь, Москва</td><td>Анна — дочь В. А. Крекшиной; Фавста Мергасова — поручительница</td><td>ЦГА Москвы, ф. 203, оп. 745, д. 300, л. 792</td></tr>
+    <tr><td>Брачный обыск Д. В. Мергасова и А. П. Мальшиной</td><td>29 января 1833 г., Москва</td><td>Жениху 22, невесте 17; согласие матери; разрешение Паскевича</td><td>ЦГА Москвы, ф. 2125, оп. 3, д. 189, лл. 90–91</td></tr>
+    <tr><td>Метрическая запись о браке П. А. Мальшина и В. А. Черепановой</td><td>июнь 1809 г., Николоявленская церковь, Москва</td><td>Варвара — дочь коллежской советницы Афимьи Черепановой</td><td>ЦГА Москвы, ф. 203, оп. 745, д. 169, л. 144</td></tr>
+    <tr><td>Метрическая запись о браке В. А. Мальшиной и Н. И. Крекшина</td><td>1827 г., Николоявленская церковь, Москва</td><td>Варваре 45 лет; она вдова Мальшина</td><td>ЦГА Москвы, ф. 203, оп. 745, д. 265А, л. 445</td></tr>
+    <tr><td>Метрическая запись о браке В. Д. Мергасовой и Н. С. Римского-Корсакова</td><td>29 мая 1850 г., Вознесенская церковь на Царицыной улице, Москва</td><td>Невесте 16, жениху 21; отец невесты умер; поручительница — бабка Фавста</td><td>ЦГА Москвы, ф. 203, оп. 745, д. 458, л. 415</td></tr>
+    <tr><td>Запись о смерти Василия Ивановича Мергасова</td><td>1842 г., Сережанская церковь, Вяземский уезд</td><td>Умер в 70 лет</td><td>ГАСО, ф. 48, оп. 1, д. 1868, л. 124</td></tr>
+    <tr><td>Ревизская сказка Больших Березников</td><td>1834 г., Карсунский уезд, Симбирская губерния</td><td>Пётр Алексеевич Мальшин умер в 1821 году</td><td>ГАУО, ф. 156, оп. 2, д. 167, лл. 268, 278</td></tr>
+    <tr><td>Метрическая запись о смерти В. Д. Римской-Корсаковой</td><td>1878 г., православная церковь в Ницце</td><td>«Вдова церемониймейстера…», причина «от удара»</td><td>ЦГИА СПб, ф. 19, оп. 123, д. 34, лл. 216 об.–217</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="doc-grid">
+  <figure class="docfig">
+    <img src="images/doc_1833_marriage.jpg" alt="Страница метрической книги 1833 года с записью о браке Дмитрия Мергасова и Анны Мальшиной">
+    <figcaption><b>1833, л. 792.</b> Метрическая книга Николоявленской церкви, часть о бракосочетавшихся. Запись о браке Д. В. Мергасова и А. П. Мальшиной. ЦГА Москвы, ф. 203, оп. 745, д. 300. Превью скана из «Поиска по архивам» Яндекса.</figcaption>
+  </figure>
+  <figure class="docfig">
+    <img src="images/doc_1833_marriage_search.jpg" alt="Страница брачного обыска 1833 года">
+    <figcaption><b>1833, лл. 90–91.</b> Брачный обыск: жениху 22 года, невесте 17 лет, согласие матери Варвары Афанасьевны Крекшиной. ЦГА Москвы, ф. 2125, оп. 3, д. 189. Превью скана из «Поиска по архивам» Яндекса.</figcaption>
+  </figure>
+  <figure class="docfig">
+    <img src="images/doc_1850_marriage.jpg" alt="Страница метрической книги 1850 года с записью о браке Варвары Мергасовой и Николая Римского-Корсакова">
+    <figcaption><b>1850, л. 415.</b> Метрическая книга Вознесенской церкви на Царицыной улице: брак В. Д. Мергасовой (16 лет) и Н. С. Римского-Корсакова (21 год). ЦГА Москвы, ф. 203, оп. 745, д. 458. Превью скана из «Поиска по архивам» Яндекса.</figcaption>
+  </figure>
+  <figure class="docfig">
+    <img src="images/doc_1833_birth_register.jpg" alt="Страница метрической книги за ноябрь 1833 года с записями о родившихся">
+    <figcaption><b>1833, л. 38.</b> Ноябрьская страница книги о родившихся Николоявленской церкви: 1 ноября — Екатерина Козырева, 8 ноября — Варвара Соболева. Крещения Варвары Мергасовой нет — отрицательное свидетельство против московского рождения. ЦГА Москвы, ф. 203, оп. 745, д. 335.</figcaption>
+  </figure>
+</div>
+
+<h2 id="photos">Фотографии и портреты</h2>
+<div class="photos">
+  <figure>
+    <img src="images/varvara_levitsky.jpg" alt="Фотография Варвары Дмитриевны Римской-Корсаковой">
+    <figcaption><b>В. Д. Римская-Корсакова.</b> Фотография 1858–1859 гг. (светопись Левицкого). Общественное достояние; изображение с Wikimedia Commons.</figcaption>
+  </figure>
+  <figure>
+    <img src="images/grave_nice_web.jpg" alt="Могила Варвары Дмитриевны Римской-Корсаковой на кладбище Кокад в Ницце">
+    <figcaption><b>Могила на кладбище Кокад, Ницца.</b> Участок 279; рядом похоронен сын Дмитрий. Фотография с сайта lavarinka.2cats.club.</figcaption>
+  </figure>
+</div>
+
+<h2>Нестыковки в документах</h2>
+<ul>
+  <li><b>Дата рождения: 1 февраля или 1 ноября 1833 года.</b> Rodovid и книга Бискаро дают 1 февраля; сайт и Алфёровский очерк — 1 ноября. Запись 1850 года о браке (16 лет) и девятимесячный интервал после обыска 29 января 1833 года поддерживают 1 ноября. Что различит окончательно: варшавская или ниццкая запись с точной датой рождения.</li>
+  <li><b>Венчание 1850 года: 28 или 29 мая; Путинки или Вознесенская церковь.</b> Сайт указывает 28 мая и церковь Рождества Богородицы в Путинках; найденная метрическая запись — 29 мая, Вознесенская церковь на Царицыной улице. Нужно сверить с копией РГИА (ф. 1343, оп. 28, д. 1677, лл. 19–20), которую цитирует сайт.</li>
+  <li><b>Место рождения: Варшава, Москва или Кострома.</b> Онлайн-родословные — Варшава; очерк Третьяковой — Кострома; московская приходская книга ноября 1833 года не содержит крещения. Наиболее вероятна Варшава, но первичная запись не найдена.</li>
+  <li><b>Девичья фамилия Фавсты Петровны.</b> Сайт называет её «Сысоевой»; в найденных метриках и ревизских сказках девичья фамилия не встречается. Нужен отдельный поиск по роду Сысоевых в Вяземском уезде.</li>
+  <li><b>Долгоруковская таблица неполна.</b> В ней нет Анны Петровны, а Екатерина (1810–1839) может быть дочерью второго брака Петра Мальшина. Таблицу нужно сверить с архивным делом о дворянстве Мальшиных.</li>
+  <li><b>Дата смерти: 18 или 30 декабря 1878 года.</b> Русская церковная запись и сайт дают 18 декабря; итальянская рецензия на книгу Бискаро — 30 декабря. Предпочтительна дата первичной русской записи; французский акт может уточнить.</li>
+</ul>
+
+<h2>Что можно сделать дальше</h2>
+<h3>Оставшиеся проверки</h3>
+<ul>
+  <li><b>Французская запись о смерти в Ницце, 18 декабря 1878 года.</b> Архив департамента Приморские Альпы (archives06.fr): акт должен назвать место рождения. Доступ из-за пределов Франции закрыт; нужен французский IP или запрос в архив.</li>
+  <li><b>Варшавские православные книги 1833 года.</b> Приход Святой Троицы на Подвале; государственные книги начинаются с 1834 года, поэтому искать нужно консисторские и военно-церковные фонды, а также записи полевой церкви штаба Паскевича (РГВИА).</li>
+  <li><b>Смерть Анны Петровны Мальшиной, 1833–1843.</b> Московские книги Николоявленской церкви и варшавские книги; если она умерла вскоре после родов, это объяснит воспитание Варвары у бабушки.</li>
+  <li><b>Послужной список и смерть Дмитрия Васильевича Мергасова.</b> РГВИА/РГИА; формулярный список должен содержать сведения о жене и детях.</li>
+  <li><b>Копия записи о браке 1850 года в РГИА</b> (ф. 1343, оп. 28, д. 1677, лл. 19–20) — для сверки даты и церкви.</li>
+</ul>
+<h3>Архивные запросы</h3>
+<ul>
+  <li><b>ЦГА Москвы:</b> ф. 203, оп. 745, д. 300, л. 792; д. 458, л. 415; д. 169, л. 144; д. 265А, л. 445; ф. 2125, оп. 3, д. 189, лл. 90–91.</li>
+  <li><b>ГАСО (Смоленск):</b> ф. 48, оп. 1, д. 1868, л. 124; метрические книги Сережани и Третьякова за 1833–1843 гг.</li>
+  <li><b>ГАУО (Ульяновск):</b> ф. 156, оп. 2, д. 167, лл. 268, 278; ревизские сказки Больших Березников и Починок.</li>
+  <li><b>РГИА:</b> ф. 1343 (Департамент герольдии) — дело о дворянстве Мальшиных; ф. 1343, оп. 28, д. 1677.</li>
+  <li><b>РГВИА:</b> послужной список Д. В. Мергасова, лейб-гвардии Гусарский полк, 1827–1835 гг.</li>
+</ul>
+<h3>Публикации</h3>
+<ul>
+  <li>Книга Г. Кублицкого «Мальшины» (2021) — возможная полная родословная; в открытом доступе найти не удалось.</li>
+  <li>Долгоруковская таблица Мальшиных (rgfond.ru, фрагменты 232941 и 307441) — сверить с архивным делом о дворянстве.</li>
+  <li>Andrea Biscàro, «L'amante di se stessa. Vita di Madame Rimsky-Korsakov» (Graphe.it, 2018) — биография и французский контекст; дата рождения 1 февраля требует проверки.</li>
+</ul>
+
+<h2 id="sources">Источники</h2>
+<ol class="src">
+  <li id="source-1"><b>ЦГА Москвы, ф. 203, оп. 745, д. 300, л. 792.</b> Метрическая книга церкви Николая Чудотворца Явленного (Николоявленской), Москва, 1833 г., часть о бракосочетавшихся. Запись о браке Д. В. Мергасова и А. П. Мальшиной. <a href="https://yandex.ru/archive">Поиск по архивам</a></li>
+  <li id="source-2"><b>ЦГА Москвы, ф. 2125, оп. 3, д. 189, лл. 90–91.</b> Брачный обыск Д. В. Мергасова и А. П. Мальшиной, 29 января 1833 г. Возраст, согласие матери, разрешение Паскевича. <a href="https://yandex.ru/archive">Поиск по архивам</a></li>
+  <li id="source-3"><b>ЦГА Москвы, ф. 203, оп. 745, д. 169, л. 144.</b> Метрическая книга Николоявленской церкви, 1809 г. Брак П. А. Мальшина и В. А. Черепановой. <a href="https://yandex.ru/archive">Поиск по архивам</a></li>
+  <li id="source-4"><b>ЦГА Москвы, ф. 203, оп. 745, д. 265А, л. 445.</b> Метрическая книга Николоявленской церкви, 1827 г. Брак В. А. Мальшиной и Н. И. Крекшина. <a href="https://yandex.ru/archive">Поиск по архивам</a></li>
+  <li id="source-5"><b>ЦГА Москвы, ф. 203, оп. 745, д. 458, л. 415.</b> Метрическая книга Вознесенской церкви на Царицыной улице, Москва, 1850 г. Брак В. Д. Мергасовой и Н. С. Римского-Корсакова. <a href="https://yandex.ru/archive">Поиск по архивам</a></li>
+  <li id="source-6"><b>ЦГА Москвы, ф. 203, оп. 745, д. 308, л. 1183.</b> Запись 1835 г.: Д. В. Мергасов жив, гвардии поручик, поручитель на свадьбе. <a href="https://yandex.ru/archive">Поиск по архивам</a></li>
+  <li id="source-7"><b>ЦГА Москвы, ф. 2122, оп. 1, д. 1315, л. 96.</b> Запись 1836–1841 гг. о «умершем г-не Дмитрии Васильеве Мергасове». <a href="https://yandex.ru/archive">Поиск по архивам</a></li>
+  <li id="source-8"><b>ЦГА Москвы, ф. 203, оп. 745, д. 335, л. 38.</b> Метрическая книга Николоявленской церкви, 1833 г., часть о родившихся; ноябрьская страница. <a href="https://yandex.ru/archive">Поиск по архивам</a></li>
+  <li id="source-9"><b>ГАСО, ф. 48, оп. 1, д. 1868, л. 124.</b> Метрическая книга Сережанской церкви, 1842 г. Смерть Василия Ивановича Мергасова, 70 лет. <a href="https://yandex.ru/archive">Поиск по архивам</a></li>
+  <li id="source-10"><b>ГАУО, ф. 156, оп. 2, д. 167, лл. 268, 278.</b> Ревизская сказка Больших Березников, 1834 г. «Пётр Алексеевич Мальшин умер в 1821 году». <a href="https://yandex.ru/archive">Поиск по архивам</a></li>
+  <li id="source-11"><b>ЦГИА СПб, ф. 19, оп. 123, д. 34, лл. 216 об.–217.</b> Метрическая книга православной церкви в Ницце, 1878 г. Смерть В. Д. Римской-Корсаковой. <a href="https://spbarchives.ru/infres/-/archive/cgia/19/123/34">spbarchives.ru</a></li>
+  <li id="source-12">«История усадьбы Ершино и его владельцев». <a href="https://www.kraevedclub.ru/index.php?option=com_content&amp;view=article&amp;id=84:2015-04-07-08-17-58&amp;catid=31:--&amp;Itemid=63">kraevedclub.ru</a>; копии: <a href="https://lavarinka.2cats.club/wp-content/uploads/2025/04/Ershino_1.pdf">Ershino_1.pdf</a>, <a href="https://lavarinka.2cats.club/wp-content/uploads/2025/04/Ershino_2.pdf">Ershino_2.pdf</a>; <a href="http://alferovo.ru/ershino.html">alferovo.ru</a></li>
+  <li id="source-13">«Варвара Дмитриевна Римская-Корсакова». <a href="http://alferovo.ru/mergasovavd.html">alferovo.ru/mergasovavd.html</a>, обновлено 15.10.2024.</li>
+  <li id="source-14">Биографический сайт <a href="https://lavarinka.2cats.club/">lavarinka.2cats.club</a> — хронология, документы, портреты, ссылки на архивы.</li>
+  <li id="source-15">Долгоруковская родословная таблица «Мальшины», фрагменты 232941 и 307441. <a href="http://rgfond.ru/rod/307441/text">rgfond.ru</a> (на момент проверки сайт ограничивал частоту запросов).</li>
+  <li id="source-16">Andrea Biscàro. <i>L'amante di se stessa. Vita di Madame Rimsky-Korsakov</i>. Graphe.it, 2018.</li>
+  <li id="source-17">Л. Третьякова. <i>Красавицы не умирают</i> — популярный очерк; костромская версия происхождения не подтверждена документами.</li>
+  <li id="source-18">Rodovid (<a href="https://en.rodovid.org/wk/Person:582692">Person:582692</a>), Find a Grave (<a href="https://www.findagrave.com/memorial/120524004/varvara-dmitrievna-rimsky_korsakov_properly_rimskaya_korsakova_">memorial 120524004</a>), WikiTree (<a href="https://www.wikitree.com/wiki/Mergasova-1">Mergasova-1</a>), MyHeritage — генеалогические сводки; место рождения Варшава, даты расходятся.</li>
+</ol>
+<p class="small">Изображения: портреты Винтерхальтера и фотография Левицкого — общественное достояние, Wikimedia Commons; фотография могилы — с сайта lavarinka.2cats.club; сканы документов — превью из «Поиска по архивам» Яндекса, приведены как исследовательские иллюстрации. Архивные шифры и цитаты сохранены; при публикации сверяйте чтения с оригиналами.</p>
+
+</main>
+
+<footer class="report-footer"><span>Дело Barbe · Исследование происхождения В. Д. Римской-Корсаковой</span><a href="#top">К началу ↑</a></footer>
+</div>
+</body>
+</html>
