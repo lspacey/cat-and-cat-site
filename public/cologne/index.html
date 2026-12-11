@@ -1,0 +1,2408 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>200 вариантов. Один маршрут — Кёльн, декабрь 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{
+  --bg:#eef1f4; --paper:#fbfcfd; --ink:#14181f; --muted:#5d6875;
+  --line:#c8d1db; --accent:#1f4fd1; --accent2:#e4572e; --ok:#0f766e;
+  --chip:#e2e7ed; --shadow:0 14px 40px rgba(20,35,55,.08);
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --display:"Space Grotesk","IBM Plex Sans",ui-sans-serif,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11151b; --paper:#171d25; --ink:#eef2f7; --muted:#9aa7b6;
+    --line:#2b3542; --accent:#7aa2ff; --accent2:#ff8a66; --ok:#5eead4;
+    --chip:#202833; --shadow:0 14px 40px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:48px 48px;opacity:.16}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 96px}
+.topnav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:18px;justify-content:space-between;
+  padding:10px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.brand{font:600 13px/1 var(--mono);color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.brand b{color:var(--accent)}
+.navlinks{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.navlinks a{font:500 12.5px/1 var(--mono);color:var(--muted);text-decoration:none;padding:5px 0;border-bottom:1px solid transparent}
+.navlinks a:hover{color:var(--accent);border-color:var(--accent)}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:end;padding:64px 0 26px;border-bottom:1px solid var(--line)}
+.kicker{font:500 12px/1.3 var(--mono);color:var(--accent);margin:0 0 14px;letter-spacing:.02em}
+h1{font:600 clamp(38px,6vw,72px)/.98 var(--display);letter-spacing:-.045em;margin:0 0 18px;max-width:13ch}
+.lede{font-size:clamp(17px,2vw,21px);line-height:1.45;color:var(--muted);max-width:64ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.meta span{font:500 12px/1.4 var(--mono);background:var(--chip);border:1px solid var(--line);border-radius:4px;padding:6px 9px;color:var(--muted)}
+.brief{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);padding:18px 18px 14px;position:relative}
+.brief::before,.brief::after{content:"";position:absolute;width:14px;height:14px;border-color:var(--accent);border-style:solid}
+.brief::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.brief::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.brief h2{font:600 12px/1.2 var(--mono);color:var(--accent);margin:0 0 12px;letter-spacing:.04em}
+.brief dl{margin:0;display:grid;grid-template-columns:1fr 1.35fr;gap:0;font-size:13.5px}
+.brief dt{color:var(--muted);padding:7px 0;border-top:1px dashed var(--line)}
+.brief dd{margin:0;padding:7px 0;border-top:1px dashed var(--line);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 8px}
+.stat{background:var(--paper);border:1px solid var(--line);padding:14px 16px;box-shadow:var(--shadow)}
+.stat b{display:block;font:600 30px/1 var(--display);color:var(--accent);letter-spacing:-.04em}
+.stat small{display:block;margin-top:6px;color:var(--muted);font-size:12.5px;line-height:1.35}
+.insight{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--accent2);padding:18px 20px;margin:18px 0 8px;box-shadow:var(--shadow)}
+.insight p{margin:.35em 0}
+.insight strong{font-weight:600}
+h2.sec{font:600 clamp(27px,3.6vw,40px)/1.05 var(--display);letter-spacing:-.03em;margin:64px 0 8px;max-width:20ch}
+.subsec{font:600 22px/1.2 var(--display);letter-spacing:-.02em;margin:34px 0 4px}
+.mini{color:var(--muted);font-size:14px;margin:0 0 12px;max-width:70ch}
+.sec-note{color:var(--muted);max-width:76ch;margin:0 0 22px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.box{background:var(--paper);border:1px solid var(--line);padding:16px 17px;box-shadow:var(--shadow)}
+.box h3{font:600 18px/1.25 var(--display);margin:0 0 8px;letter-spacing:-.015em}
+.box p{margin:.4em 0;font-size:14.6px}
+.box .label{font:500 11px/1.2 var(--mono);color:var(--accent);margin-bottom:6px}
+.box ul{margin:.4em 0;padding-left:18px}
+.box li{margin:.3em 0}
+.diag{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.diag .box:first-child{border-top:4px solid var(--ok)}
+.diag .box:last-child{border-top:4px solid var(--accent2)}
+.track{background:var(--paper);border:1px solid var(--line);padding:18px 18px 14px;box-shadow:var(--shadow);position:relative}
+.track.recommended{border-color:var(--accent);border-top-width:5px}
+.track .ribbon{position:absolute;top:0;right:0;background:var(--accent);color:#fff;font:600 10.5px/1 var(--mono);padding:6px 9px}
+.track h3{font:600 22px/1.15 var(--display);margin:2px 0 4px;letter-spacing:-.02em}
+.track .sub{font:500 12px/1.4 var(--mono);color:var(--muted);margin-bottom:10px}
+.track p{font-size:14.8px;margin:.4em 0}
+.track .rows{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;font-size:13.4px}
+.track .rows div{display:grid;grid-template-columns:78px 1fr;gap:8px;padding:4px 0}
+.track .rows b{font:600 11px/1.4 var(--mono);color:var(--accent)}
+.card{background:var(--paper);border:1px solid var(--line);padding:17px 18px;box-shadow:var(--shadow);break-inside:avoid}
+.card .ref{font:600 11px/1.2 var(--mono);color:var(--accent2);margin-bottom:6px}
+.card h3{font:600 19px/1.22 var(--display);margin:0 0 6px;letter-spacing:-.015em}
+.card p{margin:.45em 0;font-size:14.6px}
+.card .why{color:var(--muted)}
+.card .rows{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:13.2px}
+.card .rows div{display:grid;grid-template-columns:82px 1fr;gap:8px;padding:4px 0}
+.card .rows b{font:600 11px/1.4 var(--mono);color:var(--accent)}
+.timeline{list-style:none;padding:0;margin:20px 0;display:grid;gap:0}
+.timeline li{position:relative;padding:0 0 18px 30px;border-left:2px solid var(--line);margin-left:8px}
+.timeline li:last-child{border-color:transparent}
+.timeline li::before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.timeline b{display:block;font:600 12px/1.3 var(--mono);color:var(--accent);margin-bottom:3px}
+.plan90{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.plan90 .box{border-top:4px solid var(--accent)}
+.plan90 .box:nth-child(2){border-top-color:var(--accent2)}
+.plan90 .box:nth-child(3){border-top-color:var(--ok)}
+.plan90 h3{font-size:16px}
+.plan90 li{font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);font-size:14px}
+th,td{padding:10px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:600 11.5px/1.3 var(--mono);color:var(--muted);background:var(--chip)}
+tr:last-child td{border-bottom:0}
+td.rid{font:600 12px/1.3 var(--mono);color:var(--accent2);white-space:nowrap}
+td.rid a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--accent2)}
+.sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.when{font:500 12px/1.35 var(--mono);color:var(--muted)}
+.fit{max-width:420px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);box-shadow:var(--shadow)}
+.table-wrap table{border:0;box-shadow:none;min-width:980px}
+.table-wrap thead th{position:sticky;top:52px;z-index:5}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.chip{font:500 12.5px/1.2 var(--sans);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:7px 10px;border-radius:3px;cursor:pointer}
+.chip span{font:500 11px/1 var(--mono);color:var(--muted);margin-left:4px}
+.chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chip.active span{color:#fff;opacity:.8}
+input[type=search],select{font:500 13.5px/1.2 var(--sans);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 10px;border-radius:3px}
+input[type=search]{flex:1 1 280px;min-width:220px}
+.badge{display:inline-block;font:600 10.5px/1.6 var(--mono);border:1px solid var(--line);border-radius:3px;padding:1px 6px;white-space:nowrap}
+.badge.official{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,var(--line));background:color-mix(in srgb,var(--ok) 8%,transparent)}
+.badge.lead{color:#8a5a00;border-color:#c99a3d;background:rgba(201,154,61,.08)}
+.badge.spec{color:var(--muted)}
+.dont{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--accent2);padding:8px 20px;box-shadow:var(--shadow)}
+.dont ul{margin:12px 0;padding-left:20px}
+.dont li{margin:.45em 0}
+.sources{columns:2;column-gap:26px;font-size:13.5px;color:var(--muted)}
+.sources li{break-inside:avoid;margin:0 0 8px}
+.sources a{color:var(--accent);text-decoration:none}
+.sources a:hover{text-decoration:underline}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font:12.5px/1.5 var(--mono)}
+.hidden{display:none}
+.count{font:500 12px/1.2 var(--mono);color:var(--muted)}
+@media (max-width:940px){
+  .hero{grid-template-columns:1fr;padding-top:42px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid3,.grid6,.plan90{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+  .topnav{align-items:flex-start;flex-direction:column;gap:8px}
+  .navlinks{justify-content:flex-start}
+}
+@media (max-width:620px){
+  .stats,.grid3,.grid6,.plan90{grid-template-columns:1fr}
+  .diag{grid-template-columns:1fr}
+  .sources{columns:1}
+  h1{max-width:11ch}
+  .table-wrap thead th{top:88px}
+}
+@media print{
+  body{background:#fff}
+  body::before{display:none}
+  .topnav,.controls,input,select{display:none!important}
+  .box,.card,.track,.stat,.insight,.dont,table,.table-wrap{box-shadow:none}
+  h2.sec{break-after:avoid}
+  .card,.box,.track{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="#start">mosaic / <b>cologne career</b></a>
+  <div class="navlinks">
+    <a href="#profile">Профиль</a>
+    <a href="#tracks">Траектории</a>
+    <a href="#recommendations">Рекомендации</a>
+    <a href="#calendar">Календарь</a>
+    <a href="#register">200 вариантов</a>
+    <a href="#study">Учёба</a>
+    <a href="#money">Деньги</a>
+    <a href="#avoid">Риски</a>
+    <a href="#sources">Источники</a>
+  </div>
+</nav>
+
+<div class="wrap">
+<header class="hero" id="start">
+  <div>
+    <p class="kicker">mosaic theory · проект 2026-12-11_cologne-career · 11.12.2026</p>
+    <h1>200 вариантов. Один маршрут.</h1>
+    <p class="lede">Что делать 25-летнему выпускнику Game Arts в Кёльне, если игровая студия не ответила, а курьерская работа уже не устраивает. Ниже — не список мечтаний, а 200 адресов, три траектории и календарь до сентября 2027.</p>
+    <div class="meta">
+      <span>Кёльн · NRW · remote</span>
+      <span>200 вариантов</span>
+      <span>6 категорий</span>
+      <span>главный дедлайн 31.03.2027</span>
+    </div>
+  </div>
+  <aside class="brief">
+    <h2>профиль</h2>
+    <dl>
+      <dt>возраст</dt><dd>25 лет</dd>
+      <dt>образование</dt><dd>BA Digital Games / Game Arts, TH Köln, 2021–2025</dd>
+      <dt>сильные стороны</dt><dd>3D-моделирование, текстуры, Unity/Unreal, Blender/Maya/3ds Max/ZBrush/Substance, традиционная живопись</dd>
+      <dt>языки</dt><dd>английский, немецкий, русский</dd>
+      <dt>статус</dt><dd>право на работу; гражданство ФРГ ожидается после апреля 2027</dd>
+      <dt>сейчас</dt><dd>курьер: газеты и реклама</dd>
+    </dl>
+  </aside>
+</header>
+
+<section class="stats" aria-label="Ключевые цифры">
+  <div class="stat"><b>200</b><small>конкретных вариантов в шести категориях</small></div>
+  <div class="stat"><b>105</b><small>с конкретным официальным источником или объявлением</small></div>
+  <div class="stat"><b>31.03.2027</b><small>главный дедлайн: TH Köln, ifs, Kultur und Schule, AUFTAKT</small></div>
+  <div class="stat"><b>4</b><small>вывода Mosaic с оценкой риска манипуляции</small></div>
+</section>
+
+<div class="insight">
+  <p><strong>Главный вывод.</strong> Не нужно ждать вакансию «game artist в Кёльне». Прямой junior-рынок игровой графики в городе узкий: EA Cologne, Travian, Avenga, Playrix и небольшие студии; большинство 3D-вакансий — senior-уровня или в Дюссельдорфе/удалённо. Зато в Кёльне плотный рынок 3D/CGI-услуг: архивиз, продуктовый рендер, моушн-дизайн, выставочная сценография. Там junior-вход реальнее, а навыки те же.</p>
+  <p><strong>Второй вывод.</strong> Гражданство не мешает частной работе и учёбе. Ограничение — портфолио и немецкий язык. Поэтому план строится не вокруг паспорта, а вокруг двух кейсов, десяти адресных заявок и трёх заявок в вузы до конца марта.</p>
+</div>
+
+<h2 class="sec" id="profile">Где он сейчас и что реально мешает</h2>
+<p class="sec-note">Это не «молодой специалист без опыта». Это человек с профильным BA, реальным 3D-пайплайном и художественной базой, который оказался в работе не по квалификации. Проблема не в способностях, а в упаковке и канале.</p>
+
+<div class="grid6">
+  <div class="box"><div class="label">есть</div><h3>3D-пайплайн</h3><p>Органическое и hard-surface моделирование, скульптинг, PBR-текстуры, свет, сборка в Unity/Unreal, real-time и post-process rendering.</p></div>
+  <div class="box"><div class="label">есть</div><h3>Художественная база</h3><p>Живопись и рисунок на бумаге. Это отличает его от «только Blender» и открывает KHM, Kunstakademie, иллюстрацию, детские книги.</p></div>
+  <div class="box"><div class="label">есть</div><h3>Право на работу</h3><p>Гражданство РФ не блокирует частные студии, агентства, вузы и фриланс. Немецкое гражданство — плюс для госслужбы, но не пропуск на рынок.</p></div>
+  <div class="box"><div class="label">мешает</div><h3>Портфолио без фокуса</h3><p>Универсальный демо-рил проигрывает специализированному. Нужны 2–3 кейса под конкретные вакансии: environment, product/archviz, traditional art.</p></div>
+  <div class="box"><div class="label">мешает</div><h3>Немецкий ниже C1</h3><p>Для агентств, музеев, театра и Serviceplan нужен C1–C2. Для игровых студий и ifs/TH Köln достаточно английского. Это разные рынки.</p></div>
+  <div class="box"><div class="label">мешает</div><h3>Нет сети и стратегии</h3><p>Он подаёт в пустоту: без рефералов, без portfolio review, без понимания, какие 20 адресов дают 80% шансов. Это исправляется за 90 дней.</p></div>
+</div>
+
+<div class="diag">
+  <div class="box"><h3>Что уже есть</h3><ul><li>Профильный BA Game Arts и опыт командных проектов.</li><li>Полный 3D-пайплайн: Blender, Maya, 3ds Max, ZBrush, Substance, Marmoset, Marvelous.</li><li>Unity/Unreal, свет, композиция, real-time рендер.</li><li>Традиционная живопись и рисунок — редкость среди game art выпускников.</li><li>Право на работу и 9 лет жизни в Германии.</li></ul></div>
+  <div class="box"><h3>Что реально мешает</h3><ul><li>Портфолио не показывает специализацию и breakdown.</li><li>Немецкий не подтверждён для ролей с C1/C2.</li><li>Нет адресной стратегии: 200 вариантов ≠ 200 одинаковых писем.</li><li>Курьерская работа забирает время и сигнализирует «не по специальности».</li><li>Нет запасного плана, если магистратура не ответит.</li></ul></div>
+</div>
+
+<h2 class="sec" id="tracks">Три траектории — и что выбрать</h2>
+<p class="sec-note">Это не три равных варианта. Рекомендация: A — основная на 90 дней, B — параллельно до 31.03.2027, C — как страховка и дополнительный доход. Если через 90 дней нет оффера, B становится основной.</p>
+
+<div class="grid3">
+  <article class="track recommended">
+    <div class="ribbon">рекомендую</div>
+    <div class="sub">A · работа сейчас</div>
+    <h3>Paid junior в Кёльне</h3>
+    <p>Junior 3D/CGI, 3D designer в архивизе/выставках, motion junior, product visualization. Курьерская работа остаётся мостом, пока не появится первый контракт.</p>
+    <div class="rows">
+      <div><b>доход</b><span>€1 500–2 500/мес, ориентир junior 3D €34–45k/год</span></div>
+      <div><b>срок</b><span>6–12 недель заявок; 3–6 месяцев до оффера</span></div>
+      <div><b>риск</b><span>средний: конкуренция, но вакансии есть</span></div>
+      <div><b>вердикт</b><span>основная траектория на 90 дней</span></div>
+    </div>
+  </article>
+  <article class="track">
+    <div class="sub">B · магистратура</div>
+    <h3>Практический Master с сентября 2027</h3>
+    <p>TH Köln M.A. Digital Games (Game Arts), ifs/CGL M.A. 3D Animation, KHM Diplom II. Портфолио, английский/немецкий, дедлайны весной 2027.</p>
+    <div class="rows">
+      <div><b>доход</b><span>отсрочка рынка; стипендии/подработка</span></div>
+      <div><b>срок</b><span>3–4 семестра; старт осенью 2027</span></div>
+      <div><b>риск</b><span>средний: конкурс, но 3–5 заявок повышают шансы</span></div>
+      <div><b>вердикт</b><span>параллельно; главный дедлайн 31.03.2027</span></div>
+    </div>
+  </article>
+  <article class="track">
+    <div class="sub">C · своя практика</div>
+    <h3>Фриланс/студия на 1–2 клиента</h3>
+    <p>Продуктовый рендер, архивиз, game art outsourcing, иллюстрация. Финансирование: EXIST, Gründungsstipendium NRW; MGZstart 2028 — осенью 2027.</p>
+    <div class="rows">
+      <div><b>доход</b><span>€1 000–2 000/мес к лету 2027</span></div>
+      <div><b>срок</b><span>1–3 месяца до первого клиента</span></div>
+      <div><b>риск</b><span>высокий: нестабильно, нужна подушка</span></div>
+      <div><b>вердикт</b><span>страховка и дополнительный доход</span></div>
+    </div>
+  </article>
+</div>
+
+<h2 class="sec" id="recommendations">12 точных действий</h2>
+<p class="sec-note">Не «развиваться» и не «делать портфолио», а конкретные шаги с адресом, дедлайном и результатом. Начинать с первых пяти — они дают деньги или обратную связь быстрее всего.</p>
+
+<div class="grid2">
+
+<article class="card">
+  <div class="ref">JOB-01 · greyt. · Köln</div>
+  <h3>Подать на Junior 3D &amp; CGI Artist на этой неделе</h3>
+  <p>greyt. ищет junior-художника в Кёльне/Trier/Brühl или home office: CGI, 3D-композитинг, анимация для кампаний, social, сайтов и приложений. Это один из немногих прямых junior-входов в городе.</p>
+  <p class="why">Почему сейчас: вакансия открыта, а конкуренция на junior-роли ниже, чем на senior. Отклик занимает 2 часа.</p>
+  <div class="rows">
+    <div><b>шаг</b><span>CV + 3 сильнейшие работы + короткое письмо: Blender/UE5/Substance, готовность к hybrid, дата старта.</span></div>
+    <div><b>когда</b><span>до 18.12.2026</span></div>
+    <div><b>бюджет</b><span>0</span></div>
+    <div><b>результат</b><span>оплачиваемая junior-роль или обратная связь по портфолио</span></div>
+  </div>
+</article>
+
+<article class="card">
+  <div class="ref">JOB-02 · ZENIT-Messebau · Köln</div>
+  <h3>Подать на Messedesigner / 3D Artist</h3>
+  <p>ZENIT ищет 3D-дизайнера в Кёльне: 3ds Max, AI-рендеринг, Adobe CS, выставочная и интерьерная визуализация, постоянный контракт. Career changers welcome — профиль Game Arts подходит.</p>
+  <p class="why">Почему сейчас: вакансия от 20.10.2026, постоянная, в городе; это быстрый способ уйти из курьерства.</p>
+  <div class="rows">
+    <div><b>шаг</b><span>CV + 3 рендера выставочных стендов/интерьеров; позвонить и уточнить, актуальна ли вакансия.</span></div>
+    <div><b>когда</b><span>до 18.12.2026</span></div>
+    <div><b>бюджет</b><span>0</span></div>
+    <div><b>результат</b><span>постоянная роль в Кёльне</span></div>
+  </div>
+</article>
+
+<article class="card">
+  <div class="ref">JOB-03 · HHVISION / RhineRender · Köln</div>
+  <h3>Зайти в архивиз и продуктовый рендер</h3>
+  <p>HHVISION — 36-человечная команда архивиза, C4D/3ds Max, CAD/BIM. RhineRender — фотореалистичный архивиз и продуктовый рендер, 350+ проектов. Обеим нужны generalist-художники, а не только архитекторы.</p>
+  <p class="why">Почему сейчас: это самый плотный кластер в Кёльне; 10 адресных писем здесь дают больше отклика, чем 50 игровых.</p>
+  <div class="rows">
+    <div><b>шаг</b><span>1 archviz-кейс + 1 product-кейс; письмо с 3 изображениями и ссылкой на ArtStation; спросить про junior/freelance.</span></div>
+    <div><b>когда</b><span>до 15.01.2027</span></div>
+    <div><b>бюджет</b><span>0</span></div>
+    <div><b>результат</b><span>junior-роль или первый фриланс-заказ (€35–50/ч)</span></div>
+  </div>
+</article>
+
+<article class="card">
+  <div class="ref">JOB-04 · Serviceplan / btf / demodern · Köln</div>
+  <h3>Подать в рекламу и моушн-дизайн</h3>
+  <p>Serviceplan ищет Illustrator/3D Animator (gaming &amp; Werbung, немецкий C1), btf — Motion Designer 2D/3D (C4D/Blender, VFX), demodern — Motion Designer/Digital Artist (AE + creative coding).</p>
+  <p class="why">Почему сейчас: это рынок, где 3D-навыки ценятся, а не «игровое портфолио»; зарплаты выше, чем в маленьких студиях.</p>
+  <div class="rows">
+    <div><b>шаг</b><span>немецкое CV + рил 60–90 сек + 3 кейса; для Serviceplan подчеркнуть немецкий и иллюстрацию.</span></div>
+    <div><b>когда</b><span>до 20.12.2026</span></div>
+    <div><b>бюджет</b><span>0</span></div>
+    <div><b>результат</b><span>junior/mid роль или фриланс-проект</span></div>
+  </div>
+</article>
+
+<article class="card">
+  <div class="ref">PORT-01 · UE5 environment · до 31.01.2027</div>
+  <h3>Собрать кейс, который открывает игровые студии</h3>
+  <p>Один modular kit, 3 prop-ассета (hard-surface + organic), сцена в UE5 с Lumen и светом, 60–90 сек flythrough и breakdown: референсы, блокинг, high→low, UV, текстуры, оптимизация.</p>
+  <p class="why">Почему сейчас: без этого кейса заявки в Ubisoft, Thera Bytes, Techtive и Envision — лотерея. С ним — разговор о junior-роли.</p>
+  <div class="rows">
+    <div><b>шаг</b><span>4 недели по вечерам; выкладывать прогресс в ArtStation/LinkedIn раз в неделю.</span></div>
+    <div><b>когда</b><span>31.01.2027</span></div>
+    <div><b>бюджет</b><span>0 (софт уже есть)</span></div>
+    <div><b>результат</b><span>5–7 адресных заявок в игры/remote</span></div>
+  </div>
+</article>
+
+<article class="card">
+  <div class="ref">PORT-02 · product/archviz · до 10.02.2027</div>
+  <h3>Собрать коммерческий кейс для агентств</h3>
+  <p>Один продукт (наушники, лампа, мебель, косметика) или интерьер: 3 финальных рендера (hero, detail, lifestyle), turntable 10–15 сек, material breakdown и версия «как кампания» с типографикой.</p>
+  <p class="why">Почему сейчас: именно это покупают RhineRender, HHVISION, ZENIT, Serviceplan и Oliver Schrott. Универсальный game art здесь не работает.</p>
+  <div class="rows">
+    <div><b>шаг</b><span>3 недели; выбрать 1 продукт, не 5; показать свет и материалы, а не только модель.</span></div>
+    <div><b>когда</b><span>10.02.2027</span></div>
+    <div><b>бюджет</b><span>0–100 € на ассеты/HDRI</span></div>
+    <div><b>результат</b><span>5–7 заявок в CGI/архивиз/рекламу</span></div>
+  </div>
+</article>
+
+<article class="card">
+  <div class="ref">STUDY-01 · TH Köln · до 31.03.2027</div>
+  <h3>Подать в M.A. Digital Games — Game Arts</h3>
+  <p>3 семестра, 90 ECTS, английский, Кёльн-Мюльхайм, ~€320/семестр. Специализации Game Arts/Game Design/Game Programming, aptitude test, без NC. 180 ECTS принимают условно с добором 30 ECTS.</p>
+  <p class="why">Почему сейчас: это самый прямой и дешёвый апгрейд в его городе; дедлайн aptitude test — весна 2027.</p>
+  <div class="rows">
+    <div><b>шаг</b><span>портфолио + aptitude test; проверить 180/210 ECTS; заявка через CaMS (май–15.07.2027).</span></div>
+    <div><b>когда</b><span>31.03.2027</span></div>
+    <div><b>бюджет</b><span>~€320/семестр + жизнь</span></div>
+    <div><b>результат</b><span>старт октября 2027, сеть CGL и стажировки</span></div>
+  </div>
+</article>
+
+<article class="card">
+  <div class="ref">STUDY-02 · ifs/CGL · до 31.03.2027</div>
+  <h3>Подать в M.A. 3D Animation for Film &amp; Games</h3>
+  <p>4 семестра, английский, €1 500/семестр для EU, ~20 мест, 12 месяцев профессионального опыта, портфолио + application tasks + интервью. Занятия Mon–Wed, можно работать. Важно: опыт должен быть релевантным (film/games/design); курьерская работа не засчитывается — уточнить, можно ли зачесть фриланс и учебные проекты.</p>
+  <p class="why">Почему сейчас: сильный практический бренд и кино/игровая среда; если есть 12 месяцев опыта — это конкурентная альтернатива TH Köln.</p>
+  <div class="rows">
+    <div><b>шаг</b><span>скачать задания 15.01.2027, собрать портфолио, подтвердить 12 месяцев опыта.</span></div>
+    <div><b>когда</b><span>31.03.2027</span></div>
+    <div><b>бюджет</b><span>€1 500/семестр + €350 сбор</span></div>
+    <div><b>результат</b><span>старт сентября 2027, сильное портфолио</span></div>
+  </div>
+</article>
+
+<article class="card">
+  <div class="ref">STUDY-03 · KHM · до 21.01.2027</div>
+  <h3>Подать в Diplom II Mediale Künste</h3>
+  <p>4 семестра, postgraduate, MFA-эквивалент, Кёльн. Портфолио + творческое задание (языковая и художественная части) + интервью; немецкий B2. Конкурс высокий, но профиль «3D + традиционная живопись» редкий.</p>
+  <p class="why">Почему сейчас: это художественная траектория, а не game art; если он хочет авторскую практику, KHM сильнее любого частного курса.</p>
+  <div class="rows">
+    <div><b>шаг</b><span>собрать 10–15 традиционных работ + 3 Digital; написать языковую часть; проверить тему 2027 года.</span></div>
+    <div><b>когда</b><span>~21.01.2027</span></div>
+    <div><b>бюджет</b><span>~€375–415/семестр</span></div>
+    <div><b>результат</b><span>артистическая сеть и MFA-эквивалент</span></div>
+  </div>
+</article>
+
+<article class="card">
+  <div class="ref">MONEY-01 · EXIST / Gründungsstipendium · январь 2027</div>
+  <h3>Проверить предпринимательский трек</h3>
+  <p>EXIST через TH Köln: €1 000–2 500/мес на 12 месяцев, круглый год, до 5 лет после выпуска. Gründungsstipendium NRW: €1 200/мес до 12 месяцев, заявка через аккредитованную сеть. MGZstart 2027 уже закрыт 30.11.2026.</p>
+  <p class="why">Почему сейчас: если фриланс/студия — это план B, консультацию нужно пройти до того, как понадобятся деньги.</p>
+  <div class="rows">
+    <div><b>шаг</b><span>IHK Köln + MGZintro + TH Köln Gründungsservice; подготовить 1-страничную идею услуги.</span></div>
+    <div><b>когда</b><span>январь 2027</span></div>
+    <div><b>бюджет</b><span>0</span></div>
+    <div><b>результат</b><span>заявка на финансирование или ясное «нет»</span></div>
+  </div>
+</article>
+
+<article class="card">
+  <div class="ref">BRIDGE-01 · VHS / Jugendkunstschule / Cinebites · январь 2027</div>
+  <h3>Создать подработку, не уходя в ноль</h3>
+  <p>VHS Köln платит 35 € за 45 минут, ищет freelance-преподавателей. Jugendkunstschule Rodenkirchen — курсы для детей и подростков. Cinebites — part-time 20 ч/нед. Это не карьера, но это деньги и опыт, пока идёт основная стратегия.</p>
+  <p class="why">Почему сейчас: курьерская работа не даёт портфолио; преподавание даёт контакты, дисциплину и доход с гибким графиком.</p>
+  <div class="rows">
+    <div><b>шаг</b><span>CV + предложение курса (рисунок/цифровое искусство) в VHS и JKS; отклик на Cinebites.</span></div>
+    <div><b>когда</b><span>январь 2027</span></div>
+    <div><b>бюджет</b><span>0</span></div>
+    <div><b>результат</b><span>€400–1 000/мес подработки</span></div>
+  </div>
+</article>
+
+<article class="card">
+  <div class="ref">REMOTE-01 · Thera / Techtive / ATRA · до 31.12.2026</div>
+  <h3>Подать на удалённые junior-роли</h3>
+  <p>Thera Bytes — 3D Environment Artist (remote, старт 02.2027), Techtive Games — Environment Artist (remote, UE5), ATRA — 3D Artist all levels (remote, junior €24.7–33k). Портфолио важнее диплома.</p>
+  <p class="why">Почему сейчас: remote расширяет рынок за пределы Кёльна и не требует переезда; это быстрый способ получить первый игровой опыт.</p>
+  <div class="rows">
+    <div><b>шаг</b><span>UE5-кейс + CV + 5 строк о pipeline; подать в 3 места, не в 30.</span></div>
+    <div><b>когда</b><span>до 31.12.2026</span></div>
+    <div><b>бюджет</b><span>0</span></div>
+    <div><b>результат</b><span>remote junior-роль или фриланс</span></div>
+  </div>
+</article>
+
+</div>
+
+<h2 class="sec" id="calendar">Календарь: что нельзя пропустить</h2>
+<p class="sec-note">Даты проверены 11.12.2026 по официальным страницам. Перед подачей откройте источник: часть окон может сдвинуться.</p>
+
+<ul class="timeline">
+  <li><b>11–31 декабря 2026</b> Подать 5 заявок (greyt, ZENIT, Serviceplan, btf, Cinebites). Начать UE5-кейс. Проверить KHM и ifs.</li>
+  <li><b>15 января 2027</b> ifs публикует application tasks; Museumsdienst — дедлайн стажировки. Скачать задания, собрать документы.</li>
+  <li><b>21 января 2027</b> KHM Diplom II — дедлайн (проверить). Портфолио + творческое задание + немецкий B2.</li>
+  <li><b>31 января 2027</b> Готов UE5-кейс. Подать в Thera Bytes, Techtive, Envision, Ubisoft. Встреча с IHK/MGZ/EXIST.</li>
+  <li><b>15 февраля 2027</b> Filmakademie BW — дедлайн (Animation/VFX postgraduate). Портал открыт с 07.01.2027.</li>
+  <li><b>28 февраля 2027</b> HFF München — дедлайн (VFX/Kinematographie, немецкий B2).</li>
+  <li><b>1–10 марта 2027</b> Kunstakademie Düsseldorf — приём портфолио (20–25 оригиналов).</li>
+  <li><b>~1 марта 2027</b> Stadt Köln Förderstipendien — заявка (ожидаемо). Если есть художественное портфолио.</li>
+  <li><b>31 марта 2027</b> Главный день: TH Köln Digital Games, ifs 3D Animation, Kultur und Schule, Kunststiftung AUFTAKT.</li>
+  <li><b>12 апреля–18 мая 2027</b> Filmuniversität Babelsberg — Animationsregie (если готов к Потсдаму).</li>
+  <li><b>30 июня 2027</b> Künstler-Union-Köln — residency (до 35 лет).</li>
+  <li><b>5 июля 2027</b> Residence NRW+; Kolumba — стажировка.</li>
+  <li><b>15 июля 2027</b> h_da Animation and Game; TH Köln CaMS (ожидаемо).</li>
+  <li><b>31 июля 2027</b> Macromedia — дедлайн (если выбран этот трек).</li>
+  <li><b>1–6 сентября 2027</b> Старт магистратур, FSJ Kultur, Macromedia, SAE.</li>
+  <li><b>октябрь–ноябрь 2027</b> HAW Hamburg aptitude test; MGZstart 2028 — заявка (дедлайн ~30.11.2027).</li>
+</ul>
+
+<h2 class="sec" id="plan90">План на 90 дней</h2>
+<p class="sec-note">Три окна по 30 дней. Каждое заканчивается измеримым результатом, а не «поработал над портфолио».</p>
+
+<div class="plan90">
+  <div class="box"><div class="label">30 дней · до 10.01.2027</div><h3>Войти в рынок</h3><ul><li>10 адресных заявок: greyt, ZENIT, HHVISION, RhineRender, Serviceplan, btf, demodern, Cinebites, facts and fiction, Oliver Schrott.</li><li>2 remote: Thera Bytes, Techtive.</li><li>UE5-кейс: блокинг + 1 prop.</li><li>Скачать задания ifs и KHM.</li><li>Результат: 12 заявок, 1–2 интервью, ясность по немецкому.</li></ul></div>
+  <div class="box"><div class="label">60 дней · до 10.02.2027</div><h3>Доказать навык</h3><ul><li>UE5-кейс готов (scene + breakdown + 60–90 сек).</li><li>Product/archviz-кейс готов.</li><li>Ещё 10 заявок: EA, Ubisoft, Envision, Abstraction, ATRA, Co.Society, Raab, Screenworks, Elastique, Uniplan.</li><li>KHM Diplom II подан (если художественное портфолио).</li><li>Результат: 20+ заявок, 3–5 интервью, 2 ревью портфолио.</li></ul></div>
+  <div class="box"><div class="label">90 дней · до 10.03.2027</div><h3>Зафиксировать маршрут</h3><ul><li>TH Köln Digital Games и ifs — документы готовы.</li><li>Stadt Köln Förderstipendien и Kultur und Schule — подано (если подходит).</li><li>1 paid freelance-клиент или part-time.</li><li>Решение: A (работа), B (магистратура) или C (фриланс) как основная.</li><li>Результат: 3–5 интервью, 1 клиент, 3 заявки в вузы.</li></ul></div>
+</div>
+
+<h2 class="sec" id="register">200 вариантов: полный реестр</h2>
+<p class="sec-note">Фильтруйте по категории, ищите по слову (Blender, архивиз, Köln, грант) и смотрите уровень проверки. «Офиц. источник» — есть конкретная страница/объявление; «лид» — найденный адрес; «инициативная» — заявка работодателю без текущей вакансии.</p>
+
+<h3 class="subsec">20 адресов, с которых начать</h3>
+<p class="mini">Это не «топ по крутости», а очередность по скорости обратной связи и деньгам. ID ведёт к строке в полном реестре.</p>
+
+<table style="margin-bottom:18px">
+<thead><tr><th>#</th><th>Приоритет 20</th><th>Почему</th><th>Действие</th></tr></thead>
+<tbody><tr><td class='rid'><a href='#opt-A06'>A06</a></td><td><strong>greyt.</strong><div class='sub'>Junior 3D &amp; CGI Artist</div></td><td>Прямой junior-вход; Köln/Trier/Brühl или home office</td><td class='when'>Подать до 18.12.2026</td></tr><tr><td class='rid'><a href='#opt-A07'>A07</a></td><td><strong>ZENIT-Messebau</strong><div class='sub'>Messedesigner / 3D Artist</div></td><td>3ds Max, AI-рендеринг, постоянный контракт в Кёльне</td><td class='when'>Подать до 18.12.2026</td></tr><tr><td class='rid'><a href='#opt-B10'>B10</a></td><td><strong>HHVISION</strong><div class='sub'>3D/Full-Stack Artist</div></td><td>Архивиз, C4D/3ds Max, CAD/BIM; 36 человек</td><td class='when'>Портфолио + заявка до 15.01.2027</td></tr><tr><td class='rid'><a href='#opt-B11'>B11</a></td><td><strong>RhineRender</strong><div class='sub'>Архивиз / продуктовый рендер</div></td><td>350+ проектов; junior/generalist через инициативную заявку</td><td class='when'>Письмо + 3 рендера до 15.01.2027</td></tr><tr><td class='rid'><a href='#opt-B01'>B01</a></td><td><strong>Serviceplan Group</strong><div class='sub'>Illustrator / 3D Animator</div></td><td>Реклама + gaming; Blender/Maya/3ds Max/C4D; немецкий C1</td><td class='when'>Подать до 20.12.2026</td></tr><tr><td class='rid'><a href='#opt-B02'>B02</a></td><td><strong>btf</strong><div class='sub'>Motion Designer 2D &amp; 3D</div></td><td>C4D/Blender, VFX, шоу и фильмы; Köln-Ehrenfeld</td><td class='when'>Подать до 20.12.2026</td></tr><tr><td class='rid'><a href='#opt-B07'>B07</a></td><td><strong>demodern</strong><div class='sub'>Motion Designer / Digital Artist</div></td><td>After Effects + creative coding, интерактив</td><td class='when'>Подать до 20.12.2026</td></tr><tr><td class='rid'><a href='#opt-B09'>B09</a></td><td><strong>Cinebites Media</strong><div class='sub'>Video Editor (20 ч/нед)</div></td><td>Частичная занятость как финансовый мост</td><td class='when'>Подать до 31.12.2026</td></tr><tr><td class='rid'><a href='#opt-B39'>B39</a></td><td><strong>facts and fiction</strong><div class='sub'>Junior Szenograf*in</div></td><td>Выставки и музеи; немецкий C2, Rhino/Adobe</td><td class='when'>Проверить и подать</td></tr><tr><td class='rid'><a href='#opt-B43'>B43</a></td><td><strong>Oliver Schrott</strong><div class='sub'>Architekt Brand Experience</div></td><td>Архивиз, C4D/SketchUp, гибрид</td><td class='when'>Подать до 15.01.2027</td></tr><tr><td class='rid'><a href='#opt-A42'>A42</a></td><td><strong>Thera Bytes</strong><div class='sub'>3D Environment Artist (remote)</div></td><td>UE5, entry-level, старт 02.2027</td><td class='when'>Подать до 31.12.2026</td></tr><tr><td class='rid'><a href='#opt-A43'>A43</a></td><td><strong>Techtive Games</strong><div class='sub'>Environment Artist (remote)</div></td><td>UE5, modular kits, freelance/full-time</td><td class='when'>Подать до 31.12.2026</td></tr><tr><td class='rid'><a href='#opt-A45'>A45</a></td><td><strong>Envision Entertainment</strong><div class='sub'>Intern 3D Environment</div></td><td>Стажировка как вход в игры</td><td class='when'>Подать до 31.01.2027</td></tr><tr><td class='rid'><a href='#opt-A03'>A03</a></td><td><strong>EA Cologne</strong><div class='sub'>Assistant Producer</div></td><td>Вход в индустрию через production</td><td class='when'>Проверить и подать</td></tr><tr><td class='rid'><a href='#opt-A01'>A01</a></td><td><strong>Ubisoft Düsseldorf</strong><div class='sub'>3D Environment/Prop Artist</div></td><td>Прямой pipeline match; конкурс высокий</td><td class='when'>Подать после UE5-кейса</td></tr><tr><td class='rid'><a href='#opt-F01'>F01</a></td><td><strong>ATRA</strong><div class='sub'>3D Artist (all levels, remote)</div></td><td>Junior €24.7–33k; environment/props</td><td class='when'>Подать до 31.12.2026</td></tr><tr><td class='rid'><a href='#opt-F02'>F02</a></td><td><strong>Co.Society</strong><div class='sub'>Junior/Mid Technical Artist</div></td><td>UE5/Gaussian Splatting; 1–3 года опыта</td><td class='when'>Подать после UE5-кейса</td></tr><tr><td class='rid'><a href='#opt-E05'>E05</a></td><td><strong>VHS Köln</strong><div class='sub'>Преподавание рисования/живописи</div></td><td>35 €/45 мин; подработка</td><td class='when'>Письмо в январе 2027</td></tr><tr><td class='rid'><a href='#opt-E04'>E04</a></td><td><strong>Jugendkunstschule Rodenkirchen</strong><div class='sub'>Freelance-преподаватель</div></td><td>Курсы для детей и подростков</td><td class='when'>Письмо в январе 2027</td></tr><tr><td class='rid'><a href='#opt-C01'>C01</a></td><td><strong>TH Köln / CGL</strong><div class='sub'>M.A. Digital Games — Game Arts</div></td><td>3 семестра, английский, Кёльн, ~€320/сем.</td><td class='when'>Заявка до 31.03.2027</td></tr></tbody>
+</table>
+
+<h3 class="subsec">Все 200 вариантов</h3>
+<p class="mini">Полный реестр: работа, стажировки, учёба, гранты, платформы и инициативные цели. Ссылка «открыть» ведёт на источник.</p>
+
+<div class="controls">
+  <button class="chip active" data-cat="all">Все <span>200</span></button>
+  <button class="chip" data-cat="A. Игровая индустрия и real-time 3D">Игровая индустрия и real-time 3D <span>45</span></button><button class="chip" data-cat="B. Реклама, CGI, архивиз, кино">Реклама, CGI, архивиз, кино <span>45</span></button><button class="chip" data-cat="C. Учёба и переподготовка">Учёба и переподготовка <span>35</span></button><button class="chip" data-cat="D. Бизнес, фриланс, финансирование">Бизнес, фриланс, финансирование <span>40</span></button><button class="chip" data-cat="E. Культура и публичный сектор">Культура и публичный сектор <span>20</span></button><button class="chip" data-cat="F. Удалённое и международное">Удалённое и международное <span>15</span></button>
+</div>
+<div class="controls">
+  <input type="search" id="q" placeholder="Поиск: Blender, архивиз, Köln, стажировка, грант…">
+  <select id="conf">
+    <option value="all">Все уровни</option>
+    <option value="офиц. источник">Офиц. источник</option>
+    <option value="лид">Лид</option>
+    <option value="инициативная">Инициативная</option>
+  </select>
+  <span class="count" id="count">200 из 200</span>
+</div>
+
+<div class="table-wrap">
+<table id="t">
+<thead><tr><th>ID</th><th>Вариант</th><th>Тип</th><th>Почему подходит</th><th>Срок / статус</th><th>Проверка</th><th>Ссылка</th></tr></thead>
+<tbody>
+    <tr id="opt-A01" data-cat="A. Игровая индустрия и real-time 3D" data-conf="офиц. источник">
+      <td class="rid">A01</td>
+      <td><strong>3D Environment/Prop Artist [Assassin&#x27;s Creed VR]</strong><div class="sub">Ubisoft Blue Byte · Düsseldorf, гибрид</div></td>
+      <td>job</td>
+      <td class="fit">Прямое совпадение: Maya/3ds Max, ZBrush, Substance, PBR; нужен сильный environment-портфолио.</td>
+      <td class="when">проверить актуальность</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.ubisoft.com/en-us/company/careers/locations/germany" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A02" data-cat="A. Игровая индустрия и real-time 3D" data-conf="лид">
+      <td class="rid">A02</td>
+      <td><strong>Инициативная заявка 3D-художника</strong><div class="sub">Ubisoft Blue Byte · Düsseldorf/Mainz, гибрид</div></td>
+      <td>speculative</td>
+      <td class="fit">Крупнейший игровой работодатель NRW; можно целиться в environment/prop art и аутсорс-команды.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.ubisoft.com/en-us/company/careers/locations/germany" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A03" data-cat="A. Игровая индустрия и real-time 3D" data-conf="офиц. источник">
+      <td class="rid">A03</td>
+      <td><strong>Assistant Producer — Football Photo Production</strong><div class="sub">EA Cologne · Köln, гибрид</div></td>
+      <td>job</td>
+      <td class="fit">Продюсерская роль в спортивных играх; полезна как вход в индустрию, если нравится production.</td>
+      <td class="when">проверить</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://thehive.games/fr/job/electronic-arts-assistant-producer-football-photo-production" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A04" data-cat="A. Игровая индустрия и real-time 3D" data-conf="лид">
+      <td class="rid">A04</td>
+      <td><strong>Инициативная заявка game art/3D</strong><div class="sub">EA Cologne · Köln, гибрид</div></td>
+      <td>speculative</td>
+      <td class="fit">Около 130 сотрудников в Кёльне; искать art/production-команды и стажировки.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.ea.com/careers" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A05" data-cat="A. Игровая индустрия и real-time 3D" data-conf="лид">
+      <td class="rid">A05</td>
+      <td><strong>Инициативная заявка game art</strong><div class="sub">Travian Games · Köln, гибрид</div></td>
+      <td>speculative</td>
+      <td class="fit">Кёльнская игровая компания; art-вакансии появляются реже, но инициативные заявки принимаются.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.traviangames.com/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A06" data-cat="A. Игровая индустрия и real-time 3D" data-conf="офиц. источник">
+      <td class="rid">A06</td>
+      <td><strong>Junior 3D &amp; CGI Artist</strong><div class="sub">greyt. · Köln/Trier/Brühl/remote</div></td>
+      <td>job</td>
+      <td class="fit">Прямой junior-вход: CGI, 3D-композитинг, анимация для кампаний; принимают home office.</td>
+      <td class="when">открыто, проверить</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.greyt.de/open-positions/junior-3d-cgi-artist" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A07" data-cat="A. Игровая индустрия и real-time 3D" data-conf="офиц. источник">
+      <td class="rid">A07</td>
+      <td><strong>Messedesigner / 3D Artist / 3D Designer</strong><div class="sub">ZENIT-Messebau · Köln</div></td>
+      <td>job</td>
+      <td class="fit">3ds Max, AI-рендеринг, Adobe CS; выставочная и интерьерная визуализация; постоянный контракт.</td>
+      <td class="when">открыто (20.10.2026)</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.yourjob.de/jobs/SDE-127132/Messedesigner__3D_Artist___3D_Designer_(m_w_d)_im/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A08" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A08</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">Bright Future · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Кёльнская игровая студия (с 2006); искать art-команду и аутсорс.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A09" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A09</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">Crenetic Studios · Bochum</div></td>
+      <td>speculative</td>
+      <td class="fit">Игровая студия в Руре; дорога из Кёльна ~1 ч на поезде.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A10" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A10</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">Cubidoo Entertainment · Hürth (bei Köln)</div></td>
+      <td>speculative</td>
+      <td class="fit">Ближайший пригород Кёльна; мобильные/казуальные игры.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A11" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A11</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">DICO Deutschland · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Кёльнская игровая компания; искать art/UI-команды.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A12" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A12</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">EGOSOFT · Würselen (Aachen)</div></td>
+      <td>speculative</td>
+      <td class="fit">Космические симуляторы; далеко, но возможно remote/гибрид.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A13" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A13</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">encurio · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">E-learning/серьёзные игры; 3D и интерактив могут быть востребованы.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A14" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A14</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">Funatics Software · Schermbeck</div></td>
+      <td>speculative</td>
+      <td class="fit">Студия в NRW; искать remote-варианты.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A15" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A15</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">Fusion Campus · Düsseldorf</div></td>
+      <td>speculative</td>
+      <td class="fit">Игровая/медийная студия; Дюссельдорф — второй центр игр NRW.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A16" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A16</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">Gaming Minds Studios · Gütersloh</div></td>
+      <td>speculative</td>
+      <td class="fit">Студия Kalypso; искать environment/prop art.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A17" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A17</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">Gamma Minus · Paderborn</div></td>
+      <td>speculative</td>
+      <td class="fit">Молодая студия; возможны junior-роли и стажировки.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A18" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A18</td>
+      <td><strong>Инициативная заявка art/QA</strong><div class="sub">Headup · Düren</div></td>
+      <td>speculative</td>
+      <td class="fit">Издатель/продюсер; art-аутсорс и QA — вход в индустрию.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A19" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A19</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">Holocafe · Düsseldorf</div></td>
+      <td>speculative</td>
+      <td class="fit">VR/игровая студия; Дюссельдорф.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A20" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A20</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">Independent Arts Software · Hamm</div></td>
+      <td>speculative</td>
+      <td class="fit">Порты и игры; искать remote/гибрид.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A21" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A21</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">Jano 3D Studio · Bochum</div></td>
+      <td>speculative</td>
+      <td class="fit">3D-студия в NRW; прямое совпадение по моделированию.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A22" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A22</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">Lensfleer · Düsseldorf</div></td>
+      <td>speculative</td>
+      <td class="fit">Игровая/медийная студия; Дюссельдорф.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A23" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A23</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">LunyOne · Langenfeld</div></td>
+      <td>speculative</td>
+      <td class="fit">Небольшая студия рядом с Кёльном; инициативная заявка.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A24" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A24</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">Meister Cody · Düsseldorf</div></td>
+      <td>speculative</td>
+      <td class="fit">EdTech/игры для обучения; 3D и анимация.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A25" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A25</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">MixUp · Düsseldorf</div></td>
+      <td>speculative</td>
+      <td class="fit">Молодая студия; искать junior-роли.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A26" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A26</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">Nerdytec · Bergisch Gladbach</div></td>
+      <td>speculative</td>
+      <td class="fit">Рядом с Кёльном; hardware/gaming-контент.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A27" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A27</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">Northdocks · Monheim</div></td>
+      <td>speculative</td>
+      <td class="fit">Рядом с Кёльном; игры/приложения.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A28" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A28</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">Nurogames · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Кёльнская студия (с 2006); игры и serious games.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A29" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A29</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">Secret Item Games · Lünen</div></td>
+      <td>speculative</td>
+      <td class="fit">Студия в NRW; искать remote.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A30" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A30</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">Sluggerfly · Essen</div></td>
+      <td>speculative</td>
+      <td class="fit">Студия в Руре; ~1 ч из Кёльна.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A31" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A31</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">SpielFabrique 360° · Düsseldorf</div></td>
+      <td>speculative</td>
+      <td class="fit">Инкубатор/студия; полезно для нетворкинга и заявок.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A32" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A32</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">TRIBOOT Technologies · Mülheim an der Ruhr</div></td>
+      <td>speculative</td>
+      <td class="fit">Студия в Руре; искать remote/гибрид.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A33" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A33</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">Z-Software · Dortmund</div></td>
+      <td>speculative</td>
+      <td class="fit">Игровая студия; Дортмунд ~1 ч 20 мин.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A34" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A34</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">BOLD HEAD INTERACTIVE · Dortmund</div></td>
+      <td>speculative</td>
+      <td class="fit">Студия в Дортмунде; искать junior art.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A35" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A35</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">b-interaktive · Dortmund</div></td>
+      <td>speculative</td>
+      <td class="fit">Мобильные игры; искать art/UI.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A36" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A36</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">MOTHERSHIP Marketing · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Игровой маркетинг; нужны art/креатив для кампаний.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A37" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A37</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">DOTW / Ducks on the Water · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Кёльнская студия; искать art-команду.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A38" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A38</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">RobotPumpkin Games · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Кёльнская студия; искать junior/remote.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A39" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A39</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">Spoonful Games · NRW</div></td>
+      <td>speculative</td>
+      <td class="fit">Небольшая студия; искать remote-заявки.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A40" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A40</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">TriTrie Games · NRW</div></td>
+      <td>speculative</td>
+      <td class="fit">Небольшая студия; искать art/дизайн.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A41" data-cat="A. Игровая индустрия и real-time 3D" data-conf="инициативная">
+      <td class="rid">A41</td>
+      <td><strong>Инициативная заявка 3D/art</strong><div class="sub">Wiwaxia Games · NRW</div></td>
+      <td>speculative</td>
+      <td class="fit">Небольшая студия; искать remote-заявки.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge spec">инициативная</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A42" data-cat="A. Игровая индустрия и real-time 3D" data-conf="офиц. источник">
+      <td class="rid">A42</td>
+      <td><strong>3D Environment Artist</strong><div class="sub">Thera Bytes · remote (Germany)</div></td>
+      <td>job</td>
+      <td class="fit">UE5, modular kits, PBR, Blender/Maya/3ds Max + Substance; entry-level, портфолио.</td>
+      <td class="when">открыто (старт 02.2027)</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.games-career.com/Joboffer/33817__Thera-Bytes" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A43" data-cat="A. Игровая индустрия и real-time 3D" data-conf="офиц. источник">
+      <td class="rid">A43</td>
+      <td><strong>Environment Artist</strong><div class="sub">Techtive Games · remote (Germany)</div></td>
+      <td>job</td>
+      <td class="fit">UE5 open-world survival; modular architecture, ZBrush/Substance; freelance с возможностью full-time.</td>
+      <td class="when">открыто</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://join.com/companies/techtivegames/16939208-environment-artist" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A44" data-cat="A. Игровая индустрия и real-time 3D" data-conf="офиц. источник">
+      <td class="rid">A44</td>
+      <td><strong>Lead Character Artist</strong><div class="sub">Abstraction Games · Germany/remote</div></td>
+      <td>job</td>
+      <td class="fit">AAA co-dev; ZBrush/Substance/UE; это senior-уровень — цель на 2–3 года.</td>
+      <td class="when">открыто</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://jobs.ashbyhq.com/abstraction.games/cf591333-9c38-4355-87ea-e136de1c5652" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-A45" data-cat="A. Игровая индустрия и real-time 3D" data-conf="лид">
+      <td class="rid">A45</td>
+      <td><strong>Intern Artist 3D Environment Art</strong><div class="sub">Envision Entertainment · Ingelheim</div></td>
+      <td>internship</td>
+      <td class="fit">Стажировка в environment art; вход для выпускника с портфолио.</td>
+      <td class="when">проверить</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://gamejobs.co/search?c=Envision+Entertainment" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B01" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="офиц. источник">
+      <td class="rid">B01</td>
+      <td><strong>Illustrator / 3D Animator — Gaming &amp; Werbung</strong><div class="sub">Serviceplan Group · Köln</div></td>
+      <td>job</td>
+      <td class="fit">Иллюстрация, 3D-моделирование, текстуры, риггинг, анимация; Blender/Maya/3ds Max/C4D; немецкий C1+.</td>
+      <td class="when">проверить (через рекрутера)</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://karriere.westfordtrust.com/jobs/illustrator-3d-animator-m-w-d-gaming-werbung/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B02" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="офиц. источник">
+      <td class="rid">B02</td>
+      <td><strong>Motion Designer 2D &amp; 3D</strong><div class="sub">btf (bildundtonfabrik) · Köln-Ehrenfeld</div></td>
+      <td>job</td>
+      <td class="fit">After Effects, Photoshop, Illustrator, 3D (C4D/Blender), VFX basics; производство для шоу/фильмов.</td>
+      <td class="when">срочный контракт до 31.12.2026</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.glassdoor.de/job-listing/motion-designer-in-2d-3d-all-gender-btf-gmbh-JV_IC5023222_KO0,35_KE36,44.htm?jl=1010171608836" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B03" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="офиц. источник">
+      <td class="rid">B03</td>
+      <td><strong>Art Director Motion Design &amp; AI</strong><div class="sub">Screenworks · Köln</div></td>
+      <td>job</td>
+      <td class="fit">Motion-дизайн для TV/streaming/social/OOH; Adobe CS + AI-workflows; senior/art director.</td>
+      <td class="when">открыто</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://eeofe.org/de/jobboerse/aktuelle-jobangebote/2025/screenworks-art-director-motion-design-ai-m-w-d/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B04" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="офиц. источник">
+      <td class="rid">B04</td>
+      <td><strong>Senior Motion Designer</strong><div class="sub">re:mood / Cinesupply · Köln</div></td>
+      <td>job</td>
+      <td class="fit">2D/3D-анимация, VFX для кино и live events; C4D, Blender, AE; Pixera/Unreal/Notch плюс.</td>
+      <td class="when">открыто</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://grizzlypeaksoftware.com/jobs/senior-motion-designerin-mwd-cinesupply-gmbh-remood-arbeitnow-7ff4ca" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B05" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="офиц. источник">
+      <td class="rid">B05</td>
+      <td><strong>Senior Art Director Motion Design</strong><div class="sub">Elastique · Köln</div></td>
+      <td>job</td>
+      <td class="fit">Motion-студия; Adobe Suite + C4D; senior-уровень, ориентир по зарплате ~€37–53k.</td>
+      <td class="when">открыто</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.stepstone.de/cmp/de/elastique-gmbh-5055159/jobs" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B06" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="офиц. источник">
+      <td class="rid">B06</td>
+      <td><strong>Freelance AI Artists</strong><div class="sub">Raab Entertainment / RE*CREATE · Hürth (bei Köln), remote</div></td>
+      <td>freelance</td>
+      <td class="fit">AI moving-image для TV/рекламы; ComfyUI, Seedance/Kling; AE/Premiere/DaVinci плюс.</td>
+      <td class="when">проектно</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.dwdl.de/jobboerse/43611_raabentertainmentgmbh.html" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B07" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="офиц. источник">
+      <td class="rid">B07</td>
+      <td><strong>Motion Designer / Digital Artist</strong><div class="sub">demodern · Köln</div></td>
+      <td>job</td>
+      <td class="fit">After Effects + code-based visuals, interactive/VR/signage; creative coding.</td>
+      <td class="when">проверить</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="http://demodern.de/jobs/pdf/?id=4674" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B08" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="офиц. источник">
+      <td class="rid">B08</td>
+      <td><strong>Initiativbewerbung Motion Design / Art Direction</strong><div class="sub">MOTOMOTO · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Студия принимает инициативные заявки; motion/art direction.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.aionlabo.com/de/post/motomoto-motion-design-initiativbewerbung-20260929" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B09" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="офиц. источник">
+      <td class="rid">B09</td>
+      <td><strong>Mediengestalter / Video Editor &amp; Kamera (20 ч)</strong><div class="sub">Cinebites Media · Köln</div></td>
+      <td>part-time job</td>
+      <td class="fit">Монтаж, камера, простая графика; частичная занятость — можно совмещать с курьерской работой.</td>
+      <td class="when">открыто</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://join.com/companies/cinebites-media/16911351-mediengestalter-video-editor-und-kamera-m-w-d-teilzeit-20-stunden" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B10" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="офиц. источник">
+      <td class="rid">B10</td>
+      <td><strong>3D/Full-Stack Artist (Archviz)</strong><div class="sub">HHVISION · Köln</div></td>
+      <td>job</td>
+      <td class="fit">36-человечная команда архивиза; C4D и/или 3ds Max, CAD/BIM (Archicad/Allplan).</td>
+      <td class="when">проверить</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.wearedevelopers.com/jobs/ext/4688157-full-stack-entwickler" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B11" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="офиц. источник">
+      <td class="rid">B11</td>
+      <td><strong>Инициативная заявка archviz/product viz</strong><div class="sub">RhineRender · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Фотореалистичная архивиз + продуктовый рендер; 350+ проектов, 150+ клиентов; искать junior/generalist.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://rhinerender.de/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B12" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B12</td>
+      <td><strong>Инициативная заявка archviz</strong><div class="sub">RenderHaven · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Архивиз-студия; портфолио Blender/3ds Max/C4D.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://dasauge.de/profile/designer/s2?begriff=Architektur-Visualisierung" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B13" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B13</td>
+      <td><strong>Инициативная заявка visualization/animation</strong><div class="sub">3D People · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Визуализация и анимация; искать junior-роли.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://dasauge.de/profile/designer/s2?begriff=Architektur-Visualisierung" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B14" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B14</td>
+      <td><strong>Инициативная заявка archviz</strong><div class="sub">Toprender · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Архивиз, 2D/3D-планы, 360°-туры.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.koelnerbranchen.de/architekturillustration/koeln/21/distanz/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B15" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B15</td>
+      <td><strong>Инициативная заявка archviz</strong><div class="sub">Pixel Enlargement · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Архивиз-агентство с офисами в Кёльне/Бухаресте; искать remote.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.koelnerbranchen.de/architekturillustration/koeln/21/distanz/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B16" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B16</td>
+      <td><strong>Инициативная заявка archviz</strong><div class="sub">architecturalview / Stephan Gather · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Небольшая архивиз-практика; прямой контакт.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://dasauge.de/profile/designer/s2?begriff=Architektur-Visualisierung" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B17" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B17</td>
+      <td><strong>Инициативная заявка product rendering</strong><div class="sub">Colourweekly · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">High-end 3D product rendering/animation/AI visuals.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://revenuebase.ai/companies/3d-content-creation-agencies/germany/cologne" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B18" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B18</td>
+      <td><strong>Инициативная заявка 3D visualization</strong><div class="sub">M-Viz · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">3D-визуализация; искать junior/generalist.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://revenuebase.ai/companies/3d-content-creation-agencies/germany/cologne" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B19" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B19</td>
+      <td><strong>Инициативная заявка media production</strong><div class="sub">Fröbus · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Full-service media production; 3D/CGI.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://revenuebase.ai/companies/3d-content-creation-agencies/germany/cologne" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B20" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B20</td>
+      <td><strong>Инициативная заявка digital/3D</strong><div class="sub">BLANX · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Digital-агентство; 3D/интерактив для кампаний.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://revenuebase.ai/companies/3d-content-creation-agencies/germany/cologne" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B21" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B21</td>
+      <td><strong>Инициативная заявка 3D/design</strong><div class="sub">Klopf. · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Дизайн-агентство; 3D/CGI.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://revenuebase.ai/companies/3d-content-creation-agencies/germany/cologne" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B22" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B22</td>
+      <td><strong>Инициативная заявка 3D/design</strong><div class="sub">FEEDMEE Design · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Дизайн/брендинг; 3D-контент.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://revenuebase.ai/companies/3d-content-creation-agencies/germany/cologne" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B23" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B23</td>
+      <td><strong>Инициативная заявка animation/VFX</strong><div class="sub">Daywalker Studios · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Анимация/VFX; искать junior-роли.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://revenuebase.ai/companies/3d-content-creation-agencies/germany/cologne" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B24" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B24</td>
+      <td><strong>Инициативная заявка 3D/VR</strong><div class="sub">360int · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">3D/VR-студия; real-time и интерактив.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://revenuebase.ai/companies/3d-content-creation-agencies/germany/cologne" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B25" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B25</td>
+      <td><strong>Инициативная заявка 3D/creative</strong><div class="sub">HIGH · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Креативное агентство; 3D/CGI.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://revenuebase.ai/companies/3d-content-creation-agencies/germany/cologne" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B26" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B26</td>
+      <td><strong>Инициативная заявка 3D</strong><div class="sub">Virtuapixel · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">3D-визуализация; искать junior.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://revenuebase.ai/companies/3d-content-creation-agencies/germany/cologne" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B27" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B27</td>
+      <td><strong>Инициативная заявка motion design</strong><div class="sub">GETvisual · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Motion design, video production, digital consulting.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://revenuebase.ai/companies/3d-content-creation-agencies/germany/cologne" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B28" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B28</td>
+      <td><strong>Инициативная заявка photo/video/3D</strong><div class="sub">NEOSEEN · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Photo/video/3D-продакшн.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://revenuebase.ai/companies/3d-content-creation-agencies/germany/cologne" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B29" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B29</td>
+      <td><strong>Инициативная заявка 3D</strong><div class="sub">Gluon Studios · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">3D-студия; искать generalist-роли.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://revenuebase.ai/companies/3d-content-creation-agencies/germany/cologne" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B30" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B30</td>
+      <td><strong>Инициативная заявка media/3D</strong><div class="sub">Epica Media · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Медиа-продакшн; 3D/CGI.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://revenuebase.ai/companies/3d-content-creation-agencies/germany/cologne" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B31" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B31</td>
+      <td><strong>Инициативная заявка 3D/design</strong><div class="sub">eye2eye · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Агентство; 3D/дизайн.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://revenuebase.ai/companies/3d-content-creation-agencies/germany/cologne" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B32" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B32</td>
+      <td><strong>Инициативная заявка 3D/design</strong><div class="sub">POLIVOX · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Агентство; 3D/дизайн.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://revenuebase.ai/companies/3d-content-creation-agencies/germany/cologne" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B33" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B33</td>
+      <td><strong>Инициативная заявка 2D/3D animation</strong><div class="sub">A2T2 · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">2D/3D-анимация, explainer videos; клиенты Bayer, GROHE, Samsung.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://agenturfinder.com/agenturen/a2t2/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B34" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B34</td>
+      <td><strong>Инициативная заявка motion design</strong><div class="sub">FM Motiondesign · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Motion design для TV/корпораций; 500+ фильмов.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.sortlist.de/3d-design/koeln-de" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B35" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B35</td>
+      <td><strong>Инициативная заявка film/VFX/3D</strong><div class="sub">WE OWN YOU · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Film production &amp; creative agency; VFX, 2D/3D, AI media.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.sortlist.de/3d-design/koeln-de" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B36" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B36</td>
+      <td><strong>Инициативная заявка animation/3D</strong><div class="sub">Lumatik Film &amp; Animation · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Анимация/3D, Unreal; клиенты Audi, Porsche, Playmobil.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.sortlist.com/de/agency/lumatik-film-animation" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B37" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B37</td>
+      <td><strong>Инициативная заявка VFX/animation</strong><div class="sub">LAVALabs Moving Images · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">VFX/анимация; искать junior-роли.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://e-pflicht.ulb.hhu.de/download/pdf/411606" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B38" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B38</td>
+      <td><strong>Инициативная заявка animation/film</strong><div class="sub">Parasol Island · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Анимация/фильм; сильное портфолио.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://e-pflicht.ulb.hhu.de/download/pdf/411606" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B39" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="офиц. источник">
+      <td class="rid">B39</td>
+      <td><strong>Junior Szenograf*in / Ausstellungs-Architekt*in</strong><div class="sub">facts and fiction · Köln/Berlin</div></td>
+      <td>job</td>
+      <td class="fit">Выставочная сценография; Rhino/Adobe; немецкий C2 + английский C1; профильное образование.</td>
+      <td class="when">проверить</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.factsfiction.de/de/jobs/junior-szenograf-in-ausstellungs-architektin-in" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B40" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="офиц. источник">
+      <td class="rid">B40</td>
+      <td><strong>Инициативная заявка scenography</strong><div class="sub">and sphere · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Новая студия пространственного дизайна/сценографии; искать junior-роли.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://andsphere.com/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B41" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B41</td>
+      <td><strong>Инициативная заявка exhibition design</strong><div class="sub">res d · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Выставочный дизайн/сценография; клиенты Bundeskunsthalle, RJM.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://page-online.de/kreation/agenturportraet_res_d/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B42" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B42</td>
+      <td><strong>Инициативная заявка brand experience</strong><div class="sub">Uniplan · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">Крупное агентство brand experience; 3D/выставки/события.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.uniplan.com/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B43" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="офиц. источник">
+      <td class="rid">B43</td>
+      <td><strong>Architekt*in Brand Experience (Archviz)</strong><div class="sub">Oliver Schrott Kommunikation · Köln</div></td>
+      <td>job</td>
+      <td class="fit">Архитектурная визуализация, Vectorworks 2D/3D, C4D/SketchUp, AI-инструменты; гибрид.</td>
+      <td class="when">проверить</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://de.talent.com/view?id=635736987566606215" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B44" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="лид">
+      <td class="rid">B44</td>
+      <td><strong>Инициативная заявка set design</strong><div class="sub">MMC Studios / MMC Set-Design · Köln</div></td>
+      <td>speculative</td>
+      <td class="fit">TV-сеты, выставочные стенды; 3D/сценография.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.mmc.de/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-B45" data-cat="B. Реклама, CGI, архивиз, кино" data-conf="офиц. источник">
+      <td class="rid">B45</td>
+      <td><strong>Trainee Trailer Producing und AI Artist</strong><div class="sub">RTL Deutschland · Köln</div></td>
+      <td>trainee</td>
+      <td class="fit">18-месячная программа: трейлеры, AI-motion; немецкий C2, английский B2; для выпускников медиа.</td>
+      <td class="when">следующий набор 2027 (проверить)</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.stepstone.de/stellenangebote--trainee-trailer-producing-und-ai-artist-w-m-d-koeln-rtl-deutschland-gmbh--13149279-inline.html" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C01" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C01</td>
+      <td><strong>M.A. Digital Games — Game Arts</strong><div class="sub">TH Köln / Cologne Game Lab · Köln-Mülheim</div></td>
+      <td>master</td>
+      <td class="fit">3 семестра, 90 ECTS, английский; специализации Game Arts/Game Design/Game Programming; aptitude test, без NC.</td>
+      <td class="when">набор 2027/28, дедлайны весной 2027</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.th-koeln.de/studium/digital-games-master_51439.php" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C02" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C02</td>
+      <td><strong>M.A. Game Development and Research</strong><div class="sub">TH Köln / Cologne Game Lab · Köln-Mülheim</div></td>
+      <td>master</td>
+      <td class="fit">4 семестра, английский; любой бакалавр + 12 месяцев опыта + портфолио; €1 500/семестр (EU).</td>
+      <td class="when">дедлайн 31.03.2027 (проверить)</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://colognegamelab.de/study-programs/post-graduate-programs/game-development-research-ma/application/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C03" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C03</td>
+      <td><strong>M.A. 3D Animation for Film &amp; Games</strong><div class="sub">ifs / TH Köln · Köln</div></td>
+      <td>master</td>
+      <td class="fit">4 семестра, английский; 12 месяцев опыта; €1 500/семестр (EU); ~20 мест; портфолио/задание.</td>
+      <td class="when">дедлайн 31.03.2027</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.filmschule.de/en/studies/ma-3d-animation-film-games/application" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C04" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C04</td>
+      <td><strong>Diplom II Mediale Künste (postgradual)</strong><div class="sub">KHM — Kunsthochschule für Medien · Köln</div></td>
+      <td>postgraduate</td>
+      <td class="fit">4 семестра, практическое проектное обучение, MFA-эквивалент; портфолио + мотивационное задание; немецкий B2.</td>
+      <td class="when">дедлайн ~21.01.2027 (проверить)</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://en.khm.de/mediale_kuenste/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C05" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C05</td>
+      <td><strong>Diplom I Mediale Künste (второй бакалавриат)</strong><div class="sub">KHM — Kunsthochschule für Medien · Köln</div></td>
+      <td>undergraduate</td>
+      <td class="fit">9 семестров; вариант, если нужен системный artistic reset, но долго и дорого по времени.</td>
+      <td class="when">дедлайн ~02.02.2027 (проверить)</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://en.khm.de/mediale_kuenste/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C06" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C06</td>
+      <td><strong>M.A. Games</strong><div class="sub">HAW Hamburg · Hamburg</div></td>
+      <td>master</td>
+      <td class="fit">3 семестра, немецкий C1, aptitude test; проектный формат; дедлайн на aptitude test 1–31 октября, старт апрель.</td>
+      <td class="when">октябрь 2027 (следующий цикл)</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://gamesmaster-hamburg.de/bewerbung/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C07" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C07</td>
+      <td><strong>M.A. Animation and Game</strong><div class="sub">Hochschule Darmstadt (h_da) · Darmstadt</div></td>
+      <td>master</td>
+      <td class="fit">Creative/Technical Direction; портфолио 5 работ + интервью; дедлайны 15.07 / 15.01.</td>
+      <td class="when">15.07.2027 (зима 2027/28)</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://mediencampus.h-da.de/en/studying/study-programmes/masters/ma-in-animation-games/application" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C08" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C08</td>
+      <td><strong>International M.A. Game Design</strong><div class="sub">TH Nürnberg · Nürnberg</div></td>
+      <td>master</td>
+      <td class="fit">Английский, 4 семестра, старт лето 2027; портфолио + мотивация + интервью; без NC; €1 000/семестр для non-EU.</td>
+      <td class="when">набор на лето 2027</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www2.daad.de/deutschland/studienangebote/international-programmes/en/detail/11291/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C09" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C09</td>
+      <td><strong>M.Sc. Interactive Media</strong><div class="sub">TH Brandenburg · Brandenburg</div></td>
+      <td>master</td>
+      <td class="fit">Английский; портфолио 10 страниц (UI/UX, web/app, AR/VR, 3D, game design).</td>
+      <td class="when">проверить</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://informatik.th-brandenburg.de/studium/masterstudiengaenge/interactive-media/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C10" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C10</td>
+      <td><strong>M.A. System Design / Game Design</strong><div class="sub">HTW Berlin · Berlin</div></td>
+      <td>master</td>
+      <td class="fit">Портфолио + exposé (3+ страницы) + интервью; немецкий/английский; ~20 мест; дедлайн 15.12.</td>
+      <td class="when">15.12.2026 (на лето 2027)</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://gamedesign.htw-berlin.de/en/master/application-procedure-for-the-master" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C11" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C11</td>
+      <td><strong>M.F.A. Animationsregie</strong><div class="sub">Filmuniversität Babelsberg · Potsdam</div></td>
+      <td>master</td>
+      <td class="fit">Портфолио + питч; немецкий; 4 семестра; дедлайн 12.04–18.05.2027.</td>
+      <td class="when">12.04–18.05.2027</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.filmuniversitaet.de/studium/bewerbung/bewerbungsfristen" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C12" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C12</td>
+      <td><strong>M.F.A. Szenografie (Production Design/VFX)</strong><div class="sub">Filmuniversität Babelsberg · Potsdam</div></td>
+      <td>master</td>
+      <td class="fit">Портфолио 20+ оригиналов; VFX-трек; немецкий.</td>
+      <td class="when">весна 2027 (проверить)</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.filmuniversitaet.de/studium/bewerbung/bewerbungsfristen" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C13" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C13</td>
+      <td><strong>M.A. Creative Technologies</strong><div class="sub">Filmuniversität Babelsberg · Potsdam</div></td>
+      <td>master</td>
+      <td class="fit">VFX/virtual production, программирование, виртуальные миры; технический трек.</td>
+      <td class="when">весна 2027 (проверить)</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.filmuniversitaet.de/studium/bewerbung/bewerbungsfristen" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C14" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C14</td>
+      <td><strong>Animation / Visual Effects (postgraduate)</strong><div class="sub">Filmakademie Baden-Württemberg · Ludwigsburg</div></td>
+      <td>postgraduate</td>
+      <td class="fit">2.5 года, английский; портфолио/рил; для EU без tuition; дедлайн 15.02.2027, портал с 07.01.2027.</td>
+      <td class="when">15.02.2027</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://animationsinstitut.de/en/studies/application" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C15" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C15</td>
+      <td><strong>Interactive Media (postgraduate)</strong><div class="sub">Filmakademie Baden-Württemberg · Ludwigsburg</div></td>
+      <td>postgraduate</td>
+      <td class="fit">Гейм-дизайн/интерактив; портфолио; английский; дедлайн 15.02.2027.</td>
+      <td class="when">15.02.2027</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://animationsinstitut.de/en/studies/application" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C16" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C16</td>
+      <td><strong>VFX / Kinematographie (Diplom)</strong><div class="sub">HFF München · München</div></td>
+      <td>diploma</td>
+      <td class="fit">VFX в департаменте Bildgestaltung; немецкий B2; портфолио/задания; дедлайн 28.02.2027.</td>
+      <td class="when">28.02.2027</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.hff-muenchen.de/de_de/bewerbung" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C17" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C17</td>
+      <td><strong>Freie Kunst (Malerei/Zeichnung)</strong><div class="sub">Kunstakademie Düsseldorf · Düsseldorf</div></td>
+      <td>diploma</td>
+      <td class="fit">20–25 оригинальных работ; немецкий B2; без tuition; приём 1–10 марта.</td>
+      <td class="when">01–10.03.2027</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://kunstakademie-duesseldorf.de/studienangebot-und-bewerbung/studienbewerbung/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C18" data-cat="C. Учёба и переподготовка" data-conf="лид">
+      <td class="rid">C18</td>
+      <td><strong>Freie Kunst</strong><div class="sub">Kunstakademie Münster · Münster</div></td>
+      <td>diploma</td>
+      <td class="fit">Классическая художественная академия; портфолио; немецкий.</td>
+      <td class="when">весна 2027 (проверить)</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.kunstakademie-muenster.de/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C19" data-cat="C. Учёба и переподготовка" data-conf="лид">
+      <td class="rid">C19</td>
+      <td><strong>M.A. Communication Design / Industrial Design</strong><div class="sub">Folkwang Universität der Künste · Essen</div></td>
+      <td>master</td>
+      <td class="fit">Дизайн-магистратура с сильным портфолио; немецкий/английский.</td>
+      <td class="when">весна 2027 (проверить)</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.folkwang-uni.de/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C20" data-cat="C. Учёба и переподготовка" data-conf="лид">
+      <td class="rid">C20</td>
+      <td><strong>M.A. Exhibition Design</strong><div class="sub">Hochschule Düsseldorf (PBSA) · Düsseldorf</div></td>
+      <td>master</td>
+      <td class="fit">Выставочный дизайн; VR/медиа в учебной программе; портфолио.</td>
+      <td class="when">весна 2027 (проверить)</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://pbsa.hs-duesseldorf.de/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C21" data-cat="C. Учёба и переподготовка" data-conf="лид">
+      <td class="rid">C21</td>
+      <td><strong>M.Sc. Medieninformatik — Virtual Environments</strong><div class="sub">Hochschule Düsseldorf · Düsseldorf</div></td>
+      <td>master</td>
+      <td class="fit">VR/AR, realtime rendering, computer animation; технический трек; немецкий.</td>
+      <td class="when">весна 2027 (проверить)</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://medien.hs-duesseldorf.de/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C22" data-cat="C. Учёба и переподготовка" data-conf="лид">
+      <td class="rid">C22</td>
+      <td><strong>B.A. Game Design und Interaktive Medien</strong><div class="sub">Media University (HMKW) Köln · Köln</div></td>
+      <td>bachelor</td>
+      <td class="fit">Второй бакалавриат; 2D/3D art, Unreal, level design; немецкий; €4 740/семестр.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.hmkw.de/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C23" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C23</td>
+      <td><strong>Ausbildung Game Design (3 года)</strong><div class="sub">Macromedia Akademie Köln · Köln</div></td>
+      <td>apprenticeship</td>
+      <td class="fit">Game Art, 2D/3D, ZBrush/Maya/3ds Max; German B2; €595/мес; BAföG возможен; старт 01.09.2027.</td>
+      <td class="when">до 31.07.2027</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.macromedia-ausbildung.de/lp/game-design-ab/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C24" data-cat="C. Учёба и переподготовка" data-conf="лид">
+      <td class="rid">C24</td>
+      <td><strong>B.A. Game Design &amp; Development</strong><div class="sub">Macromedia University · Köln</div></td>
+      <td>bachelor</td>
+      <td class="fit">6–7 семестров, немецкий; game art/design/technology; старт 01.04.2027.</td>
+      <td class="when">весна 2027</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.macromedia-fachhochschule.de/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C25" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C25</td>
+      <td><strong>Game Art &amp; 3D Animation Diploma (18 мес)</strong><div class="sub">SAE Institute Köln · Köln</div></td>
+      <td>diploma</td>
+      <td class="fit">18 месяцев; ~€13.6–15.1k; старты 15.03.2027 и 06.09.2027; частный диплом.</td>
+      <td class="when">15.03.2027 / 06.09.2027</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.sae.edu/deu/en/courses/game-art-3d-animation-advanced-diploma/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C26" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C26</td>
+      <td><strong>Visual FX &amp; 3D Animation Diploma (18 мес)</strong><div class="sub">SAE Institute Köln · Köln</div></td>
+      <td>diploma</td>
+      <td class="fit">VFX/3D; 18 месяцев; те же старты; финансирование через SAE Bildungsfonds.</td>
+      <td class="when">15.03.2027 / 06.09.2027</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.sae.edu/deu/en/courses/game-art-3d-animation-advanced-diploma/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C27" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C27</td>
+      <td><strong>18-месячная программа 3D Animation/VFX/Game Art</strong><div class="sub">PIXL VISN media arts academy · Köln, MediaPark</div></td>
+      <td>training</td>
+      <td class="fit">Интенсив 18 месяцев; €23 400; AZAV-сертификат; группы ≤16; следующий старт ~11.01.2027; частный диплом.</td>
+      <td class="when">11.01.2027</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.pixlvisn.com/en/program/game-art-visual-design" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C28" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C28</td>
+      <td><strong>Part-time 36-месячная программа 3D/VFX</strong><div class="sub">PIXL VISN media arts academy · Köln/online</div></td>
+      <td>training</td>
+      <td class="fit">36 месяцев, €595–725/мес; можно совмещать с работой.</td>
+      <td class="when">проверить</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.pixlvisn.com/en/vfx-3d-animation-game-art-tuition-costs-comparison" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C29" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C29</td>
+      <td><strong>Ausbildung Mediengestalter Digital und Print</strong><div class="sub">Macromedia Akademie Köln · Köln</div></td>
+      <td>apprenticeship</td>
+      <td class="fit">3 года, €495/мес, BAföG возможен; старт 01.09.2027; более стабильная траектория.</td>
+      <td class="when">до 31.07.2027</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.macromedia-ausbildung.de/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C30" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C30</td>
+      <td><strong>Ausbildung Mediengestalter Digital und Print</strong><div class="sub">Universität zu Köln · Köln</div></td>
+      <td>apprenticeship</td>
+      <td class="fit">Старт 01.09.2027; блок-обучение в Berufskolleg Kartäuserwall; информация с января 2027.</td>
+      <td class="when">с января 2027</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://uni-koeln.de/universitaet/karriere/ausbildung-duales-studium/ausbildung/ausbildungsberufe/mediengestalterin-digital-und-print-designkonzeption" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C31" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C31</td>
+      <td><strong>Ausbildung Mediengestalter Digital und Print</strong><div class="sub">Stadt Köln · Köln</div></td>
+      <td>apprenticeship</td>
+      <td class="fit">Городская администрация; среднее образование; горячая линия 0221 221-33333.</td>
+      <td class="when">проверить</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.stadt-koeln.de/ausbildung" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C32" data-cat="C. Учёба и переподготовка" data-conf="лид">
+      <td class="rid">C32</td>
+      <td><strong>Ausbildung Mediengestalter Digital und Print 2027</strong><div class="sub">WORTMANN AG · Köln</div></td>
+      <td>apprenticeship</td>
+      <td class="fit">Вакансия 2027; портфолио рекомендуется; зарплата ~€990–1 210/мес.</td>
+      <td class="when">2027</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://talents.studysmarter.de/companies/wortmann-ag/koln/ausbildung-mediengestalter-innen-der-fachrichtung-digital-und-print-m-w-d-2027-48420745/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C33" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C33</td>
+      <td><strong>Ausbildung Bühnenmaler*in / Theatermaler*in</strong><div class="sub">Bühnen Köln · Köln-Ehrenfeld</div></td>
+      <td>apprenticeship</td>
+      <td class="fit">Роспись декораций; художественные навыки; среднее образование; конкурсный отбор.</td>
+      <td class="when">старт 2027 (проверить)</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="http://buehnen.koeln/download/7212/buehnenmaler_fuer_2019.pdf" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C34" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C34</td>
+      <td><strong>Курсы Blender/Maya/C4D (сертификат)</strong><div class="sub">GFU Cyrus AG · Köln/online</div></td>
+      <td>course</td>
+      <td class="fit">Короткие курсы 2–3 дня; €1 440–1 630; можно закрыть конкретный пробел в портфолио.</td>
+      <td class="when">даты 2027</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.gfu.net/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-C35" data-cat="C. Учёба и переподготовка" data-conf="офиц. источник">
+      <td class="rid">C35</td>
+      <td><strong>Architectural Design &amp; Animation in Blender</strong><div class="sub">The Knowledge Academy · Köln</div></td>
+      <td>course</td>
+      <td class="fit">1-дневный курс; ~€1 795; быстрый апгрейд по archviz-блоку.</td>
+      <td class="when">12.02.2027</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.theknowledgeacademy.com/de/courses/animation-and-design-training/architectural-design-and-animation-in-blender-training/cologne/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D01" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D01</td>
+      <td><strong>Gründungsstipendium NRW</strong><div class="sub">Land NRW · NRW</div></td>
+      <td>grant</td>
+      <td class="fit">1 200 €/мес до 12 месяцев; 18+, основное проживание в NRW, инновационная идея, основная занятость; заявка через аккредитованную сеть.</td>
+      <td class="when">окно 01.10.2026–30.09.2029</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://gruendungsstipendium.nrw/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D02" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D02</td>
+      <td><strong>MGZstart 2027</strong><div class="sub">Mediengründerzentrum NRW · Köln-Mülheim/NRW</div></td>
+      <td>grant</td>
+      <td class="fit">12 000 € + годовая квалификационная программа; медиа/игры/XR; компания в NRW.</td>
+      <td class="when">закрылся 30.11.2026; следующий цикл ~осень 2027</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.mediengruenderzentrum.de/mgzstart/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D03" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D03</td>
+      <td><strong>MGZintro — бесплатные консультации</strong><div class="sub">Mediengründerzentrum NRW · Köln-Mülheim/online</div></td>
+      <td>advisory</td>
+      <td class="fit">Серия семинаров для медиа/креативных основателей; полезно перед заявкой в MGZstart/EXIST.</td>
+      <td class="when">старт 13.10.2026, далее по расписанию</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://creative.nrw/news/beratungsreihe-fuer-gruendungsinteressierte-in-der-medienbranche/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D04" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D04</td>
+      <td><strong>EXIST-Gründungsstipendium</strong><div class="sub">TH Köln Gründungsservice · Köln</div></td>
+      <td>grant</td>
+      <td class="fit">12 месяцев; €1 000–2 500/мес в зависимости от степени + материалы/коучинг; заявка через вуз; до 5 лет после выпуска.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.th-koeln.de/forschung/gruendungsfoerderprogramme_58550.php" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D05" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D05</td>
+      <td><strong>STARTPLATZ Cologne — инкубатор/коворкинг</strong><div class="sub">STARTPLATZ · Köln, MediaPark</div></td>
+      <td>incubator</td>
+      <td class="fit">Консалтинг, менторство, инвесторы, коворкинг от ~€180/мес; Startup Preschool.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.startplatz.de/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D06" data-cat="D. Бизнес, фриланс, финансирование" data-conf="лид">
+      <td class="rid">D06</td>
+      <td><strong>Gateway — стартап-консультирование</strong><div class="sub">Universität zu Köln / Gateway · Köln</div></td>
+      <td>advisory</td>
+      <td class="fit">Бесплатная поддержка стартапов, в т.ч. для иностранных основателей; полезно для структуры бизнеса.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.th-koeln.de/hochschule/startup-preschool-cologne_141658.php" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D07" data-cat="D. Бизнес, фриланс, финансирование" data-conf="лид">
+      <td class="rid">D07</td>
+      <td><strong>KölnBusiness — поддержка креативного бизнеса</strong><div class="sub">KölnBusiness Wirtschaftsförderung · Köln</div></td>
+      <td>advisory</td>
+      <td class="fit">Консультации и события для креативных основателей; выход на городские программы.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.koelnbusiness.de/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D08" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D08</td>
+      <td><strong>Gründungsberatung IHK Köln</strong><div class="sub">IHK Köln · Köln</div></td>
+      <td>advisory</td>
+      <td class="fit">Консультации по бизнес-плану, правовой форме, финансированию; сеть экспертов.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.ihk.de/koeln/hauptnavigation/gruendung-finanzierung-nachfolge/gruendung/gruenden-waehrend-oder-nach-dem-studium-5138636" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D09" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D09</td>
+      <td><strong>Kultur- und Kreativpilot*innen Deutschland</strong><div class="sub">BMWK / u-institut · Германия</div></td>
+      <td>award/mentoring</td>
+      <td class="fit">Годовое менторство, 32 проекта в год, медийная видимость; без денежного приза.</td>
+      <td class="when">ежегодно, обычно летом</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://kultur-kreativpiloten.de/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D10" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D10</td>
+      <td><strong>Förderstipendien für junge Kunst</strong><div class="sub">Stadt Köln · Köln</div></td>
+      <td>grant</td>
+      <td class="fit">5 стипендий по 12 000 € (Bildende Kunst, Medienkunst, Literatur, Musik, Jazz); до 35 лет; проживание в NRW.</td>
+      <td class="when">заявка ~01.03.2027 (проверить)</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.stadt-koeln.de/artikel/04451/index.html" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D11" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D11</td>
+      <td><strong>AUFTAKT — ранняя карьера</strong><div class="sub">Kunststiftung NRW · NRW</div></td>
+      <td>grant</td>
+      <td class="fit">Проекты/производства/резиденции для художников в начале карьеры; до ~€10 000–2 500/мес (уточнить).</td>
+      <td class="when">31.03.2027</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.kunststiftungnrw.de/visuelle-kunst/foerderung/auftakt/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D12" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D12</td>
+      <td><strong>Residence NRW+</strong><div class="sub">Kunststiftung NRW / Kunsthalle Münster · NRW</div></td>
+      <td>residency</td>
+      <td class="fit">12 месяцев, €1 450–1 500/мес; возраст ≤40; связь с NRW.</td>
+      <td class="when">05.07.2027 (проверить)</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://residencenrw.de/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D13" data-cat="D. Бизнес, фриланс, финансирование" data-conf="лид">
+      <td class="rid">D13</td>
+      <td><strong>Artist in Residence — Künstler-Union-Köln</strong><div class="sub">Künstler-Union-Köln / Erzbistum Köln · Köln</div></td>
+      <td>residency</td>
+      <td class="fit">2 месяца в St. Maria in Lyskirchen; до 35 лет; заявка ежегодно 30 июня.</td>
+      <td class="when">30.06.2027</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.kuenstler-union.de/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D14" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D14</td>
+      <td><strong>NEW POSITIONS — ART COLOGNE</strong><div class="sub">Koelnmesse / BVDG · Köln</div></td>
+      <td>art fair</td>
+      <td class="fit">Бесплатный стенд 25 м² для молодых художников; заявка через конкурс.</td>
+      <td class="when">ежегодно (проверить)</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.artcologne.de/die-messen/art-cologne/foerderprogramm-new-positions/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D15" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D15</td>
+      <td><strong>Kultur und Schule NRW</strong><div class="sub">Land NRW / Stadt Köln · Köln</div></td>
+      <td>grant/teaching</td>
+      <td class="fit">40 уроков по 90 минут; 82,50 €/урок, максимум 3 300 €; заявку подаёт школа; 4 обязательных семинара.</td>
+      <td class="when">31.03.2027 (на 2027/28)</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.musenkuss-koeln.de/nrw-landesprogramm-kultur-und-schule" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D16" data-cat="D. Бизнес, фриланс, финансирование" data-conf="лид">
+      <td class="rid">D16</td>
+      <td><strong>Fonds KuBiK</strong><div class="sub">Kommunaler Fonds Kulturelle Bildung NRW · Köln/NRW</div></td>
+      <td>grant</td>
+      <td class="fit">Проекты культурного образования; гранты ~€2 500–8 000; партнёрство со школой/организацией.</td>
+      <td class="when">по конкурсу</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.musenkuss-koeln.de/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D17" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D17</td>
+      <td><strong>Diversitätsfonds NRW</strong><div class="sub">Ministerium für Kultur und Wissenschaft NRW · NRW</div></td>
+      <td>grant</td>
+      <td class="fit">До €25 000 на проекты; для начинающих художников из underrepresented групп.</td>
+      <td class="when">по конкурсу</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.mkw.nrw/themen/kultur/kunst-und-kulturfoerderung/diversitaetsfonds-nordrhein-westfalen" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D18" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D18</td>
+      <td><strong>Künstlersozialkasse (KSK)</strong><div class="sub">KSK · Германия</div></td>
+      <td>social insurance</td>
+      <td class="fit">Обязательное страхование для профессиональных художников; порог ~€3 900/год, первые 3 года без порога.</td>
+      <td class="when">после начала деятельности</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.kuenstlersozialkasse.de/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D19" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D19</td>
+      <td><strong>Gewerbeanmeldung + Kleinunternehmerregelung</strong><div class="sub">Stadt Köln / Finanzamt · Köln</div></td>
+      <td>registration</td>
+      <td class="fit">Регистрация деятельности (~€40), §19 UStG при небольшом обороте; основа для счетов и KSK.</td>
+      <td class="when">по мере запуска</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.stadt-koeln.de/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D20" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D20</td>
+      <td><strong>ArtStation Marketplace</strong><div class="sub">ArtStation · online</div></td>
+      <td>platform</td>
+      <td class="fit">Продажа 3D-ассетов, туториалов, brushes; пассивный доход при сильном портфолио.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.artstation.com/marketplace" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D21" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D21</td>
+      <td><strong>Unity Asset Store</strong><div class="sub">Unity · online</div></td>
+      <td>platform</td>
+      <td class="fit">Продажа готовых ассетов/шаблонов; нужна совместимость с Unity-пайплайном.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://assetstore.unity.com/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D22" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D22</td>
+      <td><strong>Unreal Engine Fab</strong><div class="sub">Epic Games · online</div></td>
+      <td>platform</td>
+      <td class="fit">Маркетплейс Unreal-ассетов; environment/prop packs — прямой fit.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.fab.com/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D23" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D23</td>
+      <td><strong>Blender Market</strong><div class="sub">Blender Market · online</div></td>
+      <td>platform</td>
+      <td class="fit">Продажа аддонов/ассетов/туториалов для Blender-сообщества.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://blendermarket.com/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D24" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D24</td>
+      <td><strong>Fiverr — 3D/illustration gigs</strong><div class="sub">Fiverr · online</div></td>
+      <td>platform</td>
+      <td class="fit">Быстрые международные заказы; низкие ставки на старте, но хороший способ набрать отзывы.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.fiverr.com/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D25" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D25</td>
+      <td><strong>Upwork — 3D/archviz/game art</strong><div class="sub">Upwork · online</div></td>
+      <td>platform</td>
+      <td class="fit">Средние/долгие контракты; нужен профиль с кейсами и английский.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.upwork.com/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D26" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D26</td>
+      <td><strong>Freelancermap — проекты в Германии</strong><div class="sub">Freelancermap · Germany/remote</div></td>
+      <td>platform</td>
+      <td class="fit">Немецкий рынок фриланса; 3D/visualisierung/Unity-проекты.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.freelancermap.de/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D27" data-cat="D. Бизнес, фриланс, финансирование" data-conf="лид">
+      <td class="rid">D27</td>
+      <td><strong>Продуктовая визуализация для кёльнских брендов</strong><div class="sub">собственная практика · Köln/remote</div></td>
+      <td>service</td>
+      <td class="fit">Blender/C4D/3ds Max + Photoshop; мебель, косметика, еда, техника; прямые заявки брендам.</td>
+      <td class="when">запуск 1–3 месяца</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://rhinerender.de/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D28" data-cat="D. Бизнес, фриланс, финансирование" data-conf="лид">
+      <td class="rid">D28</td>
+      <td><strong>Архивиз для кёльнских архитектурных бюро</strong><div class="sub">собственная практика · Köln/remote</div></td>
+      <td>service</td>
+      <td class="fit">Rhino/3ds Max/Blender + Corona/V-Ray; 2–3 кейса достаточно для первых заказов.</td>
+      <td class="when">запуск 1–3 месяца</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://rhinerender.de/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D29" data-cat="D. Бизнес, фриланс, финансирование" data-conf="лид">
+      <td class="rid">D29</td>
+      <td><strong>Медиа и 3D для музеев/выставок</strong><div class="sub">собственная практика · Köln</div></td>
+      <td>service</td>
+      <td class="fit">3D-реконструкции, интерактивы, экранный контент для музеев; партнёрство с facts and fiction/res d.</td>
+      <td class="when">запуск 3–6 месяцев</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.factsfiction.de/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D30" data-cat="D. Бизнес, фриланс, финансирование" data-conf="лид">
+      <td class="rid">D30</td>
+      <td><strong>Аутсорс game art для студий</strong><div class="sub">собственная практика · remote</div></td>
+      <td>service</td>
+      <td class="fit">Environment/prop packs, modular kits; продажа студиям и через ArtStation.</td>
+      <td class="when">запуск 1–3 месяца</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D31" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D31</td>
+      <td><strong>Иллюстрации для настольных игр</strong><div class="sub">Ulisses / Dicetoteles / Uhrwerk · Germany/remote</div></td>
+      <td>service</td>
+      <td class="fit">Фэнтези/SCI-FI, painterly, AI-free; портфолио + питч издателям.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://ulisses-spiele.de/portfolio-review/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D32" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D32</td>
+      <td><strong>Иллюстрации для детских книг</strong><div class="sub">Advocate Art / Kombinatrotweiss · Germany/remote</div></td>
+      <td>service</td>
+      <td class="fit">Акварель/цветной карандаш, hand-drawn; немецкий рынок ищет именно такой стиль.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.advocate-art.com/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D33" data-cat="D. Бизнес, фриланс, финансирование" data-conf="лид">
+      <td class="rid">D33</td>
+      <td><strong>Портреты и живопись на заказ</strong><div class="sub">собственная практика · Köln</div></td>
+      <td>service</td>
+      <td class="fit">Традиционная живопись/рисунок; локальные заказы, маркеты, Instagram.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.artstation.com/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D34" data-cat="D. Бизнес, фриланс, финансирование" data-conf="лид">
+      <td class="rid">D34</td>
+      <td><strong>Муралы и роспись в Кёльне</strong><div class="sub">собственная практика · Köln</div></td>
+      <td>service</td>
+      <td class="fit">Стрит-арт/муралы для кафе, офисов, школ; нужен portfolio и разрешения.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.koeln.de/kultur" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D35" data-cat="D. Бизнес, фриланс, финансирование" data-conf="лид">
+      <td class="rid">D35</td>
+      <td><strong>Арт-воркшопы для компаний</strong><div class="sub">собственная практика · Köln</div></td>
+      <td>service</td>
+      <td class="fit">Teambuilding/creative workshops; можно продавать через VHS/агентства.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.koelner-vhs.de/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D36" data-cat="D. Бизнес, фриланс, финансирование" data-conf="лид">
+      <td class="rid">D36</td>
+      <td><strong>VR/AR-опыты для музеев и ритейла</strong><div class="sub">собственная практика · Köln</div></td>
+      <td>service</td>
+      <td class="fit">Unreal/Unity + 3D; партнёрство с exhibition-агентствами.</td>
+      <td class="when">запуск 3–6 месяцев</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.uniplan.com/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D37" data-cat="D. Бизнес, фриланс, финансирование" data-conf="лид">
+      <td class="rid">D37</td>
+      <td><strong>AI-assisted content production</strong><div class="sub">собственная практика · remote</div></td>
+      <td>service</td>
+      <td class="fit">ComfyUI/Runway/Midjourney + 3D-пайплайн; быстрые кампании, но нужно маркировать AI.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.demodern.de/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D38" data-cat="D. Бизнес, фриланс, финансирование" data-conf="лид">
+      <td class="rid">D38</td>
+      <td><strong>3D-печать и моделирование на заказ</strong><div class="sub">собственная практика · Köln</div></td>
+      <td>service</td>
+      <td class="fit">Прототипы, миниатюры, декор; ZBrush/Blender + локальная печать.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.shapeways.com/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D39" data-cat="D. Бизнес, фриланс, финансирование" data-conf="офиц. источник">
+      <td class="rid">D39</td>
+      <td><strong>Продажа 3D-ассетов на TurboSquid</strong><div class="sub">TurboSquid · online</div></td>
+      <td>platform</td>
+      <td class="fit">Stock 3D-модели; passive income, но высокая конкуренция.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.turbosquid.com/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-D40" data-cat="D. Бизнес, фриланс, финансирование" data-conf="лид">
+      <td class="rid">D40</td>
+      <td><strong>Локальные арт-маркеты и ярмарки</strong><div class="sub">Köln (разные площадки) · Köln</div></td>
+      <td>sales</td>
+      <td class="fit">Продажа принтов/оригиналов; вход в локальную художественную сцену.</td>
+      <td class="when">по календарю событий</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.koeln.de/kultur" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-E01" data-cat="E. Культура и публичный сектор" data-conf="офиц. источник">
+      <td class="rid">E01</td>
+      <td><strong>Вакансии в культуре/медиа Stadt Köln</strong><div class="sub">Stadt Köln · Köln</div></td>
+      <td>job</td>
+      <td class="fit">Городской работодатель: культура, медиа, музейная работа; часть позиций — TVöD.</td>
+      <td class="when">постоянно</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.stadt-koeln.de/karriere" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-E02" data-cat="E. Культура и публичный сектор" data-conf="офиц. источник">
+      <td class="rid">E02</td>
+      <td><strong>Freie Mitarbeit — музейная педагогика</strong><div class="sub">Museumsdienst Köln · Köln</div></td>
+      <td>freelance</td>
+      <td class="fit">Экскурсии/программы для музеев; нужен опыт и педагогическая жилка.</td>
+      <td class="when">постоянно</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.museen.koeln/besuchen/museen/museumsdienst-entwurf/freie-mitarbeit" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-E03" data-cat="E. Культура и публичный сектор" data-conf="офиц. источник">
+      <td class="rid">E03</td>
+      <td><strong>Музейно-педагогическая стажировка</strong><div class="sub">Museumsdienst Köln · Köln</div></td>
+      <td>internship</td>
+      <td class="fit">6–12 недель, неоплачиваемая; отбор 2 раза в год (15.01 и 15.07).</td>
+      <td class="when">15.01.2027 / 15.07.2027</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://museumsdienst.koeln/wp-content/uploads/2019/05/richtlinien-praktika-bildung-und-vermittlung-2019.pdf" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-E04" data-cat="E. Культура и публичный сектор" data-conf="офиц. источник">
+      <td class="rid">E04</td>
+      <td><strong>Freelance-преподавание искусства</strong><div class="sub">Jugend-Kunstschule Rodenkirchen · Köln</div></td>
+      <td>freelance</td>
+      <td class="fit">Рисунок, живопись, скульптура для детей/подростков; преподаватели — свободные художники.</td>
+      <td class="when">постоянно</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.jugend-kunstschule-rodenkirchen.de/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-E05" data-cat="E. Культура и публичный сектор" data-conf="офиц. источник">
+      <td class="rid">E05</td>
+      <td><strong>Преподавание в VHS Köln</strong><div class="sub">Kölner Volkshochschule · Köln</div></td>
+      <td>freelance</td>
+      <td class="fit">Курсы рисования/живописи/цифрового искусства; 35 € за 45 минут с 2026.</td>
+      <td class="when">постоянно, набор преподавателей</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.koelner-vhs.de/faq" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-E06" data-cat="E. Культура и публичный сектор" data-conf="офиц. источник">
+      <td class="rid">E06</td>
+      <td><strong>Ausbildung Bühnenmaler*in</strong><div class="sub">Bühnen Köln · Köln</div></td>
+      <td>apprenticeship</td>
+      <td class="fit">См. C33; отдельная входная точка в театр.</td>
+      <td class="when">старт 2027</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="http://buehnen.koeln/download/7212/buehnenmaler_fuer_2019.pdf" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-E07" data-cat="E. Культура и публичный сектор" data-conf="офиц. источник">
+      <td class="rid">E07</td>
+      <td><strong>FSJ Kultur — Bühnenbildassistenz/Ausstattung</strong><div class="sub">Bühnen Köln · Köln</div></td>
+      <td>voluntary service</td>
+      <td class="fit">16–26 лет; старт 01.09; первая фаза распределения 01.02–15.03; символическое пособие.</td>
+      <td class="when">01.09.2027 (заявка с февраля)</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://buehnen.koeln/praktika-fsj" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-E08" data-cat="E. Культура и публичный сектор" data-conf="офиц. источник">
+      <td class="rid">E08</td>
+      <td><strong>Requisiteur*in (24 ч/нед)</strong><div class="sub">Bühnen Köln · Köln</div></td>
+      <td>part-time job</td>
+      <td class="fit">Театральный реквизит; частичная занятость, TVöD.</td>
+      <td class="when">проверить</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://buehnen.koeln/sites/default/files/2026-09/Ausschreibungstext%20extern%20Requisite%20Schauspiel%2024h%20TV%C3%B6D.pdf" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-E09" data-cat="E. Культура и публичный сектор" data-conf="лид">
+      <td class="rid">E09</td>
+      <td><strong>Ausstattungsassistenz</strong><div class="sub">Bühnen Köln · Köln</div></td>
+      <td>internship/assistantship</td>
+      <td class="fit">Помощь в художественном оформлении спектаклей; вход в театральную сценографию.</td>
+      <td class="when">по вакансиям</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://buehnen.koeln/praktika-fsj" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-E10" data-cat="E. Культура и публичный сектор" data-conf="лид">
+      <td class="rid">E10</td>
+      <td><strong>Театральная педагогика / образование</strong><div class="sub">Oper Köln · Köln</div></td>
+      <td>freelance/job</td>
+      <td class="fit">Проекты для детей и школ; art-навыки + коммуникация.</td>
+      <td class="when">по вакансиям</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://buehnen.koeln/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-E11" data-cat="E. Культура и публичный сектор" data-conf="лид">
+      <td class="rid">E11</td>
+      <td><strong>Сценография/реквизит</strong><div class="sub">Schauspiel Köln · Köln</div></td>
+      <td>job/freelance</td>
+      <td class="fit">Театральные проекты; вход через практику/ассистентуру.</td>
+      <td class="when">по вакансиям</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://buehnen.koeln/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-E12" data-cat="E. Культура и публичный сектор" data-conf="офиц. источник">
+      <td class="rid">E12</td>
+      <td><strong>FSJ/BFD в NS-Dokumentationszentrum</strong><div class="sub">NS-Dokumentationszentrum · Köln</div></td>
+      <td>voluntary service</td>
+      <td class="fit">Культурно-исторический музей; заявки весной 2027.</td>
+      <td class="when">весна 2027</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://nsdok.museenkoeln.de/Jobs-Praktika" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-E13" data-cat="E. Культура и публичный сектор" data-conf="офиц. источник">
+      <td class="rid">E13</td>
+      <td><strong>Стажировка в Kölnisches Stadtmuseum</strong><div class="sub">Kölnisches Stadtmuseum · Köln</div></td>
+      <td>internship</td>
+      <td class="fit">Музейная работа/выставки; заявки через Museumsdienst.</td>
+      <td class="when">15.01.2027 / 15.07.2027</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.koelnisches-stadtmuseum.de/ueber-uns/praktika-und-stellenangebote/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-E14" data-cat="E. Культура и публичный сектор" data-conf="офиц. источник">
+      <td class="rid">E14</td>
+      <td><strong>Стажировка в Museum Ludwig</strong><div class="sub">Gesellschaft für Moderne Kunst · Köln</div></td>
+      <td>internship</td>
+      <td class="fit">3 месяца, неоплачиваемая; современное искусство; дедлайн 31.05.2026 (следующий цикл 2027).</td>
+      <td class="when">31.05.2027 (проверить)</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.bvdg.de/sites/default/files/Praktikumsausschreibung_Gesellschaft%20f%C3%BCr%20Moderne%20Kunst%20am%20Museum%20Ludwig%20-%20Herbst%202026.pdf" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-E15" data-cat="E. Культура и публичный сектор" data-conf="офиц. источник">
+      <td class="rid">E15</td>
+      <td><strong>Стажировка в Kolumba (смена экспозиции)</strong><div class="sub">Kolumba · Köln</div></td>
+      <td>internship</td>
+      <td class="fit">6 недель, €500/мес; помощь при монтаже выставки; дедлайн 05.07.</td>
+      <td class="when">05.07.2027 (проверить)</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.kuk.hhu.de/fileadmin/redaktion/Oeffentliche_Medien/Fakultaeten/Kunstvermittlung_und_Kulturmanagement/KUnnect/2026/Kuratorisches_Praktikum_in_Kolumba_2026.pdf" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-E16" data-cat="E. Культура и публичный сектор" data-conf="лид">
+      <td class="rid">E16</td>
+      <td><strong>Проектные роли в RJM</strong><div class="sub">Rautenstrauch-Joest-Museum · Köln</div></td>
+      <td>job</td>
+      <td class="fit">Музей культур мира; выставки/образование; следить за вакансиями.</td>
+      <td class="when">по вакансиям</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.museumsbund.de/stellenangebote/kuenstlerische-wissenschaftliche-direktion-m-w-d-des-rautenstrauch-joest-museums-kulturen-der-welt-rjm-koeln/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-E17" data-cat="E. Культура и публичный сектор" data-conf="офиц. источник">
+      <td class="rid">E17</td>
+      <td><strong>Project coordination / Volontariat</strong><div class="sub">MiQua. LVR-Jüdisches Museum · Köln</div></td>
+      <td>job/trainee</td>
+      <td class="fit">Координация выставки, научный волонтariat; вход в музейную профессию.</td>
+      <td class="when">по вакансиям (2026/2027)</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.stepstone.de/stellenangebote--projektkoordinatorin-projektkoordinator-m-w-d-fuer-das-miqua-lvr-juedisches-museum-im-archaeologischen-quartier-koeln-koeln-landschaftsverband-rheinland-lvr--14599223-inline.html" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-E18" data-cat="E. Культура и публичный сектор" data-conf="офиц. источник">
+      <td class="rid">E18</td>
+      <td><strong>Lehrkraft Museumsschule (7 ч/нед)</strong><div class="sub">Bezirksregierung Köln · Köln</div></td>
+      <td>part-time job</td>
+      <td class="fit">Внешкольное обучение в музее; 0,18 ставки; педагогический профиль.</td>
+      <td class="when">по конкурсу</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.bezreg-koeln.nrw.de/system/files/media/document/file/stellen_museumsschule.pdf" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-E19" data-cat="E. Культура и публичный сектор" data-conf="офиц. источник">
+      <td class="rid">E19</td>
+      <td><strong>Kulturvermittlung / Schulkooperationen</strong><div class="sub">Theatergemeinde Köln · Köln</div></td>
+      <td>part-time job</td>
+      <td class="fit">20 ч/нед, ~€23 266/год; культурное образование и проекты со школами.</td>
+      <td class="when">по конкурсу</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.kultweet.de/jobs/JTG_Mitarbeit_Kulturvermittlung.pdf" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-E20" data-cat="E. Культура и публичный сектор" data-conf="офиц. источник">
+      <td class="rid">E20</td>
+      <td><strong>FSJ Kultur в Bürgerhaus Stollwerck</strong><div class="sub">Bürgerhaus Stollwerck · Köln</div></td>
+      <td>voluntary service</td>
+      <td class="fit">Культура/события; FSJ/BFD; контакт Christian Rahmfeld.</td>
+      <td class="when">по набору</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://freiwillig-ja.de/stellenangebote/536676/buergerhaus-stollwerck" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-F01" data-cat="F. Удалённое и международное" data-conf="офиц. источник">
+      <td class="rid">F01</td>
+      <td><strong>3D Artist — all levels (environment/props/characters)</strong><div class="sub">ATRA · remote/hybrid (Romania)</div></td>
+      <td>job</td>
+      <td class="fit">Junior gross €24 700–33 000/год; UE experience valued; английский.</td>
+      <td class="when">открыто</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://rgda.ro/job/3d-artist-all-disciplines-we-are-currently-looking-to-connect-with-3d-artists-across-all-seniority-levels-and-areas-of-specialization-environments-props-characters-creatures-and-other-game-asset/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-F02" data-cat="F. Удалённое и международное" data-conf="офиц. источник">
+      <td class="rid">F02</td>
+      <td><strong>Junior/Mid Technical Artist — UE5/Gaussian Splatting</strong><div class="sub">Co.Society · remote (Europe)</div></td>
+      <td>job</td>
+      <td class="fit">1–3 года опыта environment; B2B-контракт; CV + портфолио.</td>
+      <td class="when">открыто</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://unreal2.epic-prod-us2.discourse.cloud/t/hiring-junior-mid-technical-artist-unreal-engine-gaussian-splatting/2729892" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-F03" data-cat="F. Удалённое и международное" data-conf="офиц. источник">
+      <td class="rid">F03</td>
+      <td><strong>Environment Artists (all levels)</strong><div class="sub">Dipodo Games · remote (France)</div></td>
+      <td>job</td>
+      <td class="fit">UE5 AAA; портфолио; английский.</td>
+      <td class="when">открыто</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://animationandvfxjobs.com/dipodo-games-hiring-3d-animation-rigging/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-F04" data-cat="F. Удалённое и международное" data-conf="офиц. источник">
+      <td class="rid">F04</td>
+      <td><strong>Freelance Environment Artist (entry level)</strong><div class="sub">Prolific · remote</div></td>
+      <td>freelance</td>
+      <td class="fit">UE/Unity для AI-видео; entry-level; гибкий график.</td>
+      <td class="when">открыто</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://uk.linkedin.com/jobs/view/game-development-environment-artist-glasgow-uk-freelance-remote-at-prolific-4419515326" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-F05" data-cat="F. Удалённое и международное" data-conf="офиц. источник">
+      <td class="rid">F05</td>
+      <td><strong>Senior Environment Artist (stylized)</strong><div class="sub">beffio · remote (Europe)</div></td>
+      <td>job</td>
+      <td class="fit">5+ лет; modular kits, props, Blender/Maya/Substance; Unity/Unreal — цель после 2–3 лет.</td>
+      <td class="when">открыто</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.artstation.com/jobs/z9aR" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-F06" data-cat="F. Удалённое и международное" data-conf="офиц. источник">
+      <td class="rid">F06</td>
+      <td><strong>Freelance AAA Set Designer — UE5</strong><div class="sub">Citizen · remote</div></td>
+      <td>freelance</td>
+      <td class="fit">Hyper-real broadcast sets; $150/час; нужен shipped AAA-опыт — долгосрочная цель.</td>
+      <td class="when">открыто</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.artstation.com/jobs/XLEr" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-F07" data-cat="F. Удалённое и международное" data-conf="офиц. источник">
+      <td class="rid">F07</td>
+      <td><strong>3D Production Artist</strong><div class="sub">Liquid Development / Keywords Studios · remote</div></td>
+      <td>job</td>
+      <td class="fit">Mid-level; game-ready environments/props; Maya/Max/Substance/ZBrush; $56–80k/год (US-рынок).</td>
+      <td class="when">talent pool 2026</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.vfxengine.com/jobs/3d-production-artist/88e5ba6c-2fde-4d13-b681-996a5ff5b001" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-F08" data-cat="F. Удалённое и международное" data-conf="лид">
+      <td class="rid">F08</td>
+      <td><strong>3D Environment / Vehicle Artist</strong><div class="sub">Artmer Studio · remote/office</div></td>
+      <td>job</td>
+      <td class="fit">Портфолио на ArtStation; job@artmerstudio.com.</td>
+      <td class="when">открыто</td>
+      <td><span class="badge lead">лид</span></td>
+      <td><a href="https://www.artstation.com/jobs" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-F09" data-cat="F. Удалённое и международное" data-conf="офиц. источник">
+      <td class="rid">F09</td>
+      <td><strong>ArtStation Jobs — удалённые 3D-вакансии</strong><div class="sub">ArtStation · online</div></td>
+      <td>platform</td>
+      <td class="fit">Основная доска для environment/prop/character; фильтр remote.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.artstation.com/jobs" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-F10" data-cat="F. Удалённое и международное" data-conf="офиц. источник">
+      <td class="rid">F10</td>
+      <td><strong>GamesJobsDirect</strong><div class="sub">GamesJobsDirect · online</div></td>
+      <td>platform</td>
+      <td class="fit">Британская/европейская доска игровых вакансий; фильтры по 3D/art.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.gamesjobsdirect.com/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-F11" data-cat="F. Удалённое и международное" data-conf="офиц. источник">
+      <td class="rid">F11</td>
+      <td><strong>gamejobs.co</strong><div class="sub">gamejobs.co · online</div></td>
+      <td>platform</td>
+      <td class="fit">Агрегатор игровых вакансий; удобно искать remote Germany.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://gamejobs.co/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-F12" data-cat="F. Удалённое и международное" data-conf="офиц. источник">
+      <td class="rid">F12</td>
+      <td><strong>Hitmarker — esports/games jobs</strong><div class="sub">Hitmarker · online</div></td>
+      <td>platform</td>
+      <td class="fit">Esports и игровая индустрия; production/art-роли.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://hitmarker.net/jobs" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-F13" data-cat="F. Удалённое и международное" data-conf="офиц. источник">
+      <td class="rid">F13</td>
+      <td><strong>Work With Indies</strong><div class="sub">Work With Indies · online</div></td>
+      <td>platform</td>
+      <td class="fit">Независимые студии; много remote-ролей.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.workwithindies.com/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-F14" data-cat="F. Удалённое и международное" data-conf="офиц. источник">
+      <td class="rid">F14</td>
+      <td><strong>80 Level — jobs</strong><div class="sub">80 Level · online</div></td>
+      <td>platform</td>
+      <td class="fit">CG/game art вакансии и новости; фильтр 3D.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://80.lv/jobs/" target="_blank" rel="noopener">открыть</a></td>
+    </tr>
+    <tr id="opt-F15" data-cat="F. Удалённое и международное" data-conf="офиц. источник">
+      <td class="rid">F15</td>
+      <td><strong>The Rookies — jobs</strong><div class="sub">The Rookies · online</div></td>
+      <td>platform</td>
+      <td class="fit">Молодые CG/VFX-художники; стажировки и junior-роли.</td>
+      <td class="when">круглый год</td>
+      <td><span class="badge official">офиц. источник</span></td>
+      <td><a href="https://www.therookies.co/jobs" target="_blank" rel="noopener">открыть</a></td>
+    </tr></tbody>
+</table>
+</div>
+
+<h2 class="sec" id="study">Учёба: что реально подходит</h2>
+<p class="sec-note">Приоритет — публичные программы с портфолио, а не частные академии. Частные SAE/PIXL стоят €13–23k и дают частный диплом; публичная магистратура дешевле и сильнее для сети. Отдельно: ifs требует 12 месяцев релевантного профессионального опыта — если его нет, TH Köln остаётся главным вариантом.</p>
+
+<table>
+<thead><tr><th>Программа</th><th>Срок</th><th>Язык</th><th>Стоимость</th><th>Ключевое требование</th><th>Дедлайн</th></tr></thead>
+<tbody>
+<tr><td><strong>TH Köln — M.A. Digital Games (Game Arts)</strong></td><td>3 сем.</td><td>англ.</td><td>~€320/сем.</td><td>Портфолио + aptitude test; 180 ECTS условно</td><td>~31.03.2027</td></tr>
+<tr><td><strong>ifs/CGL — M.A. 3D Animation</strong></td><td>4 сем.</td><td>англ.</td><td>€1 500/сем. (EU)</td><td>12 мес. опыта + портфолио + задания</td><td>31.03.2027</td></tr>
+<tr><td><strong>KHM — Diplom II Mediale Künste</strong></td><td>4 сем.</td><td>нем. B2</td><td>~€375–415/сем.</td><td>Портфолио + творческое задание + интервью</td><td>~21.01.2027</td></tr>
+<tr><td><strong>HAW Hamburg — M.A. Games</strong></td><td>3 сем.</td><td>нем. C1</td><td>~€380/сем.</td><td>Aptitude test; портфолио</td><td>октябрь 2027</td></tr>
+<tr><td><strong>h_da — M.A. Animation and Game</strong></td><td>2–4 сем.</td><td>нем./англ.</td><td>~€300/сем.</td><td>Портфолио 5 работ + интервью</td><td>15.07.2027</td></tr>
+<tr><td><strong>Filmakademie BW — Animation/VFX</strong></td><td>2.5 г.</td><td>англ.</td><td>EU — без tuition</td><td>Портфолио/рил + практика</td><td>15.02.2027</td></tr>
+<tr><td><strong>HFF München — VFX</strong></td><td>диплом (с 2027/28 — Bachelor, проверить)</td><td>нем. B2</td><td>~€130/сем.</td><td>Портфолио + задания</td><td>28.02.2027</td></tr>
+<tr><td><strong>Kunstakademie Düsseldorf — Freie Kunst</strong></td><td>диплом</td><td>нем. B2</td><td>~€340/сем.</td><td>20–25 оригиналов</td><td>01–10.03.2027</td></tr>
+</tbody>
+</table>
+
+<h2 class="sec" id="money">Деньги: финансирование и фриланс</h2>
+<p class="sec-note">MGZstart 2027 закрылся 30.11.2026. Открыты EXIST (через TH Köln), Gründungsstipendium NRW (€1 200/мес), Stadt Köln и Kunststiftung NRW. Для коммерческого 3D — Gewerbe, KSK, §19 UStG.</p>
+
+<table>
+<thead><tr><th>Программа</th><th>Что даёт</th><th>Кто может</th><th>Статус / дедлайн</th></tr></thead>
+<tbody>
+<tr><td><strong>EXIST-Gründungsstipendium</strong></td><td>€1 000–2 500/мес на 12 мес + материалы</td><td>выпускники до 5 лет, через вуз</td><td>круглый год</td></tr>
+<tr><td><strong>Gründungsstipendium NRW</strong></td><td>€1 200/мес до 12 мес</td><td>18+, NRW, инновационная идея, основная занятость</td><td>окно до 30.09.2029</td></tr>
+<tr><td><strong>MGZstart 2028</strong></td><td>€12 000 + программа</td><td>медиа/игры/XR, компания в NRW</td><td>заявка осенью 2027, дедлайн ~30.11.2027</td></tr>
+<tr><td><strong>Stadt Köln Förderstipendien</strong></td><td>€12 000</td><td>до 35 лет, NRW, художественная практика</td><td>заявка ~01.03.2027</td></tr>
+<tr><td><strong>Kunststiftung NRW AUFTAKT</strong></td><td>проект/производство/резиденция</td><td>ранняя карьера, NRW</td><td>31.03.2027</td></tr>
+<tr><td><strong>Kultur und Schule</strong></td><td>82,50 €/90 мин, до 3 300 €</td><td>художник + школа-партнёр</td><td>31.03.2027</td></tr>
+<tr><td><strong>Künstlersozialkasse</strong></td><td>соцстрахование для художников</td><td>профессиональная artistic activity</td><td>после первых клиентов</td></tr>
+<tr><td><strong>Gewerbe / §19 UStG</strong></td><td>легализация фриланса</td><td>коммерческие 3D-услуги</td><td>до первого счёта</td></tr>
+</tbody>
+</table>
+
+<h2 class="sec" id="avoid">Что не делать и чего опасаться</h2>
+<div class="dont">
+<ul>
+<li><strong>Не платить €23 000 за PIXL VISN</strong>, не сравнив с TH Köln/ifs и не посчитав возврат.</li>
+<li><strong>Не идти снова в теоретическую медиа-магистратуру</strong> — это уже не сработало.</li>
+<li><strong>Не рассылать одно CV во все 200 адресов.</strong> 20 адресных лучше 200 массовых.</li>
+<li><strong>Не работать месяцами бесплатно</strong> «на портфолио»; короткая стажировка — да, бесконечный труд — нет.</li>
+<li><strong>Не ждать немецкого гражданства</strong>, чтобы начать; работа и учёба доступны сейчас.</li>
+<li><strong>Не игнорировать традиционное искусство</strong>, если цель — KHM, Kunstakademie или иллюстрация.</li>
+<li><strong>Не скрывать курьерскую работу</strong>: показать как текущую занятость и объяснить переход в 3D.</li>
+<li><strong>Не строить бизнес на демпинге.</strong> Ниже €30/ч — рынок не уважает, клиенты приходят за ценой.</li>
+</ul>
+</div>
+
+<table style="margin-top:16px">
+<thead><tr><th>Риск</th><th>Вероятность</th><th>Контрмера</th></tr></thead>
+<tbody>
+<tr><td>Портфолио слабее конкурентов</td><td>высокая</td><td>2 сильных кейса + 2 ревью; убрать слабые работы</td></tr>
+<tr><td>Немецкий ниже C1</td><td>средняя</td><td>курс до C1; целиться в англоязычные студии/программы</td></tr>
+<tr><td>Финансовое давление</td><td>высокая</td><td>сохранять курьерскую работу; part-time; первые мелкие заказы</td></tr>
+<tr><td>Отказ магистратур</td><td>средняя</td><td>3–5 программ; запасной h_da/HAW; работа как план B</td></tr>
+<tr><td>Гражданство задержится</td><td>низкая/средняя</td><td>не строить план на гражданстве; проверить ВНЖ для фриланса</td></tr>
+<tr><td>AI забирает junior-работу</td><td>средняя</td><td>фокус на art direction, 3D-пайплайн, традиционные навыки</td></tr>
+</tbody>
+</table>
+
+<h2 class="sec" id="gaps">Что нужно уточнить у оператора</h2>
+<div class="grid2">
+  <div class="box"><h3>Данные, которых не хватает</h3><ul><li>Точный уровень немецкого (B2/C1/C2) и сертификат.</li><li>Тип ВНЖ и разрешение на фриланс.</li><li>180 или 210 ECTS, оценка, тема диплома.</li><li>Размер и качество портфолио/демо-рила.</li><li>Финансовая подушка и обязательства.</li><li>Английский сертификат (B2/C1).</li><li>Готовность к переезду/поездкам.</li></ul></div>
+  <div class="box"><h3>Как это меняет план</h3><ul><li>Немецкий C1 → Serviceplan, музеи, театр, HAW открываются.</li><li>Нет 12 месяцев опыта → ifs отпадает, TH Köln остаётся.</li><li>180 ECTS → TH Köln условно, нужен добор 30 ECTS.</li><li>Слабое портфолио → сначала 2 кейса, потом заявки.</li><li>Нет подушки → курьерская работа и part-time обязательны.</li><li>Нет английского сертификата → ifs/CGL могут проверить на интервью.</li></ul></div>
+</div>
+
+<h2 class="sec" id="sources">Методология и источники</h2>
+<p class="sec-note">60+ поисковых запросов по рынку Кёльна/NRW и Германии; 16 загруженных источников; 375 извлечённых сигналов; 4 вывода Mosaic с оценкой риска. Персональные данные из CV не отправлялись во внешние сервисы. Реестр — карта возможностей, а не гарантия вакансий; перед подачей открывайте источник.</p>
+<ul class="sources"><li><a href="https://www.th-koeln.de/studium/digital-games-master_51439.php" target="_blank" rel="noopener">TH Köln — M.A. Digital Games</a></li><li><a href="https://www.filmschule.de/en/studies/ma-3d-animation-film-games/application" target="_blank" rel="noopener">ifs/CGL — M.A. 3D Animation for Film &amp; Games</a></li><li><a href="https://en.khm.de/mediale_kuenste/" target="_blank" rel="noopener">KHM — Mediale Künste</a></li><li><a href="https://gamesmaster-hamburg.de/bewerbung/" target="_blank" rel="noopener">HAW Hamburg — M.A. Games</a></li><li><a href="https://mediencampus.h-da.de/en/studying/study-programmes/masters/ma-in-animation-games/application" target="_blank" rel="noopener">h_da — M.A. Animation and Game</a></li><li><a href="https://animationsinstitut.de/en/studies/application" target="_blank" rel="noopener">Filmakademie BW — Animation/VFX</a></li><li><a href="https://www.hff-muenchen.de/de_de/bewerbung" target="_blank" rel="noopener">HFF München — Bewerbung</a></li><li><a href="https://kunstakademie-duesseldorf.de/studienangebot-und-bewerbung/studienbewerbung/" target="_blank" rel="noopener">Kunstakademie Düsseldorf — Studienbewerbung</a></li><li><a href="https://gruendungsstipendium.nrw/" target="_blank" rel="noopener">Gründungsstipendium NRW</a></li><li><a href="https://www.mediengruenderzentrum.de/mgzstart/" target="_blank" rel="noopener">MGZstart — Mediengründerzentrum NRW</a></li><li><a href="https://creative.nrw/news/bewerbungsstart-fuer-mgzstart-2027/" target="_blank" rel="noopener">creative.nrw — MGZstart 2027</a></li><li><a href="https://www.th-koeln.de/forschung/gruendungsfoerderprogramme_58550.php" target="_blank" rel="noopener">EXIST / TH Köln Gründungsförderprogramme</a></li><li><a href="https://www.stadt-koeln.de/artikel/04451/index.html" target="_blank" rel="noopener">Stadt Köln — Förderstipendien junge Kunst</a></li><li><a href="https://www.kunststiftungnrw.de/visuelle-kunst/foerderung/auftakt/" target="_blank" rel="noopener">Kunststiftung NRW — AUFTAKT</a></li><li><a href="https://www.musenkuss-koeln.de/nrw-landesprogramm-kultur-und-schule" target="_blank" rel="noopener">Kultur und Schule Köln</a></li><li><a href="https://www.koelner-vhs.de/faq" target="_blank" rel="noopener">VHS Köln — FAQ</a></li><li><a href="https://buehnen.koeln/praktika-fsj" target="_blank" rel="noopener">Bühnen Köln — Praktika &amp; FSJ</a></li><li><a href="https://museumsdienst.koeln/" target="_blank" rel="noopener">Museumsdienst Köln</a></li><li><a href="https://games.nrw/verein/mitglieder/" target="_blank" rel="noopener">games.nrw — Mitglieder</a></li><li><a href="https://rhinerender.de/" target="_blank" rel="noopener">RhineRender</a></li><li><a href="https://www.yourjob.de/jobs/SDE-127132/" target="_blank" rel="noopener">ZENIT — 3D Artist (YourJob)</a></li><li><a href="https://www.greyt.de/open-positions/junior-3d-cgi-artist" target="_blank" rel="noopener">greyt — Junior 3D &amp; CGI</a></li><li><a href="https://karriere.westfordtrust.com/jobs/illustrator-3d-animator-m-w-d-gaming-werbung/" target="_blank" rel="noopener">Serviceplan / Westford Trust</a></li><li><a href="https://www.artstation.com/jobs" target="_blank" rel="noopener">ArtStation Jobs</a></li><li><a href="https://www.gamesjobsdirect.com/" target="_blank" rel="noopener">GamesJobsDirect</a></li></ul>
+
+<footer>
+  mosaic theory · 2026-12-11_cologne-career · собрано 11.12.2026 · один файл, без внешних зависимостей кроме шрифтов · <a href="opportunities.csv">CSV</a> · <a href="evidence-report.html">evidence layer</a>
+</footer>
+</div>
+
+<script>
+const rows = [...document.querySelectorAll('#t tbody tr')];
+const count = document.getElementById('count');
+let cat = 'all';
+const q = document.getElementById('q');
+const conf = document.getElementById('conf');
+function apply(){
+  const term = q.value.toLowerCase();
+  const level = conf.value;
+  let shown = 0;
+  rows.forEach(r => {
+    const okCat = cat === 'all' || r.dataset.cat === cat;
+    const okConf = level === 'all' || r.dataset.conf === level;
+    const okTerm = !term || r.textContent.toLowerCase().includes(term);
+    const ok = okCat && okConf && okTerm;
+    r.classList.toggle('hidden', !ok);
+    if(ok) shown++;
+  });
+  count.textContent = shown + ' из ' + rows.length;
+}
+document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  cat = b.dataset.cat;
+  apply();
+}));
+q.addEventListener('input', apply);
+conf.addEventListener('change', apply);
+</script>
+</body>
+</html>
