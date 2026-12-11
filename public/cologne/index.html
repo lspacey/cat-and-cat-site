@@ -113,6 +113,17 @@ td.rid a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--accen
 .table-wrap{overflow-x:auto;border:1px solid var(--line);box-shadow:var(--shadow)}
 .table-wrap table{border:0;box-shadow:none;min-width:980px}
 .table-wrap thead th{position:sticky;top:52px;z-index:5}
+.all-options{margin-top:22px;border:1px solid var(--line);background:var(--paper);box-shadow:var(--shadow)}
+.all-options>summary{cursor:pointer;list-style:none;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font:600 18px/1.2 var(--display);letter-spacing:-.015em}
+.all-options>summary::-webkit-details-marker{display:none}
+.all-options>summary small{font:500 12px/1.3 var(--mono);color:var(--muted);margin-left:auto}
+.all-options>summary::after{content:"+";font:600 22px/1 var(--mono);color:var(--accent)}
+.all-options[open]>summary::after{content:"−"}
+.all-options .inside{padding:0 16px 16px;border-top:1px solid var(--line)}
+.linkrow{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:13.2px}
+.linkrow b{font:600 11px/1.4 var(--mono);color:var(--accent);margin-right:8px}
+.linkrow a{color:var(--accent);text-decoration:none;border-bottom:1px dotted color-mix(in srgb,var(--accent) 50%,transparent)}
+.linkrow a:hover{border-bottom-style:solid}
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
 .chip{font:500 12.5px/1.2 var(--sans);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:7px 10px;border-radius:3px;cursor:pointer}
 .chip span{font:500 11px/1 var(--mono);color:var(--muted);margin-left:4px}
@@ -286,7 +297,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
     <div><b>бюджет</b><span>0</span></div>
     <div><b>результат</b><span>оплачиваемая junior-роль или обратная связь по портфолио</span></div>
   </div>
-</article>
+<div class="linkrow"><b>ссылка</b><a href="https://www.greyt.de/open-positions/junior-3d-cgi-artist" target="_blank" rel="noopener">greyt — вакансия</a></div></article>
 
 <article class="card">
   <div class="ref">JOB-02 · ZENIT-Messebau · Köln</div>
@@ -299,7 +310,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
     <div><b>бюджет</b><span>0</span></div>
     <div><b>результат</b><span>постоянная роль в Кёльне</span></div>
   </div>
-</article>
+<div class="linkrow"><b>ссылка</b><a href="https://www.yourjob.de/jobs/SDE-127132/Messedesigner__3D_Artist___3D_Designer_(m_w_d)_im/" target="_blank" rel="noopener">ZENIT — вакансия</a></div></article>
 
 <article class="card">
   <div class="ref">JOB-03 · HHVISION / RhineRender · Köln</div>
@@ -312,7 +323,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
     <div><b>бюджет</b><span>0</span></div>
     <div><b>результат</b><span>junior-роль или первый фриланс-заказ (€35–50/ч)</span></div>
   </div>
-</article>
+<div class="linkrow"><b>ссылка</b><a href="https://www.wearedevelopers.com/jobs/ext/4688157-full-stack-entwickler" target="_blank" rel="noopener">HHVISION</a> · <a href="https://rhinerender.de/" target="_blank" rel="noopener">RhineRender</a></div></article>
 
 <article class="card">
   <div class="ref">JOB-04 · Serviceplan / btf / demodern · Köln</div>
@@ -325,7 +336,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
     <div><b>бюджет</b><span>0</span></div>
     <div><b>результат</b><span>junior/mid роль или фриланс-проект</span></div>
   </div>
-</article>
+<div class="linkrow"><b>ссылка</b><a href="https://karriere.westfordtrust.com/jobs/illustrator-3d-animator-m-w-d-gaming-werbung/" target="_blank" rel="noopener">Serviceplan</a> · <a href="https://www.glassdoor.de/job-listing/motion-designer-in-2d-3d-all-gender-btf-gmbh-JV_IC5023222_KO0,35_KE36,44.htm?jl=1010171608836" target="_blank" rel="noopener">btf</a> · <a href="http://demodern.de/jobs/pdf/?id=4674" target="_blank" rel="noopener">demodern</a></div></article>
 
 <article class="card">
   <div class="ref">PORT-01 · UE5 environment · до 31.01.2027</div>
@@ -338,7 +349,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
     <div><b>бюджет</b><span>0 (софт уже есть)</span></div>
     <div><b>результат</b><span>5–7 адресных заявок в игры/remote</span></div>
   </div>
-</article>
+<div class="linkrow"><b>ссылка</b><a href="https://www.games-career.com/Joboffer/33817__Thera-Bytes" target="_blank" rel="noopener">Thera Bytes — цель</a> · <a href="https://www.artstation.com/" target="_blank" rel="noopener">ArtStation</a></div></article>
 
 <article class="card">
   <div class="ref">PORT-02 · product/archviz · до 10.02.2027</div>
@@ -351,7 +362,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
     <div><b>бюджет</b><span>0–100 € на ассеты/HDRI</span></div>
     <div><b>результат</b><span>5–7 заявок в CGI/архивиз/рекламу</span></div>
   </div>
-</article>
+<div class="linkrow"><b>ссылка</b><a href="https://rhinerender.de/" target="_blank" rel="noopener">RhineRender — цель</a> · <a href="https://www.wearedevelopers.com/jobs/ext/4688157-full-stack-entwickler" target="_blank" rel="noopener">HHVISION — цель</a></div></article>
 
 <article class="card">
   <div class="ref">STUDY-01 · TH Köln · до 31.03.2027</div>
@@ -364,7 +375,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
     <div><b>бюджет</b><span>~€320/семестр + жизнь</span></div>
     <div><b>результат</b><span>старт октября 2027, сеть CGL и стажировки</span></div>
   </div>
-</article>
+<div class="linkrow"><b>ссылка</b><a href="https://www.th-koeln.de/studium/digital-games-master_51439.php" target="_blank" rel="noopener">TH Köln — программа</a></div></article>
 
 <article class="card">
   <div class="ref">STUDY-02 · ifs/CGL · до 31.03.2027</div>
@@ -377,7 +388,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
     <div><b>бюджет</b><span>€1 500/семестр + €350 сбор</span></div>
     <div><b>результат</b><span>старт сентября 2027, сильное портфолио</span></div>
   </div>
-</article>
+<div class="linkrow"><b>ссылка</b><a href="https://www.filmschule.de/en/studies/ma-3d-animation-film-games/application" target="_blank" rel="noopener">ifs — application</a></div></article>
 
 <article class="card">
   <div class="ref">STUDY-03 · KHM · до 21.01.2027</div>
@@ -390,7 +401,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
     <div><b>бюджет</b><span>~€375–415/семестр</span></div>
     <div><b>результат</b><span>артистическая сеть и MFA-эквивалент</span></div>
   </div>
-</article>
+<div class="linkrow"><b>ссылка</b><a href="https://en.khm.de/mediale_kuenste/" target="_blank" rel="noopener">KHM — Mediale Künste</a></div></article>
 
 <article class="card">
   <div class="ref">MONEY-01 · EXIST / Gründungsstipendium · январь 2027</div>
@@ -403,7 +414,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
     <div><b>бюджет</b><span>0</span></div>
     <div><b>результат</b><span>заявка на финансирование или ясное «нет»</span></div>
   </div>
-</article>
+<div class="linkrow"><b>ссылка</b><a href="https://www.th-koeln.de/forschung/gruendungsfoerderprogramme_58550.php" target="_blank" rel="noopener">EXIST / TH Köln</a> · <a href="https://gruendungsstipendium.nrw/" target="_blank" rel="noopener">Gründungsstipendium NRW</a></div></article>
 
 <article class="card">
   <div class="ref">BRIDGE-01 · VHS / Jugendkunstschule / Cinebites · январь 2027</div>
@@ -416,7 +427,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
     <div><b>бюджет</b><span>0</span></div>
     <div><b>результат</b><span>€400–1 000/мес подработки</span></div>
   </div>
-</article>
+<div class="linkrow"><b>ссылка</b><a href="https://www.koelner-vhs.de/faq" target="_blank" rel="noopener">VHS Köln</a> · <a href="https://www.jugend-kunstschule-rodenkirchen.de/" target="_blank" rel="noopener">Jugendkunstschule</a> · <a href="https://join.com/companies/cinebites-media/16911351-mediengestalter-video-editor-und-kamera-m-w-d-teilzeit-20-stunden" target="_blank" rel="noopener">Cinebites</a></div></article>
 
 <article class="card">
   <div class="ref">REMOTE-01 · Thera / Techtive / ATRA · до 31.12.2026</div>
@@ -429,7 +440,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
     <div><b>бюджет</b><span>0</span></div>
     <div><b>результат</b><span>remote junior-роль или фриланс</span></div>
   </div>
-</article>
+<div class="linkrow"><b>ссылка</b><a href="https://www.games-career.com/Joboffer/33817__Thera-Bytes" target="_blank" rel="noopener">Thera Bytes</a> · <a href="https://join.com/companies/techtivegames/16939208-environment-artist" target="_blank" rel="noopener">Techtive</a> · <a href="https://rgda.ro/job/3d-artist-all-disciplines-we-are-currently-looking-to-connect-with-3d-artists-across-all-seniority-levels-and-areas-of-specialization-environments-props-characters-creatures-and-other-game-asset/" target="_blank" rel="noopener">ATRA</a></div></article>
 
 </div>
 
@@ -471,12 +482,16 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
 <p class="mini">Это не «топ по крутости», а очередность по скорости обратной связи и деньгам. ID ведёт к строке в полном реестре.</p>
 
 <table style="margin-bottom:18px">
-<thead><tr><th>#</th><th>Приоритет 20</th><th>Почему</th><th>Действие</th></tr></thead>
-<tbody><tr><td class='rid'><a href='#opt-A06'>A06</a></td><td><strong>greyt.</strong><div class='sub'>Junior 3D &amp; CGI Artist</div></td><td>Прямой junior-вход; Köln/Trier/Brühl или home office</td><td class='when'>Подать до 18.12.2026</td></tr><tr><td class='rid'><a href='#opt-A07'>A07</a></td><td><strong>ZENIT-Messebau</strong><div class='sub'>Messedesigner / 3D Artist</div></td><td>3ds Max, AI-рендеринг, постоянный контракт в Кёльне</td><td class='when'>Подать до 18.12.2026</td></tr><tr><td class='rid'><a href='#opt-B10'>B10</a></td><td><strong>HHVISION</strong><div class='sub'>3D/Full-Stack Artist</div></td><td>Архивиз, C4D/3ds Max, CAD/BIM; 36 человек</td><td class='when'>Портфолио + заявка до 15.01.2027</td></tr><tr><td class='rid'><a href='#opt-B11'>B11</a></td><td><strong>RhineRender</strong><div class='sub'>Архивиз / продуктовый рендер</div></td><td>350+ проектов; junior/generalist через инициативную заявку</td><td class='when'>Письмо + 3 рендера до 15.01.2027</td></tr><tr><td class='rid'><a href='#opt-B01'>B01</a></td><td><strong>Serviceplan Group</strong><div class='sub'>Illustrator / 3D Animator</div></td><td>Реклама + gaming; Blender/Maya/3ds Max/C4D; немецкий C1</td><td class='when'>Подать до 20.12.2026</td></tr><tr><td class='rid'><a href='#opt-B02'>B02</a></td><td><strong>btf</strong><div class='sub'>Motion Designer 2D &amp; 3D</div></td><td>C4D/Blender, VFX, шоу и фильмы; Köln-Ehrenfeld</td><td class='when'>Подать до 20.12.2026</td></tr><tr><td class='rid'><a href='#opt-B07'>B07</a></td><td><strong>demodern</strong><div class='sub'>Motion Designer / Digital Artist</div></td><td>After Effects + creative coding, интерактив</td><td class='when'>Подать до 20.12.2026</td></tr><tr><td class='rid'><a href='#opt-B09'>B09</a></td><td><strong>Cinebites Media</strong><div class='sub'>Video Editor (20 ч/нед)</div></td><td>Частичная занятость как финансовый мост</td><td class='when'>Подать до 31.12.2026</td></tr><tr><td class='rid'><a href='#opt-B39'>B39</a></td><td><strong>facts and fiction</strong><div class='sub'>Junior Szenograf*in</div></td><td>Выставки и музеи; немецкий C2, Rhino/Adobe</td><td class='when'>Проверить и подать</td></tr><tr><td class='rid'><a href='#opt-B43'>B43</a></td><td><strong>Oliver Schrott</strong><div class='sub'>Architekt Brand Experience</div></td><td>Архивиз, C4D/SketchUp, гибрид</td><td class='when'>Подать до 15.01.2027</td></tr><tr><td class='rid'><a href='#opt-A42'>A42</a></td><td><strong>Thera Bytes</strong><div class='sub'>3D Environment Artist (remote)</div></td><td>UE5, entry-level, старт 02.2027</td><td class='when'>Подать до 31.12.2026</td></tr><tr><td class='rid'><a href='#opt-A43'>A43</a></td><td><strong>Techtive Games</strong><div class='sub'>Environment Artist (remote)</div></td><td>UE5, modular kits, freelance/full-time</td><td class='when'>Подать до 31.12.2026</td></tr><tr><td class='rid'><a href='#opt-A45'>A45</a></td><td><strong>Envision Entertainment</strong><div class='sub'>Intern 3D Environment</div></td><td>Стажировка как вход в игры</td><td class='when'>Подать до 31.01.2027</td></tr><tr><td class='rid'><a href='#opt-A03'>A03</a></td><td><strong>EA Cologne</strong><div class='sub'>Assistant Producer</div></td><td>Вход в индустрию через production</td><td class='when'>Проверить и подать</td></tr><tr><td class='rid'><a href='#opt-A01'>A01</a></td><td><strong>Ubisoft Düsseldorf</strong><div class='sub'>3D Environment/Prop Artist</div></td><td>Прямой pipeline match; конкурс высокий</td><td class='when'>Подать после UE5-кейса</td></tr><tr><td class='rid'><a href='#opt-F01'>F01</a></td><td><strong>ATRA</strong><div class='sub'>3D Artist (all levels, remote)</div></td><td>Junior €24.7–33k; environment/props</td><td class='when'>Подать до 31.12.2026</td></tr><tr><td class='rid'><a href='#opt-F02'>F02</a></td><td><strong>Co.Society</strong><div class='sub'>Junior/Mid Technical Artist</div></td><td>UE5/Gaussian Splatting; 1–3 года опыта</td><td class='when'>Подать после UE5-кейса</td></tr><tr><td class='rid'><a href='#opt-E05'>E05</a></td><td><strong>VHS Köln</strong><div class='sub'>Преподавание рисования/живописи</div></td><td>35 €/45 мин; подработка</td><td class='when'>Письмо в январе 2027</td></tr><tr><td class='rid'><a href='#opt-E04'>E04</a></td><td><strong>Jugendkunstschule Rodenkirchen</strong><div class='sub'>Freelance-преподаватель</div></td><td>Курсы для детей и подростков</td><td class='when'>Письмо в январе 2027</td></tr><tr><td class='rid'><a href='#opt-C01'>C01</a></td><td><strong>TH Köln / CGL</strong><div class='sub'>M.A. Digital Games — Game Arts</div></td><td>3 семестра, английский, Кёльн, ~€320/сем.</td><td class='when'>Заявка до 31.03.2027</td></tr></tbody>
+<thead><tr><th>#</th><th>Приоритет 20</th><th>Почему</th><th>Действие</th><th>Ссылка</th></tr></thead>
+<tbody><tr><td class='rid'><a href='#opt-A06'>A06</a></td><td><strong>greyt.</strong><div class='sub'>Junior 3D &amp; CGI Artist</div></td><td>Прямой junior-вход; Köln/Trier/Brühl или home office</td><td class='when'>Подать до 18.12.2026</td><td><a href='https://www.greyt.de/open-positions/junior-3d-cgi-artist' target='_blank' rel='noopener'>открыть</a></td></tr><tr><td class='rid'><a href='#opt-A07'>A07</a></td><td><strong>ZENIT-Messebau</strong><div class='sub'>Messedesigner / 3D Artist</div></td><td>3ds Max, AI-рендеринг, постоянный контракт в Кёльне</td><td class='when'>Подать до 18.12.2026</td><td><a href='https://www.yourjob.de/jobs/SDE-127132/Messedesigner__3D_Artist___3D_Designer_(m_w_d)_im/' target='_blank' rel='noopener'>открыть</a></td></tr><tr><td class='rid'><a href='#opt-B10'>B10</a></td><td><strong>HHVISION</strong><div class='sub'>3D/Full-Stack Artist</div></td><td>Архивиз, C4D/3ds Max, CAD/BIM; 36 человек</td><td class='when'>Портфолио + заявка до 15.01.2027</td><td><a href='https://www.wearedevelopers.com/jobs/ext/4688157-full-stack-entwickler' target='_blank' rel='noopener'>открыть</a></td></tr><tr><td class='rid'><a href='#opt-B11'>B11</a></td><td><strong>RhineRender</strong><div class='sub'>Архивиз / продуктовый рендер</div></td><td>350+ проектов; junior/generalist через инициативную заявку</td><td class='when'>Письмо + 3 рендера до 15.01.2027</td><td><a href='https://rhinerender.de/' target='_blank' rel='noopener'>открыть</a></td></tr><tr><td class='rid'><a href='#opt-B01'>B01</a></td><td><strong>Serviceplan Group</strong><div class='sub'>Illustrator / 3D Animator</div></td><td>Реклама + gaming; Blender/Maya/3ds Max/C4D; немецкий C1</td><td class='when'>Подать до 20.12.2026</td><td><a href='https://karriere.westfordtrust.com/jobs/illustrator-3d-animator-m-w-d-gaming-werbung/' target='_blank' rel='noopener'>открыть</a></td></tr><tr><td class='rid'><a href='#opt-B02'>B02</a></td><td><strong>btf</strong><div class='sub'>Motion Designer 2D &amp; 3D</div></td><td>C4D/Blender, VFX, шоу и фильмы; Köln-Ehrenfeld</td><td class='when'>Подать до 20.12.2026</td><td><a href='https://www.glassdoor.de/job-listing/motion-designer-in-2d-3d-all-gender-btf-gmbh-JV_IC5023222_KO0,35_KE36,44.htm?jl=1010171608836' target='_blank' rel='noopener'>открыть</a></td></tr><tr><td class='rid'><a href='#opt-B07'>B07</a></td><td><strong>demodern</strong><div class='sub'>Motion Designer / Digital Artist</div></td><td>After Effects + creative coding, интерактив</td><td class='when'>Подать до 20.12.2026</td><td><a href='http://demodern.de/jobs/pdf/?id=4674' target='_blank' rel='noopener'>открыть</a></td></tr><tr><td class='rid'><a href='#opt-B09'>B09</a></td><td><strong>Cinebites Media</strong><div class='sub'>Video Editor (20 ч/нед)</div></td><td>Частичная занятость как финансовый мост</td><td class='when'>Подать до 31.12.2026</td><td><a href='https://join.com/companies/cinebites-media/16911351-mediengestalter-video-editor-und-kamera-m-w-d-teilzeit-20-stunden' target='_blank' rel='noopener'>открыть</a></td></tr><tr><td class='rid'><a href='#opt-B39'>B39</a></td><td><strong>facts and fiction</strong><div class='sub'>Junior Szenograf*in</div></td><td>Выставки и музеи; немецкий C2, Rhino/Adobe</td><td class='when'>Проверить и подать</td><td><a href='https://www.factsfiction.de/de/jobs/junior-szenograf-in-ausstellungs-architektin-in' target='_blank' rel='noopener'>открыть</a></td></tr><tr><td class='rid'><a href='#opt-B43'>B43</a></td><td><strong>Oliver Schrott</strong><div class='sub'>Architekt Brand Experience</div></td><td>Архивиз, C4D/SketchUp, гибрид</td><td class='when'>Подать до 15.01.2027</td><td><a href='https://de.talent.com/view?id=635736987566606215' target='_blank' rel='noopener'>открыть</a></td></tr><tr><td class='rid'><a href='#opt-A42'>A42</a></td><td><strong>Thera Bytes</strong><div class='sub'>3D Environment Artist (remote)</div></td><td>UE5, entry-level, старт 02.2027</td><td class='when'>Подать до 31.12.2026</td><td><a href='https://www.games-career.com/Joboffer/33817__Thera-Bytes' target='_blank' rel='noopener'>открыть</a></td></tr><tr><td class='rid'><a href='#opt-A43'>A43</a></td><td><strong>Techtive Games</strong><div class='sub'>Environment Artist (remote)</div></td><td>UE5, modular kits, freelance/full-time</td><td class='when'>Подать до 31.12.2026</td><td><a href='https://join.com/companies/techtivegames/16939208-environment-artist' target='_blank' rel='noopener'>открыть</a></td></tr><tr><td class='rid'><a href='#opt-A45'>A45</a></td><td><strong>Envision Entertainment</strong><div class='sub'>Intern 3D Environment</div></td><td>Стажировка как вход в игры</td><td class='when'>Подать до 31.01.2027</td><td><a href='https://gamejobs.co/search?c=Envision+Entertainment' target='_blank' rel='noopener'>открыть</a></td></tr><tr><td class='rid'><a href='#opt-A03'>A03</a></td><td><strong>EA Cologne</strong><div class='sub'>Assistant Producer</div></td><td>Вход в индустрию через production</td><td class='when'>Проверить и подать</td><td><a href='https://thehive.games/fr/job/electronic-arts-assistant-producer-football-photo-production' target='_blank' rel='noopener'>открыть</a></td></tr><tr><td class='rid'><a href='#opt-A01'>A01</a></td><td><strong>Ubisoft Düsseldorf</strong><div class='sub'>3D Environment/Prop Artist</div></td><td>Прямой pipeline match; конкурс высокий</td><td class='when'>Подать после UE5-кейса</td><td><a href='https://www.ubisoft.com/en-us/company/careers/locations/germany' target='_blank' rel='noopener'>открыть</a></td></tr><tr><td class='rid'><a href='#opt-F01'>F01</a></td><td><strong>ATRA</strong><div class='sub'>3D Artist (all levels, remote)</div></td><td>Junior €24.7–33k; environment/props</td><td class='when'>Подать до 31.12.2026</td><td><a href='https://rgda.ro/job/3d-artist-all-disciplines-we-are-currently-looking-to-connect-with-3d-artists-across-all-seniority-levels-and-areas-of-specialization-environments-props-characters-creatures-and-other-game-asset/' target='_blank' rel='noopener'>открыть</a></td></tr><tr><td class='rid'><a href='#opt-F02'>F02</a></td><td><strong>Co.Society</strong><div class='sub'>Junior/Mid Technical Artist</div></td><td>UE5/Gaussian Splatting; 1–3 года опыта</td><td class='when'>Подать после UE5-кейса</td><td><a href='https://unreal2.epic-prod-us2.discourse.cloud/t/hiring-junior-mid-technical-artist-unreal-engine-gaussian-splatting/2729892' target='_blank' rel='noopener'>открыть</a></td></tr><tr><td class='rid'><a href='#opt-E05'>E05</a></td><td><strong>VHS Köln</strong><div class='sub'>Преподавание рисования/живописи</div></td><td>35 €/45 мин; подработка</td><td class='when'>Письмо в январе 2027</td><td><a href='https://www.koelner-vhs.de/faq' target='_blank' rel='noopener'>открыть</a></td></tr><tr><td class='rid'><a href='#opt-E04'>E04</a></td><td><strong>Jugendkunstschule Rodenkirchen</strong><div class='sub'>Freelance-преподаватель</div></td><td>Курсы для детей и подростков</td><td class='when'>Письмо в январе 2027</td><td><a href='https://www.jugend-kunstschule-rodenkirchen.de/' target='_blank' rel='noopener'>открыть</a></td></tr><tr><td class='rid'><a href='#opt-C01'>C01</a></td><td><strong>TH Köln / CGL</strong><div class='sub'>M.A. Digital Games — Game Arts</div></td><td>3 семестра, английский, Кёльн, ~€320/сем.</td><td class='when'>Заявка до 31.03.2027</td><td><a href='https://www.th-koeln.de/studium/digital-games-master_51439.php' target='_blank' rel='noopener'>открыть</a></td></tr></tbody>
 </table>
 
 <h3 class="subsec">Все 200 вариантов</h3>
 <p class="mini">Полный реестр: работа, стажировки, учёба, гранты, платформы и инициативные цели. Ссылка «открыть» ведёт на источник.</p>
+
+<details class="all-options" id="all-options">
+<summary><span>Показать полный реестр — 200 вариантов</span><small>фильтры, поиск, ссылки</small></summary>
+<div class="inside">
 
 <div class="controls">
   <button class="chip active" data-cat="all">Все <span>200</span></button>
@@ -2300,6 +2315,9 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
 </table>
 </div>
 
+</div>
+</details>
+
 <h2 class="sec" id="study">Учёба: что реально подходит</h2>
 <p class="sec-note">Приоритет — публичные программы с портфолио, а не частные академии. Частные SAE/PIXL стоят €13–23k и дают частный диплом; публичная магистратура дешевле и сильнее для сети. Отдельно: ifs требует 12 месяцев релевантного профессионального опыта — если его нет, TH Köln остаётся главным вариантом.</p>
 
@@ -2381,6 +2399,17 @@ const count = document.getElementById('count');
 let cat = 'all';
 const q = document.getElementById('q');
 const conf = document.getElementById('conf');
+const allDetails = document.getElementById('all-options');
+if (allDetails) {
+  if (location.hash.startsWith('#opt-')) {
+    allDetails.open = true;
+    setTimeout(() => {
+      const target = document.querySelector(location.hash);
+      if (target) target.scrollIntoView();
+    }, 0);
+  }
+  document.querySelectorAll("a[href^='#opt-']").forEach(a => a.addEventListener('click', () => { allDetails.open = true; }));
+}
 function apply(){
   const term = q.value.toLowerCase();
   const level = conf.value;
