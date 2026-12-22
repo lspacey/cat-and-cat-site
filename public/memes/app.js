@@ -16,7 +16,7 @@ const SWIPE_THRESHOLD      = 50;        // min px delta for a swipe to count
 const OBSERVER_ROOT_MARGIN = '300px';   // load images 300px before they enter viewport
 const ZIP_FETCH_TIMEOUT_MS = 45000;
 const JSON_FETCH_TIMEOUT_MS = 60000;
-const JSZIP_SRC = '../art/js/jszip-3.10.1.min.js';
+const JSZIP_SRC = 'js/jszip-3.10.1.min.js';
 const ZIP_VERSION_KEY = 'memes_gallery_zip_version';
 
 // 1×1 transparent PNG data URI — used as initial placeholder & when unloading
@@ -677,6 +677,7 @@ async function loadImages() {
     try {
         showLoadingSpinner('Loading images…');
         let raw = null;
+        let zipFailure = null;
 
         try {
             const { response, version } = await fetchZipWithVersioning('./images.zip');
@@ -693,19 +694,34 @@ async function loadImages() {
                 raw = JSON.parse(await imagesEntry.async('string'));
                 storeZipVersion(version);
                 console.log(`[memes] Loaded images.json from images.zip (${Object.keys(raw).length} images)`);
+            } else {
+                zipFailure = new Error(`images.zip returned HTTP ${response.status}`);
             }
         } catch (zipError) {
             if (zipError instanceof SyntaxError) throw zipError;
+            zipFailure = zipError;
             console.warn('[memes] images.zip unavailable:', zipError.message, '→ trying images.json');
         }
 
         if (raw === null) {
             showLoadingSpinner('Loading images.json…');
-            const response = await fetchWithTimeout(
-                './images.json', JSON_FETCH_TIMEOUT_MS);
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            raw = await response.json();
-            console.log('[memes] Loaded images.json');
+            try {
+                const response = await fetchWithTimeout(
+                    './images.json', JSON_FETCH_TIMEOUT_MS);
+                if (!response.ok) {
+                    throw new Error(`images.json returned HTTP ${response.status}`);
+                }
+                raw = await response.json();
+                console.log('[memes] Loaded images.json');
+            } catch (fallbackError) {
+                if (zipFailure) {
+                    throw new Error(
+                        `images.zip could not be loaded (${zipFailure.message}); ` +
+                        `images.json fallback failed (${fallbackError.message})`
+                    );
+                }
+                throw fallbackError;
+            }
         }
 
         allEntries = normaliseEntries(raw);
@@ -719,11 +735,7 @@ async function loadImages() {
         handleSearchHashChange();
     } catch (err) {
         console.error(err);
-        showError(
-            'Could not load gallery data — please serve this page via a ' +
-            'local HTTP server instead of opening the file directly ' +
-            '(use the \'Run webserver for testing\' option in the Python script).'
-        );
+        showError(`Could not load gallery data: ${err.message}`);
     } finally {
         hideLoadingSpinner();
     }
