@@ -259,6 +259,11 @@
         pointer-events: none;
     }
     .lb-top > * { pointer-events: auto; }
+    .lb-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
 
     .lb-btn {
         background: rgba(255,255,255,0.12);
@@ -309,6 +314,33 @@
         border-radius: 2px;
         transition: opacity 0.2s;
     }
+    #lb-info {
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border-radius: 50%;
+        font-weight: 700;
+        font-style: italic;
+    }
+    #lb-description {
+        flex: 0 0 auto;
+        width: 50vw;
+        max-width: 800px;
+        max-height: 25vh;
+        overflow-y: auto;
+        margin: 0 auto 20px;
+        padding: 12px 16px;
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 6px;
+        background: rgba(0,0,0,0.55);
+        color: rgba(255,255,255,0.9);
+        font-size: 0.9rem;
+        line-height: 1.5;
+        text-align: left;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+    #lb-description[hidden] { display: none; }
 
     /* Loading spinner */
     .lb-spinner {
@@ -393,7 +425,11 @@
 <!-- LIGHTBOX -->
 <div id="lightbox">
     <div class="lb-top">
-        <button id="lb-download" class="lb-btn" title="Download">&#x2B07; Download</button>
+        <div class="lb-actions">
+            <button id="lb-download" class="lb-btn" title="Download">&#x2B07; Download</button>
+            <button id="lb-info" class="lb-btn" type="button" title="Show description"
+                    aria-label="Show description" aria-expanded="false">i</button>
+        </div>
         <span class="lb-count" id="lb-count"></span>
         <button id="lb-close" class="lb-btn lb-close" title="Close">&times;</button>
     </div>
@@ -402,6 +438,7 @@
         <div id="lb-spinner" class="lb-spinner"></div>
         <img id="lb-img" src="" alt="">
     </div>
+    <div id="lb-description" hidden></div>
     <button id="lb-next" class="lb-arrow lb-next" title="Next">&#x203A;</button>
 </div>
 
@@ -412,6 +449,6 @@
     </div>
 </div>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

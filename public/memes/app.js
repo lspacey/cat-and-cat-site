@@ -3,7 +3,7 @@
    Pure vanilla JS — no frameworks, no build tools, no external CDN dependencies.
    ========================================================================== */
 
-const APP_JS_VERSION = 'v18-zip-search';
+const APP_JS_VERSION = 'v20-info-topbar';
 console.log(
     `%c[Tiles Fun] app.js VERSION: ${APP_JS_VERSION}`,
     'color: #0f0; background: #000; font-size: 14px; font-weight: bold; padding: 4px;'
@@ -39,7 +39,8 @@ let jsZipPromise = null;
 // ---------------------------------------------------------------------------
 // DOM references (cached after DOMContentLoaded)
 // ---------------------------------------------------------------------------
-let $mosaic, $lightbox, $lbImg, $lbCount, $lbSpinner, $errorBanner;
+let $mosaic, $lightbox, $lbImg, $lbCount, $lbSpinner, $lbInfo;
+let $lbDescription, $errorBanner;
 let $loadingOverlay, $searchPanel, $searchInput, $searchEmpty;
 let $searchShare, $searchCount;
 
@@ -318,6 +319,7 @@ function setupLazyLoader() {
 function openLightbox(index) {
     if (index < 0 || index >= layout.length) return;
     currentIdx = index;
+    setLightboxDescriptionVisible(false);
     $lightbox.style.display = 'flex';
     document.body.style.overflow = 'hidden';
     updateLightboxImage();
@@ -327,7 +329,17 @@ function closeLightbox() {
     $lightbox.style.display = 'none';
     document.body.style.overflow = '';
     currentIdx = -1;
+    setLightboxDescriptionVisible(false);
     if ($lbSpinner) $lbSpinner.style.display = 'none';
+}
+
+function setLightboxDescriptionVisible(visible) {
+    if (!$lbDescription || !$lbInfo) return;
+    $lbDescription.hidden = !visible;
+    $lbInfo.setAttribute('aria-expanded', String(visible));
+    $lbInfo.title = visible ? 'Hide description' : 'Show description';
+    $lbInfo.setAttribute(
+        'aria-label', visible ? 'Hide description' : 'Show description');
 }
 
 function updateLightboxImage() {
@@ -349,6 +361,13 @@ function updateLightboxImage() {
     $lbImg.src = entry.full;
     $lbImg.alt = entry.filename;
     $lbCount.textContent = `${currentIdx + 1} / ${layout.length}`;
+    if ($lbDescription && $lbInfo) {
+        const descriptionWasVisible = !$lbDescription.hidden;
+        $lbDescription.textContent = entry.description || '';
+        $lbInfo.hidden = !$lbDescription.textContent;
+        setLightboxDescriptionVisible(
+            descriptionWasVisible && !$lbInfo.hidden);
+    }
     preloadImage(currentIdx - 1);
     preloadImage(currentIdx + 1);
 }
@@ -662,7 +681,11 @@ function setupKeyboardHandlers() {
     document.addEventListener('keydown', (e) => {
         if (currentIdx < 0) return;
         switch (e.key) {
-            case 'Escape':     e.preventDefault(); closeLightbox();  break;
+            case 'Escape':
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                closeLightbox();
+                break;
             case 'ArrowRight': e.preventDefault(); showNext();       break;
             case 'ArrowLeft':  e.preventDefault(); showPrevious();   break;
         }
@@ -750,6 +773,8 @@ document.addEventListener('DOMContentLoaded', () => {
     $lbImg       = document.getElementById('lb-img');
     $lbCount     = document.getElementById('lb-count');
     $lbSpinner   = document.getElementById('lb-spinner');
+    $lbInfo      = document.getElementById('lb-info');
+    $lbDescription = document.getElementById('lb-description');
     $errorBanner = document.getElementById('error-banner');
     $loadingOverlay = document.getElementById('loading-overlay');
     $searchPanel = document.getElementById('search-panel');
@@ -762,6 +787,10 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('lb-prev')    ?.addEventListener('click', (e) => { e.stopPropagation(); showPrevious(); });
     document.getElementById('lb-next')    ?.addEventListener('click', (e) => { e.stopPropagation(); showNext(); });
     document.getElementById('lb-download')?.addEventListener('click', (e) => { e.stopPropagation(); downloadCurrent(); });
+    $lbInfo?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setLightboxDescriptionVisible($lbDescription.hidden);
+    });
 
     $lightbox?.addEventListener('click', (e) => {
         if (e.target !== $lbImg) closeLightbox();
