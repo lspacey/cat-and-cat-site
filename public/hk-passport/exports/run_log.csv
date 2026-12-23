@@ -1,0 +1,4 @@
+id,ts,step,detail
+1,2026-12-23T16:48:13,curation,manual/supervised signals=94 claims=20; local LLM offline; quotes verified vs source text
+2,2026-12-23T16:48:30,curation,manual/supervised signals=95 claims=20; local LLM offline; quotes verified vs source text
+3,2026-12-23T16:50:47,curation,manual/supervised signals=96 claims=20; local LLM offline; quotes verified vs source text
