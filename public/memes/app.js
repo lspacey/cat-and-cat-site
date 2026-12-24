@@ -3,7 +3,7 @@
    Pure vanilla JS — no frameworks, no build tools, no external CDN dependencies.
    ========================================================================== */
 
-const APP_JS_VERSION = 'v20-info-topbar';
+const APP_JS_VERSION = 'v21-relative-home';
 console.log(
     `%c[Tiles Fun] app.js VERSION: ${APP_JS_VERSION}`,
     'color: #0f0; background: #000; font-size: 14px; font-weight: bold; padding: 4px;'
@@ -651,7 +651,7 @@ function setupMenu() {
             openSearch();
         } else if (event.code === 'KeyH') {
             event.preventDefault();
-            window.location.href = '/';
+            window.location.href = './';
         }
     });
 }
