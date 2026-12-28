@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Дело Ф. М.</title>
+<meta name="description" content="Интерактивная книга по мотивам Достоевского. Петербург, июль 1865 года.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&family=Golos+Text:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="top-title">
+      <span class="book">Дело Ф. М.</span>
+      <span class="where" id="where"></span>
+    </div>
+    <nav class="top-actions">
+      <button class="tb" id="btn-toc" aria-label="Оглавление">Главы</button>
+      <button class="tb" id="btn-case" aria-label="Дело">Дело</button>
+      <button class="tb" id="btn-settings" aria-label="Настройки">Настройки</button>
+    </nav>
+  </header>
+
+  <main class="sheet" id="sheet">
+    <article class="page" id="page" aria-live="polite"></article>
+  </main>
+
+  <footer class="bottom">
+    <div class="strip" id="strip" aria-label="Предметы и лица на странице"></div>
+    <div class="nav">
+      <button class="nb" id="btn-back" aria-label="Предыдущая страница">Назад</button>
+      <span class="pno" id="pno"></span>
+      <button class="nb primary" id="btn-next" aria-label="Следующая страница">Далее</button>
+    </div>
+  </footer>
+</div>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+
+<dialog id="dlg-case" class="drawer">
+  <div class="dhead"><h2>Дело</h2><button class="tb" data-close>Закрыть</button></div>
+  <div id="case-body"></div>
+</dialog>
+
+<dialog id="dlg-toc" class="drawer">
+  <div class="dhead"><h2>Оглавление</h2><button class="tb" data-close>Закрыть</button></div>
+  <div id="toc-body"></div>
+</dialog>
+
+<dialog id="dlg-card" class="drawer small">
+  <div class="dhead"><h2>Из дела</h2><button class="tb" data-close>Закрыть</button></div>
+  <div id="card-body"></div>
+</dialog>
+
+<dialog id="dlg-settings" class="drawer">
+  <div class="dhead"><h2>Настройки</h2><button class="tb" data-close>Закрыть</button></div>
+  <div class="set">
+    <div class="row"><span>Оформление</span>
+      <div class="seg"><button data-theme="paper">Бумага</button><button data-theme="night">Ночь</button></div></div>
+    <div class="row"><span>Размер текста</span>
+      <div class="seg"><button data-fs="-1">А−</button><button data-fs="1">А+</button></div></div>
+    <div class="row"><span>Отмечать цитаты Достоевского</span>
+      <div class="seg"><button data-canon="1">Да</button><button data-canon="0">Нет</button></div></div>
+    <div class="row"><span>Все главы открыты<br><small>для проверки: переход к любой главе</small></span>
+      <div class="seg"><button data-review="1">Да</button><button data-review="0">Нет</button></div></div>
+    <div class="row"><span>Прогресс</span><button class="tb danger" id="btn-restart">Начать заново</button></div>
+  </div>
+</dialog>
+
+<script src="lib/ink.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
