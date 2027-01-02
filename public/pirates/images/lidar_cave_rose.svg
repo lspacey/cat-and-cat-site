@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="620" viewBox="0 0 620 620" font-family="system-ui,sans-serif">
+<rect width="620" height="620" fill="#faf7f0"/>
+<text x="24" y="30" font-size="17" font-weight="700" fill="#1b1a17">cheung_po_tsai_cave_lidar2020: sea visibility from local DEM (tif_crop_450m)</text>
+<text x="24" y="50" font-size="12" fill="#5c5850">origin elev 8.56828568095943 m · radius 450 m · blue = sea visible from eye height 2.0 m</text>
+<circle cx="310" cy="300" r="72.6" fill="none" stroke="#d9d2c3" stroke-width="1"/>
+<text x="314" y="239.4" font-size="10" fill="#8a8375">0.1 km</text>
+<circle cx="310" cy="300" r="145.2" fill="none" stroke="#d9d2c3" stroke-width="1"/>
+<text x="314" y="166.8" font-size="10" fill="#8a8375">0.3 km</text>
+<circle cx="310" cy="300" r="220.0" fill="none" stroke="#d9d2c3" stroke-width="1"/>
+<text x="314" y="92.0" font-size="10" fill="#8a8375">0.5 km</text>
+<line x1="310" y1="300" x2="310.0" y2="80.0" stroke="#e7e0d2" stroke-width="1"/>
+<line x1="310" y1="300" x2="420.0" y2="109.5" stroke="#e7e0d2" stroke-width="1"/>
+<line x1="310" y1="300" x2="500.5" y2="190.0" stroke="#e7e0d2" stroke-width="1"/>
+<line x1="310" y1="300" x2="530.0" y2="300.0" stroke="#e7e0d2" stroke-width="1"/>
+<line x1="310" y1="300" x2="500.5" y2="410.0" stroke="#e7e0d2" stroke-width="1"/>
+<line x1="310" y1="300" x2="420.0" y2="490.5" stroke="#e7e0d2" stroke-width="1"/>
+<line x1="310" y1="300" x2="310.0" y2="520.0" stroke="#e7e0d2" stroke-width="1"/>
+<line x1="310" y1="300" x2="200.0" y2="490.5" stroke="#e7e0d2" stroke-width="1"/>
+<line x1="310" y1="300" x2="119.5" y2="410.0" stroke="#e7e0d2" stroke-width="1"/>
+<line x1="310" y1="300" x2="90.0" y2="300.0" stroke="#e7e0d2" stroke-width="1"/>
+<line x1="310" y1="300" x2="119.5" y2="190.0" stroke="#e7e0d2" stroke-width="1"/>
+<line x1="310" y1="300" x2="200.0" y2="109.5" stroke="#e7e0d2" stroke-width="1"/>
+<text x="310.0" y="64.0" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1a17">N</text>
+<text x="550.0" y="304.0" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1a17">E</text>
+<text x="310.0" y="544.0" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1a17">S</text>
+<text x="70.0" y="304.0" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1a17">W</text>
+<line x1="310" y1="300" x2="310.0" y2="84.4" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="347.4" y2="87.7" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="383.7" y2="97.4" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="417.8" y2="113.3" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="448.6" y2="134.8" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="475.2" y2="161.4" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="496.7" y2="192.2" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="512.6" y2="226.3" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="522.3" y2="262.6" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="525.6" y2="300.0" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="522.3" y2="337.4" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="512.6" y2="373.7" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="496.7" y2="407.8" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="475.2" y2="438.6" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="448.6" y2="465.2" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="417.8" y2="486.7" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="383.7" y2="502.6" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="347.4" y2="512.3" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="310.0" y2="515.6" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="272.6" y2="512.3" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="236.3" y2="502.6" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="202.2" y2="486.7" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="171.4" y2="465.2" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="144.8" y2="438.6" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="275.7" y2="319.8" stroke="#2c6fa8" stroke-width="3.0" opacity="0.9"/>
+<circle cx="275.7" cy="319.8" r="3.2" fill="#2c6fa8"/>
+<line x1="310" y1="300" x2="281.1" y2="310.5" stroke="#2c6fa8" stroke-width="3.0" opacity="0.9"/>
+<circle cx="281.1" cy="310.5" r="3.2" fill="#2c6fa8"/>
+<line x1="310" y1="300" x2="279.7" y2="305.3" stroke="#2c6fa8" stroke-width="3.0" opacity="0.9"/>
+<circle cx="279.7" cy="305.3" r="3.2" fill="#2c6fa8"/>
+<line x1="310" y1="300" x2="279.2" y2="300.0" stroke="#2c6fa8" stroke-width="3.0" opacity="0.9"/>
+<circle cx="279.2" cy="300.0" r="3.2" fill="#2c6fa8"/>
+<line x1="310" y1="300" x2="279.7" y2="294.7" stroke="#2c6fa8" stroke-width="3.0" opacity="0.9"/>
+<circle cx="279.7" cy="294.7" r="3.2" fill="#2c6fa8"/>
+<line x1="310" y1="300" x2="281.1" y2="289.5" stroke="#2c6fa8" stroke-width="3.0" opacity="0.9"/>
+<circle cx="281.1" cy="289.5" r="3.2" fill="#2c6fa8"/>
+<line x1="310" y1="300" x2="283.3" y2="284.6" stroke="#2c6fa8" stroke-width="3.0" opacity="0.9"/>
+<circle cx="283.3" cy="284.6" r="3.2" fill="#2c6fa8"/>
+<line x1="310" y1="300" x2="286.4" y2="280.2" stroke="#2c6fa8" stroke-width="3.0" opacity="0.9"/>
+<circle cx="286.4" cy="280.2" r="3.2" fill="#2c6fa8"/>
+<line x1="310" y1="300" x2="225.2" y2="198.9" stroke="#2c6fa8" stroke-width="3.0" opacity="0.9"/>
+<circle cx="225.2" cy="198.9" r="3.2" fill="#2c6fa8"/>
+<line x1="310" y1="300" x2="202.2" y2="113.3" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="236.3" y2="97.4" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<line x1="310" y1="300" x2="272.6" y2="87.7" stroke="#cfc7b6" stroke-width="1.5" opacity="0.9"/>
+<circle cx="310" cy="300" r="4.5" fill="#8a2d1f"/>
+<text x="24" y="584" font-size="12" fill="#1b1a17">sea-visible bearings: 9/36 (25%) · nearest visible sea: 63.0 m</text>
+<text x="24" y="602" font-size="11" fill="#5c5850">sectors: WSW→NW 240–330°</text>
+</svg>
